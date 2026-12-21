@@ -1,3 +1,76 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yo Lasso</title>
-<style>body{margin:0;background:#0f1116;color:#c3c9d6;font:17px/1.6 -apple-system,system-ui,sans-serif}main{max-width:640px;margin:0 auto;padding:56px 22px}h1{color:#fff}a{color:#ffc93c}</style>
-<main><h1>Yo Lasso</h1><p>Talk with your coding agents. <a href="https://github.com/globaljake/yolasso">Yo Lasso on GitHub</a> · <a href="/yolasso/privacy/">Privacy policy</a></p></main></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yo Lasso</title>
+<meta name="claude:search" content="The Yo Lasso home page: a yellow poster-style website for an app that lets you talk out loud with coding agents already running on your computer, from a Mac or a phone. It has a download button, phone screenshots, things to say and how to start.">
+<meta name="description" content="Talk with the coding agents you already have running, from your Mac or your phone.">
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:light;--yel:#ffc93c;--ink:#15171e;--rope:#b97f12;--night:#0f1116}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--yel);color:var(--ink);font:17px/1.55 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,20px)}.in{max-width:1120px;margin:auto}
+nav{display:flex;align-items:center;gap:22px;padding:18px max(5vw,20px);max-width:calc(1120px + 10vw);margin:auto}
+nav b{display:flex;align-items:center;gap:10px;font-size:20px;margin-right:auto}nav svg{width:34px;height:34px}nav a{font-weight:600;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+h1{font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.025em;margin:0 0 20px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;font-weight:800;text-wrap:balance}
+h3{font-size:20px;margin:0 0 4px}p{margin:0 0 14px;max-width:60ch}
+.hero{position:relative;overflow:hidden;padding-top:12px;padding-bottom:0}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;position:relative}
+.hero p{font-size:20px}.big{position:absolute;width:min(1000px,115vw);right:-9%;top:-60px;color:var(--rope);opacity:.3;pointer-events:none}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 12px}.btn{background:var(--ink);color:#fff;font-weight:700;text-decoration:none;border-radius:99px;padding:14px 26px}.btn.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}.btn:hover{translate:0 -1px}
+.sm{font-size:15px}a:focus-visible{outline:3px solid #7aa2ff;outline-offset:3px;border-radius:8px}
+.ph{background:#07080b;border-radius:46px;padding:9px;box-shadow:0 24px 50px rgba(80,50,0,.35),inset 0 0 0 2px #333845}.ph img{border-radius:38px;width:100%}
+.hero .ph{width:min(310px,78vw);margin:0 auto -90px}
+.dark{background:var(--night);color:#c3c9d6}.dark h2,.dark h3{color:#fff}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:38px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pair .ph{border-radius:32px;padding:6px;box-shadow:inset 0 0 0 2px #333845}.pair .ph img{border-radius:27px}.pair .ph:last-child{margin-top:44px}
+.say{display:flex;flex-direction:column;gap:22px;max-width:640px}
+.b{position:relative;align-self:flex-start;padding:12px 24px;font-size:20px;font-weight:600}.b.you{align-self:flex-end}.b svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.b:not(.you) svg{stroke:var(--rope)}
+ol{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}ol li{border-top:4px solid var(--ink);padding-top:16px}
+footer{background:var(--night);color:#98a1b3;padding:30px max(5vw,20px)}footer div{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px}footer span{margin-right:auto}footer a{padding:4px 0}
+@media(max-width:760px){.hero .in,.two,.three,ol{grid-template-columns:minmax(0,1fr)}nav{gap:16px}nav .x{display:none}.big{top:180px;width:150vw;right:-50%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav><b><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 42C12 38 8 32 8 25C8 14 18 6 32 6S56 14 56 25S46 44 32 44C22 44 24 58 10 58M22 22V28M32 17V33M42 22V28"/></svg>Yo Lasso</b><a class="x" href="#say">What to say</a><a class="x" href="#start">Get started</a><a href="https://github.com/globaljake/yolasso">GitHub</a></nav>
+<section class="band hero">
+<svg class="big" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M20 42C12 38 8 32 8 25C8 14 18 6 32 6S56 14 56 25S46 44 32 44C22 44 24 58 10 58"/></svg>
+<div class="in"><div>
+<h1>Talk with the agents you already have running.</h1>
+<p>Step away from the desk and keep going. Hold a key on your Mac, or pick up your phone, and just talk to your coding agents.</p>
+<div class="btns"><a class="btn" href="https://github.com/globaljake/yolasso/releases/latest">Download for Mac</a><a class="btn o" href="https://github.com/globaljake/yolasso#on-a-linux-server">Set up on Linux</a></div>
+<p class="sm">Free and open source. Apple silicon, macOS 15 or later. The iPhone app is on its way.</p>
+</div><div class="ph"><img src="talking.jpg" width="620" height="1347" alt="The phone app: you ask an agent how the tests are going, and your words appear in a rope bubble"></div></div></section>
+<section class="band dark"><div class="in">
+<h2>The same session. The short version.</h2>
+<div class="three">
+<div><h3>Not a new chat</h3><p>You're talking to the session you left at your desk, in Rex or Herdr. It already knows the work.</p></div>
+<div><h3>Made for listening</h3><p>Agents answer in a sentence or two, out loud. The details stay in the session.</p></div>
+<div><h3>Mac and phone agree</h3><p>Start on one, carry on from the other. It's one conversation.</p></div>
+</div></div></section>
+<section class="band" id="say"><div class="in two"><div>
+<h2>No commands to learn</h2><p>Say it any way you like. Ask how it's going, hand over the next job, or move to another agent by name.</p></div>
+<div class="say" id="b"></div></div></section>
+<section class="band dark"><div class="in two"><div class="pair">
+<div class="ph"><img src="herd.jpg" width="620" height="1347" loading="lazy" alt="Your herd: three agents and whether each is working, ready or needs you"></div>
+<div class="ph"><img src="session.jpg" width="620" height="1347" loading="lazy" alt="An agent's session, open on the phone"></div></div>
+<div><h2>Your whole herd, in your pocket</h2>
+<p>See who's working, who's ready and who needs you. Open an agent's session when you want everything it's doing.</p>
+<h3 style="margin-top:26px">It stays yours</h3><p>No Yo Lasso account, and no server of ours. Your phone reaches your computer over your own Tailscale network.</p>
+<p class="sm">Pictures show the demo, with made-up agents.</p></div></div></section>
+<section class="band" id="start"><div class="in"><h2>Three steps to your first answer</h2>
+<ol><li><h3>Put it on your Mac</h3><p>Download it, drag it to Applications and open it. You need Rex or Herdr with an agent running.</p></li>
+<li><h3>Hold a key and talk</h3><p>Setup lets you pick the key and a voice, then try it out.</p></li>
+<li><h3>Scan it with your phone</h3><p>Pick which computers host the phone companion app. You need Tailscale on both.</p></li></ol>
+<div class="btns"><a class="btn" href="https://github.com/globaljake/yolasso/releases/latest">Download for Mac</a></div></div></section>
+<footer><div><span>Yo Lasso Contributors. MIT license.</span><a href="https://github.com/globaljake/yolasso">GitHub</a><a href="/privacy/">Privacy</a><a href="https://github.com/globaljake/yolasso/issues">Help</a></div></footer>
+<script>{
+const say=[['How are the tests going?',1],['All but two pass. Want me to fix them?',0],['Yes. And take me to whoever needs me.',1],["This is web. I'd like a yes on the new header.",0]];
+const box=document.getElementById('b');
+box.innerHTML=say.map(([t,y])=>`<div class="b ${y?'you':''}"><svg aria-hidden="true"><path/></svg>${t}</div>`).join('');
+const draw=()=>box.querySelectorAll('.b').forEach(e=>{const w=e.clientWidth,h=e.clientHeight,r=Math.min(24,h/2),y=e.classList.contains('you');
+ const X=x=>y?w-x:x;
+ e.querySelector('path').setAttribute('d',`M${X(28)} ${h-1}C${X(12)} ${h-4} ${X(0)} ${h-14} ${X(0)} ${h-r}V${r}Q${X(0)} 0 ${X(r)} 0H${X(w-r)}Q${X(w)} 0 ${X(w)} ${r}V${h-r}Q${X(w)} ${h} ${X(w-r)} ${h}H${X(40)}C${X(28)} ${h} ${X(28)} ${h+13} ${X(12)} ${h+13}`)});
+const ro=new ResizeObserver(draw);ro.observe(box);draw();
+}</script></body></html>
