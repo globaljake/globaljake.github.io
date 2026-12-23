@@ -784,11 +784,11 @@ function _Debug_crash_UNUSED(identifier, fact1, fact2, fact3, fact4)
 
 function _Debug_regionToString(region)
 {
-	if (region.au.a5 === region.aL.a5)
+	if (region.az.d_ === region.aR.d_)
 	{
-		return 'on line ' + region.au.a5;
+		return 'on line ' + region.az.d_;
 	}
-	return 'on lines ' + region.au.a5 + ' through ' + region.aL.a5;
+	return 'on lines ' + region.az.d_ + ' through ' + region.aR.d_;
 }
 
 
@@ -1861,9 +1861,9 @@ var _Platform_worker = F4(function(impl, flagDecoder, debugMetadata, args)
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.dH,
-		impl.eq,
-		impl.el,
+		impl.dT,
+		impl.eC,
+		impl.ex,
 		function() { return function() {} }
 	);
 });
@@ -2727,9 +2727,9 @@ var _VirtualDom_mapEventTuple = F2(function(func, tuple)
 var _VirtualDom_mapEventRecord = F2(function(func, record)
 {
 	return {
-		an: func(record.an),
-		bP: record.bP,
-		bN: record.bN
+		as: func(record.as),
+		bZ: record.bZ,
+		bV: record.bV
 	}
 });
 
@@ -2997,11 +2997,11 @@ function _VirtualDom_makeCallback(eventNode, initialHandler)
 		// 3 = Custom
 
 		var value = result.a;
-		var message = !tag ? value : tag < 3 ? value.a : value.an;
-		var stopPropagation = tag == 1 ? value.b : tag == 3 && value.bP;
+		var message = !tag ? value : tag < 3 ? value.a : value.as;
+		var stopPropagation = tag == 1 ? value.b : tag == 3 && value.bZ;
 		var currentEventNode = (
 			stopPropagation && event.stopPropagation(),
-			(tag == 2 ? value.b : tag == 3 && value.bN) && event.preventDefault(),
+			(tag == 2 ? value.b : tag == 3 && value.bV) && event.preventDefault(),
 			eventNode
 		);
 		var tagger;
@@ -3951,11 +3951,11 @@ var _Browser_element = _Debugger_element || F4(function(impl, flagDecoder, debug
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.dH,
-		impl.eq,
-		impl.el,
+		impl.dT,
+		impl.eC,
+		impl.ex,
 		function(sendToApp, initialModel) {
-			var view = impl.er;
+			var view = impl.eD;
 			/**/
 			var domNode = args['node'];
 			//*/
@@ -3987,12 +3987,12 @@ var _Browser_document = _Debugger_document || F4(function(impl, flagDecoder, deb
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.dH,
-		impl.eq,
-		impl.el,
+		impl.dT,
+		impl.eC,
+		impl.ex,
 		function(sendToApp, initialModel) {
-			var divertHrefToApp = impl.bO && impl.bO(sendToApp)
-			var view = impl.er;
+			var divertHrefToApp = impl.bW && impl.bW(sendToApp)
+			var view = impl.eD;
 			var title = _VirtualDom_doc.title;
 			var bodyNode = _VirtualDom_doc.body;
 			var currNode = _VirtualDom_virtualize(bodyNode);
@@ -4000,12 +4000,12 @@ var _Browser_document = _Debugger_document || F4(function(impl, flagDecoder, deb
 			{
 				_VirtualDom_divertHrefToApp = divertHrefToApp;
 				var doc = view(model);
-				var nextNode = _VirtualDom_node('body')(_List_Nil)(doc.bv);
+				var nextNode = _VirtualDom_node('body')(_List_Nil)(doc.bh);
 				var patches = _VirtualDom_diff(currNode, nextNode);
 				bodyNode = _VirtualDom_applyPatches(bodyNode, currNode, patches, sendToApp);
 				currNode = nextNode;
 				_VirtualDom_divertHrefToApp = 0;
-				(title !== doc.cY) && (_VirtualDom_doc.title = title = doc.cY);
+				(title !== doc.c3) && (_VirtualDom_doc.title = title = doc.c3);
 			});
 		}
 	);
@@ -4061,12 +4061,12 @@ function _Browser_makeAnimator(model, draw)
 
 function _Browser_application(impl)
 {
-	var onUrlChange = impl.d1;
-	var onUrlRequest = impl.d2;
+	var onUrlChange = impl.ee;
+	var onUrlRequest = impl.ef;
 	var key = function() { key.a(onUrlChange(_Browser_getUrl())); };
 
 	return _Browser_document({
-		bO: function(sendToApp)
+		bW: function(sendToApp)
 		{
 			key.a = sendToApp;
 			_Browser_window.addEventListener('popstate', key);
@@ -4082,9 +4082,9 @@ function _Browser_application(impl)
 					var next = $elm$url$Url$fromString(href).a;
 					sendToApp(onUrlRequest(
 						(next
-							&& curr.cA === next.cA
-							&& curr.bg === next.bg
-							&& curr.cw.a === next.cw.a
+							&& curr.cI === next.cI
+							&& curr.bp === next.bp
+							&& curr.cE.a === next.cE.a
 						)
 							? $elm$browser$Browser$Internal(next)
 							: $elm$browser$Browser$External(href)
@@ -4092,13 +4092,13 @@ function _Browser_application(impl)
 				}
 			});
 		},
-		dH: function(flags)
+		dT: function(flags)
 		{
-			return A3(impl.dH, flags, _Browser_getUrl(), key);
+			return A3(impl.dT, flags, _Browser_getUrl(), key);
 		},
-		er: impl.er,
-		eq: impl.eq,
-		el: impl.el
+		eD: impl.eD,
+		eC: impl.eC,
+		ex: impl.ex
 	});
 }
 
@@ -4164,17 +4164,17 @@ var _Browser_decodeEvent = F2(function(decoder, event)
 function _Browser_visibilityInfo()
 {
 	return (typeof _VirtualDom_doc.hidden !== 'undefined')
-		? { dE: 'hidden', dg: 'visibilitychange' }
+		? { dQ: 'hidden', ds: 'visibilitychange' }
 		:
 	(typeof _VirtualDom_doc.mozHidden !== 'undefined')
-		? { dE: 'mozHidden', dg: 'mozvisibilitychange' }
+		? { dQ: 'mozHidden', ds: 'mozvisibilitychange' }
 		:
 	(typeof _VirtualDom_doc.msHidden !== 'undefined')
-		? { dE: 'msHidden', dg: 'msvisibilitychange' }
+		? { dQ: 'msHidden', ds: 'msvisibilitychange' }
 		:
 	(typeof _VirtualDom_doc.webkitHidden !== 'undefined')
-		? { dE: 'webkitHidden', dg: 'webkitvisibilitychange' }
-		: { dE: 'hidden', dg: 'visibilitychange' };
+		? { dQ: 'webkitHidden', ds: 'webkitvisibilitychange' }
+		: { dQ: 'hidden', ds: 'visibilitychange' };
 }
 
 
@@ -4255,12 +4255,12 @@ var _Browser_call = F2(function(functionName, id)
 function _Browser_getViewport()
 {
 	return {
-		cI: _Browser_getScene(),
-		es: {
-			c0: _Browser_window.pageXOffset,
-			c1: _Browser_window.pageYOffset,
-			ev: _Browser_doc.documentElement.clientWidth,
-			cd: _Browser_doc.documentElement.clientHeight
+		cQ: _Browser_getScene(),
+		eE: {
+			dc: _Browser_window.pageXOffset,
+			dd: _Browser_window.pageYOffset,
+			eH: _Browser_doc.documentElement.clientWidth,
+			cl: _Browser_doc.documentElement.clientHeight
 		}
 	};
 }
@@ -4270,8 +4270,8 @@ function _Browser_getScene()
 	var body = _Browser_doc.body;
 	var elem = _Browser_doc.documentElement;
 	return {
-		ev: Math.max(body.scrollWidth, body.offsetWidth, elem.scrollWidth, elem.offsetWidth, elem.clientWidth),
-		cd: Math.max(body.scrollHeight, body.offsetHeight, elem.scrollHeight, elem.offsetHeight, elem.clientHeight)
+		eH: Math.max(body.scrollWidth, body.offsetWidth, elem.scrollWidth, elem.offsetWidth, elem.clientWidth),
+		cl: Math.max(body.scrollHeight, body.offsetHeight, elem.scrollHeight, elem.offsetHeight, elem.clientHeight)
 	};
 }
 
@@ -4294,15 +4294,15 @@ function _Browser_getViewportOf(id)
 	return _Browser_withNode(id, function(node)
 	{
 		return {
-			cI: {
-				ev: node.scrollWidth,
-				cd: node.scrollHeight
+			cQ: {
+				eH: node.scrollWidth,
+				cl: node.scrollHeight
 			},
-			es: {
-				c0: node.scrollLeft,
-				c1: node.scrollTop,
-				ev: node.clientWidth,
-				cd: node.clientHeight
+			eE: {
+				dc: node.scrollLeft,
+				dd: node.scrollTop,
+				eH: node.clientWidth,
+				cl: node.clientHeight
 			}
 		};
 	});
@@ -4332,18 +4332,18 @@ function _Browser_getElement(id)
 		var x = _Browser_window.pageXOffset;
 		var y = _Browser_window.pageYOffset;
 		return {
-			cI: _Browser_getScene(),
-			es: {
-				c0: x,
-				c1: y,
-				ev: _Browser_doc.documentElement.clientWidth,
-				cd: _Browser_doc.documentElement.clientHeight
+			cQ: _Browser_getScene(),
+			eE: {
+				dc: x,
+				dd: y,
+				eH: _Browser_doc.documentElement.clientWidth,
+				cl: _Browser_doc.documentElement.clientHeight
 			},
-			ds: {
-				c0: x + rect.left,
-				c1: y + rect.top,
-				ev: rect.width,
-				cd: rect.height
+			dE: {
+				dc: x + rect.left,
+				dd: y + rect.top,
+				eH: rect.width,
+				cl: rect.height
 			}
 		};
 	});
@@ -4425,25 +4425,25 @@ var _Http_toTask = F3(function(router, toTask, request)
 	return _Scheduler_binding(function(callback)
 	{
 		function done(response) {
-			callback(toTask(request.bz.a(response)));
+			callback(toTask(request.bl.a(response)));
 		}
 
 		var xhr = new XMLHttpRequest();
 		xhr.addEventListener('error', function() { done($elm$http$Http$NetworkError_); });
 		xhr.addEventListener('timeout', function() { done($elm$http$Http$Timeout_); });
-		xhr.addEventListener('load', function() { done(_Http_toResponse(request.bz.b, xhr)); });
-		$elm$core$Maybe$isJust(request.bS) && _Http_track(router, xhr, request.bS.a);
+		xhr.addEventListener('load', function() { done(_Http_toResponse(request.bl.b, xhr)); });
+		$elm$core$Maybe$isJust(request.bC) && _Http_track(router, xhr, request.bC.a);
 
 		try {
-			xhr.open(request.bJ, request.aW, true);
+			xhr.open(request.bt, request.a0, true);
 		} catch (e) {
-			return done($elm$http$Http$BadUrl_(request.aW));
+			return done($elm$http$Http$BadUrl_(request.a0));
 		}
 
 		_Http_configureRequest(xhr, request);
 
-		request.bv.a && xhr.setRequestHeader('Content-Type', request.bv.a);
-		xhr.send(request.bv.b);
+		request.bh.a && xhr.setRequestHeader('Content-Type', request.bh.a);
+		xhr.send(request.bh.b);
 
 		return function() { xhr.c = true; xhr.abort(); };
 	});
@@ -4454,13 +4454,13 @@ var _Http_toTask = F3(function(router, toTask, request)
 
 function _Http_configureRequest(xhr, request)
 {
-	for (var headers = request.bD; headers.b; headers = headers.b) // WHILE_CONS
+	for (var headers = request.bo; headers.b; headers = headers.b) // WHILE_CONS
 	{
 		xhr.setRequestHeader(headers.a.a, headers.a.b);
 	}
-	xhr.timeout = request.bR.a || 0;
-	xhr.responseType = request.bz.d;
-	xhr.withCredentials = request.c7;
+	xhr.timeout = request.bB.a || 0;
+	xhr.responseType = request.bl.d;
+	xhr.withCredentials = request.dj;
 }
 
 
@@ -4481,10 +4481,10 @@ function _Http_toResponse(toBody, xhr)
 function _Http_toMetadata(xhr)
 {
 	return {
-		aW: xhr.responseURL,
-		ej: xhr.status,
-		ek: xhr.statusText,
-		bD: _Http_parseHeaders(xhr.getAllResponseHeaders())
+		a0: xhr.responseURL,
+		bY: xhr.status,
+		ew: xhr.statusText,
+		bo: _Http_parseHeaders(xhr.getAllResponseHeaders())
 	};
 }
 
@@ -4579,15 +4579,15 @@ function _Http_track(router, xhr, tracker)
 	xhr.upload.addEventListener('progress', function(event) {
 		if (xhr.c) { return; }
 		_Scheduler_rawSpawn(A2($elm$core$Platform$sendToSelf, router, _Utils_Tuple2(tracker, $elm$http$Http$Sending({
-			eg: event.loaded,
-			cO: event.total
+			et: event.loaded,
+			cW: event.total
 		}))));
 	});
 	xhr.addEventListener('progress', function(event) {
 		if (xhr.c) { return; }
 		_Scheduler_rawSpawn(A2($elm$core$Platform$sendToSelf, router, _Utils_Tuple2(tracker, $elm$http$Http$Receiving({
-			d8: event.loaded,
-			cO: event.lengthComputable ? $elm$core$Maybe$Just(event.total) : $elm$core$Maybe$Nothing
+			el: event.loaded,
+			cW: event.lengthComputable ? $elm$core$Maybe$Just(event.total) : $elm$core$Maybe$Nothing
 		}))));
 	});
 }
@@ -5059,7 +5059,7 @@ var $elm$core$Array$treeFromBuilder = F2(
 	});
 var $elm$core$Array$builderToArray = F2(
 	function (reverseNodeList, builder) {
-		if (!builder.r) {
+		if (!builder.s) {
 			return A4(
 				$elm$core$Array$Array_elm_builtin,
 				$elm$core$Elm$JsArray$length(builder.v),
@@ -5067,11 +5067,11 @@ var $elm$core$Array$builderToArray = F2(
 				$elm$core$Elm$JsArray$empty,
 				builder.v);
 		} else {
-			var treeLen = builder.r * $elm$core$Array$branchFactor;
+			var treeLen = builder.s * $elm$core$Array$branchFactor;
 			var depth = $elm$core$Basics$floor(
 				A2($elm$core$Basics$logBase, $elm$core$Array$branchFactor, treeLen - 1));
 			var correctNodeList = reverseNodeList ? $elm$core$List$reverse(builder.y) : builder.y;
-			var tree = A2($elm$core$Array$treeFromBuilder, correctNodeList, builder.r);
+			var tree = A2($elm$core$Array$treeFromBuilder, correctNodeList, builder.s);
 			return A4(
 				$elm$core$Array$Array_elm_builtin,
 				$elm$core$Elm$JsArray$length(builder.v) + treeLen,
@@ -5090,7 +5090,7 @@ var $elm$core$Array$initializeHelp = F5(
 				return A2(
 					$elm$core$Array$builderToArray,
 					false,
-					{y: nodeList, r: (len / $elm$core$Array$branchFactor) | 0, v: tail});
+					{y: nodeList, s: (len / $elm$core$Array$branchFactor) | 0, v: tail});
 			} else {
 				var leaf = $elm$core$Array$Leaf(
 					A3($elm$core$Elm$JsArray$initialize, $elm$core$Array$branchFactor, fromIndex, fn));
@@ -5157,7 +5157,7 @@ var $elm$url$Url$Http = 0;
 var $elm$url$Url$Https = 1;
 var $elm$url$Url$Url = F6(
 	function (protocol, host, port_, path, query, fragment) {
-		return {b9: fragment, bg: host, bk: path, cw: port_, cA: protocol, cB: query};
+		return {ch: fragment, bp: host, bu: path, cE: port_, cI: protocol, cJ: query};
 	});
 var $elm$core$String$contains = _String_contains;
 var $elm$core$String$length = _String_length;
@@ -5445,19 +5445,19 @@ var $author$project$Main$Running = function (a) {
 var $elm$json$Json$Decode$decodeValue = _Json_run;
 var $author$project$Api$Computer = F2(
 	function (name, link) {
-		return {dO: link, aC: name};
+		return {d$: link, aH: name};
 	});
 var $author$project$Api$Dest = F4(
 	function (terminal, name, machine, space) {
-		return {bG: machine, aC: name, cQ: space, aV: terminal};
+		return {bP: machine, aH: name, cY: space, a$: terminal};
 	});
 var $author$project$Machine$Flags = F8(
 	function (server, me, talkBack, dest, draft, computers, demo, app) {
-		return {c9: app, dk: computers, a2: demo, b4: dest, V: draft, aQ: me, ad: server, z: talkBack};
+		return {dl: app, dw: computers, a8: demo, cc: dest, Y: draft, aW: me, ag: server, z: talkBack};
 	});
 var $author$project$Api$Server = F2(
 	function (base, key) {
-		return {bX: base, cf: key};
+		return {b3: base, cn: key};
 	});
 var $elm$core$Maybe$andThen = F2(
 	function (callback, maybeValue) {
@@ -5540,8 +5540,8 @@ var $elm$time$Time$toAdjustedMinutesHelp = F3(
 			} else {
 				var era = eras.a;
 				var olderEras = eras.b;
-				if (_Utils_cmp(era.au, posixMinutes) < 0) {
-					return posixMinutes + era.cr;
+				if (_Utils_cmp(era.az, posixMinutes) < 0) {
+					return posixMinutes + era.cz;
 				} else {
 					var $temp$defaultOffset = defaultOffset,
 						$temp$posixMinutes = posixMinutes,
@@ -5581,15 +5581,15 @@ var $elm$time$Time$toCivil = function (minutes) {
 	var month = mp + ((mp < 10) ? 3 : (-9));
 	var year = yearOfEra + (era * 400);
 	return {
-		b2: (dayOfYear - ((((153 * mp) + 2) / 5) | 0)) + 1,
-		cl: month,
-		c2: year + ((month <= 2) ? 1 : 0)
+		ca: (dayOfYear - ((((153 * mp) + 2) / 5) | 0)) + 1,
+		ct: month,
+		de: year + ((month <= 2) ? 1 : 0)
 	};
 };
 var $elm$time$Time$toDay = F2(
 	function (zone, time) {
 		return $elm$time$Time$toCivil(
-			A2($elm$time$Time$toAdjustedMinutes, zone, time)).b2;
+			A2($elm$time$Time$toAdjustedMinutes, zone, time)).ca;
 	});
 var $elm$time$Time$toHour = F2(
 	function (zone, time) {
@@ -5623,7 +5623,7 @@ var $elm$time$Time$Sep = 8;
 var $elm$time$Time$toMonth = F2(
 	function (zone, time) {
 		var _v0 = $elm$time$Time$toCivil(
-			A2($elm$time$Time$toAdjustedMinutes, zone, time)).cl;
+			A2($elm$time$Time$toAdjustedMinutes, zone, time)).ct;
 		switch (_v0) {
 			case 1:
 				return 0;
@@ -5873,7 +5873,7 @@ var $author$project$Api$parseLink = function (s) {
 	if (!_v0.$) {
 		var u = _v0.a;
 		var keyOk = function () {
-			var _v1 = u.cB;
+			var _v1 = u.cJ;
 			if (!_v1.$) {
 				var q = _v1.a;
 				return A2($elm$core$String$startsWith, 'k=', q) && (($elm$core$String$length(q) > 2) && A2(
@@ -5886,7 +5886,7 @@ var $author$project$Api$parseLink = function (s) {
 				return false;
 			}
 		}();
-		return ((u.cA === 1) && ((u.bk === '/') && (_Utils_eq(u.b9, $elm$core$Maybe$Nothing) && (keyOk && A2($elm$core$String$contains, '.', u.bg))))) ? $elm$core$Maybe$Just(u) : $elm$core$Maybe$Nothing;
+		return ((u.cI === 1) && ((u.bu === '/') && (_Utils_eq(u.ch, $elm$core$Maybe$Nothing) && (keyOk && A2($elm$core$String$contains, '.', u.bp))))) ? $elm$core$Maybe$Just(u) : $elm$core$Maybe$Nothing;
 	} else {
 		return $elm$core$Maybe$Nothing;
 	}
@@ -5895,10 +5895,10 @@ var $author$project$Api$parseOrigin = function (s) {
 	var _v0 = $elm$url$Url$fromString(s);
 	if (!_v0.$) {
 		var u = _v0.a;
-		return (((u.cA === 1) || (u.bg === '127.0.0.1')) && (((u.bk === '') || (u.bk === '/')) && (_Utils_eq(u.cB, $elm$core$Maybe$Nothing) && (_Utils_eq(u.b9, $elm$core$Maybe$Nothing) && A2($elm$core$String$contains, '.', u.bg))))) ? $elm$core$Maybe$Just(
+		return (((u.cI === 1) || (u.bp === '127.0.0.1')) && (((u.bu === '') || (u.bu === '/')) && (_Utils_eq(u.cJ, $elm$core$Maybe$Nothing) && (_Utils_eq(u.ch, $elm$core$Maybe$Nothing) && A2($elm$core$String$contains, '.', u.bp))))) ? $elm$core$Maybe$Just(
 			_Utils_update(
 				u,
-				{bk: '/'})) : $elm$core$Maybe$Nothing;
+				{bu: '/'})) : $elm$core$Maybe$Nothing;
 	} else {
 		return $elm$core$Maybe$Nothing;
 	}
@@ -5988,7 +5988,7 @@ var $author$project$Machine$flags = function () {
 			$elm$json$Json$Decode$map3,
 			F3(
 				function (scan, here, about) {
-					return {c3: about, ag: scan, dD: here};
+					return {df: about, aj: scan, dP: here};
 				}),
 			$elm$json$Json$Decode$oneOf(
 				_List_fromArray(
@@ -6024,6 +6024,7 @@ var $author$project$Protocol$Lasso = function (a) {
 var $author$project$Machine$NoAgent = {$: 0};
 var $author$project$Machine$NoSession = {$: 0};
 var $author$project$Machine$NoViewer = {$: 0};
+var $author$project$Machine$NoWork = {$: 0};
 var $author$project$Machine$NotLoaded = function (a) {
 	return {$: 0, a: a};
 };
@@ -6043,10 +6044,10 @@ var $elm$core$Dict$empty = $elm$core$Dict$RBEmpty_elm_builtin;
 var $author$project$Machine$Fixing = function (a) {
 	return {$: 3, a: a};
 };
-var $author$project$Machine$noneHeard = {ay: '', m: _List_Nil};
+var $author$project$Machine$noneHeard = {aD: '', m: _List_Nil};
 var $author$project$Machine$fixing = function (draft) {
 	return $author$project$Machine$Fixing(
-		{V: draft, c: $author$project$Machine$noneHeard, aN: false, a4: false, X: false, ao: 0, at: ''});
+		{Y: draft, c: $author$project$Machine$noneHeard, aT: false, ba: false, _: false, at: 0, ay: ''});
 };
 var $author$project$Machine$CircleListening = 1;
 var $author$project$Machine$CircleReady = 0;
@@ -6065,7 +6066,7 @@ var $author$project$Machine$circle = function (model) {
 		case 3:
 			return 0;
 		default:
-			var _v1 = _Utils_Tuple2(model.c_, model.i);
+			var _v1 = _Utils_Tuple2(model.c5, model.h);
 			if (_v1.a.$ === 1) {
 				return 4;
 			} else {
@@ -6090,7 +6091,7 @@ var $elm$core$Basics$not = _Basics_not;
 var $elm$core$String$trim = _String_trim;
 var $author$project$Machine$lasso = function (model) {
 	return {
-		ef: function () {
+		es: function () {
 			var _v0 = model.a;
 			switch (_v0.$) {
 				case 1:
@@ -6100,7 +6101,7 @@ var $author$project$Machine$lasso = function (model) {
 				case 3:
 					return true;
 				default:
-					return ($elm$core$String$trim(model.l) !== '') || (!$elm$core$List$isEmpty(model.h));
+					return ($elm$core$String$trim(model.l) !== '') || (!$elm$core$List$isEmpty(model.i));
 			}
 		}(),
 		G: function () {
@@ -6122,7 +6123,7 @@ var $author$project$Machine$lasso = function (model) {
 };
 var $author$project$Machine$init = function (f) {
 	var current = function () {
-		var _v1 = f.b4;
+		var _v1 = f.cc;
 		if (!_v1.$) {
 			var d = _v1.a;
 			return A2(
@@ -6130,7 +6131,7 @@ var $author$project$Machine$init = function (f) {
 				d,
 				{
 					x: $author$project$Machine$NotLoaded(
-						{Q: $elm$core$Maybe$Nothing}),
+						{R: $elm$core$Maybe$Nothing}),
 					u: _List_Nil
 				});
 		} else {
@@ -6155,46 +6156,52 @@ var $author$project$Machine$init = function (f) {
 	}(
 		_Utils_Tuple2(
 			{
-				c3: f.c9.c3,
-				U: $elm$core$Dict$empty,
+				df: f.dl.df,
+				W: $elm$core$Dict$empty,
 				d: {
-					s: true,
-					cu: false,
-					aU: !_Utils_eq(f.b4, $elm$core$Maybe$Nothing)
+					r: true,
+					cC: false,
+					a_: !_Utils_eq(f.cc, $elm$core$Maybe$Nothing)
 				},
-				h: _List_Nil,
-				a0: 0,
-				ag: f.c9.ag,
-				dk: f.dk,
+				X: false,
+				i: _List_Nil,
+				a6: 0,
+				aj: f.dl.aj,
+				dw: f.dw,
 				w: $author$project$Machine$Connecting,
-				aJ: $elm$core$Maybe$Nothing,
+				aO: $elm$core$Maybe$Nothing,
 				e: current,
-				a2: f.a2,
-				a3: false,
-				i: $author$project$Machine$Quiet,
-				az: true,
-				W: $author$project$Machine$Staying,
-				s: $elm$core$Maybe$Nothing,
-				dD: f.c9.dD,
-				aQ: f.aQ,
-				Z: 1,
+				a8: f.a8,
+				aP: false,
+				a9: false,
+				h: $author$project$Machine$Quiet,
+				aE: true,
+				Z: $author$project$Machine$Staying,
+				r: $elm$core$Maybe$Nothing,
+				dP: f.dl.dP,
+				T: $elm$core$Maybe$Nothing,
+				aq: $elm$core$Maybe$Nothing,
+				aW: f.aW,
+				ab: 1,
 				n: $elm$core$Maybe$Nothing,
 				o: $elm$core$Dict$empty,
-				ab: $author$project$Machine$NotRemoving,
-				ac: false,
-				a7: _List_Nil,
-				ad: f.ad,
-				aj: $author$project$Machine$NoSession,
+				am: $elm$core$Maybe$Nothing,
+				ae: $author$project$Machine$NotRemoving,
+				af: false,
+				bc: _List_Nil,
+				ag: f.ag,
+				an: $author$project$Machine$NoSession,
 				g: $author$project$Machine$Closed,
-				aT: false,
-				bp: false,
+				aZ: false,
+				bz: false,
 				z: f.z ? 0 : 1,
-				br: false,
-				a: ($elm$core$String$trim(f.V) === '') ? $author$project$Machine$Idle : $author$project$Machine$fixing(f.V),
+				bD: false,
+				a: ($elm$core$String$trim(f.Y) === '') ? $author$project$Machine$Idle : $author$project$Machine$fixing(f.Y),
 				l: '',
-				aw: $author$project$Machine$NoViewer,
-				bt: 0,
-				c_: $author$project$Machine$Silent
+				aB: $author$project$Machine$NoViewer,
+				bF: 0,
+				c5: $author$project$Machine$Silent,
+				I: $author$project$Machine$NoWork
 			},
 			A2(
 				$elm$core$List$cons,
@@ -6210,7 +6217,7 @@ var $author$project$Machine$init = function (f) {
 									A2($author$project$Machine$AskTalk, d, $elm$core$Maybe$Nothing)
 								]);
 						},
-						f.b4)))));
+						f.cc)))));
 };
 var $elm$core$Platform$Cmd$batch = _Platform_batch;
 var $elm$core$Platform$Cmd$none = $elm$core$Platform$Cmd$batch(_List_Nil);
@@ -6326,13 +6333,13 @@ var $author$project$Protocol$encode = function (out) {
 					[
 						_Utils_Tuple2(
 						'id',
-						$elm$json$Json$Encode$int(p.aO)),
+						$elm$json$Json$Encode$int(p.aU)),
 						_Utils_Tuple2(
 						'text',
-						$elm$json$Json$Encode$string(p.cX)),
+						$elm$json$Json$Encode$string(p.c2)),
 						_Utils_Tuple2(
 						'final',
-						$elm$json$Json$Encode$bool(p.dy))
+						$elm$json$Json$Encode$bool(p.dK))
 					]));
 		case 9:
 			return A2(msg, 'edit.focus', _List_Nil);
@@ -6459,7 +6466,7 @@ var $author$project$Protocol$encode = function (out) {
 						$elm$json$Json$Encode$string(l.G)),
 						_Utils_Tuple2(
 						'sends',
-						$elm$json$Json$Encode$bool(l.ef))
+						$elm$json$Json$Encode$bool(l.es))
 					]));
 		case 24:
 			var u = out.a;
@@ -6470,11 +6477,11 @@ var $author$project$Protocol$encode = function (out) {
 					[
 						_Utils_Tuple2(
 						'id',
-						$elm$json$Json$Encode$int(u.aO)),
+						$elm$json$Json$Encode$int(u.aU)),
 						_Utils_Tuple2(
 						'url',
-						$elm$json$Json$Encode$string(u.aW)),
-						_Utils_Tuple2('file', u.J)
+						$elm$json$Json$Encode$string(u.a0)),
+						_Utils_Tuple2('file', u.K)
 					]));
 		case 25:
 			var id = out.a;
@@ -6496,13 +6503,13 @@ var $author$project$Protocol$encode = function (out) {
 					[
 						_Utils_Tuple2(
 						'url',
-						$elm$json$Json$Encode$string(f.aW)),
+						$elm$json$Json$Encode$string(f.a0)),
 						_Utils_Tuple2(
 						'name',
-						$elm$json$Json$Encode$string(f.aC)),
+						$elm$json$Json$Encode$string(f.aH)),
 						_Utils_Tuple2(
 						'type',
-						$elm$json$Json$Encode$string(f.bK))
+						$elm$json$Json$Encode$string(f.bS))
 					]));
 		default:
 			var f = out.a;
@@ -6513,16 +6520,16 @@ var $author$project$Protocol$encode = function (out) {
 					[
 						_Utils_Tuple2(
 						'url',
-						$elm$json$Json$Encode$string(f.aW)),
+						$elm$json$Json$Encode$string(f.a0)),
 						_Utils_Tuple2(
 						'name',
-						$elm$json$Json$Encode$string(f.aC)),
+						$elm$json$Json$Encode$string(f.aH)),
 						_Utils_Tuple2(
 						'type',
-						$elm$json$Json$Encode$string(f.bK)),
+						$elm$json$Json$Encode$string(f.bS)),
 						_Utils_Tuple2(
 						'file',
-						A2($elm$core$Maybe$withDefault, $elm$json$Json$Encode$null, f.J))
+						A2($elm$core$Maybe$withDefault, $elm$json$Json$Encode$null, f.K))
 					]));
 	}
 };
@@ -6551,6 +6558,10 @@ var $author$project$Machine$GotAnswer = F2(
 var $author$project$Machine$GotComputers = function (a) {
 	return {$: 7, a: a};
 };
+var $author$project$Machine$GotDoing = F2(
+	function (a, b) {
+		return {$: 64, a: a, b: b};
+	});
 var $author$project$Machine$GotHerd = function (a) {
 	return {$: 4, a: a};
 };
@@ -6569,7 +6580,12 @@ var $author$project$Machine$GotTalk = F2(
 	function (a, b) {
 		return {$: 5, a: a, b: b};
 	});
+var $author$project$Machine$GotWorkScreen = F2(
+	function (a, b) {
+		return {$: 65, a: a, b: b};
+	});
 var $elm$http$Http$NetworkError = {$: 2};
+var $author$project$Api$NoDoingHere = {$: 1};
 var $elm$http$Http$Timeout = {$: 1};
 var $author$project$Machine$TimerFired = function (a) {
 	return {$: 1, a: a};
@@ -6586,10 +6602,10 @@ var $author$project$Api$answerBody = function (a) {
 				_Utils_Tuple2(
 				'terminal',
 				$elm$json$Json$Encode$string(
-					$author$project$Api$terminalToString(a.aV))),
+					$author$project$Api$terminalToString(a.a$))),
 				_Utils_Tuple2(
 				'id',
-				$elm$json$Json$Encode$string(a.aO)),
+				$elm$json$Json$Encode$string(a.aU)),
 				_Utils_Tuple2(
 				'answers',
 				A2(
@@ -6625,12 +6641,12 @@ var $author$project$Api$answerBody = function (a) {
 										]));
 						}
 					},
-					a.c8))
+					a.dk))
 			]));
 };
 var $author$project$Api$AnswerReply = F3(
 	function (ok, why, prompt) {
-		return {d0: ok, d6: prompt, eu: why};
+		return {ed: ok, ej: prompt, eG: why};
 	});
 var $author$project$Api$flag = function (field) {
 	return $elm$json$Json$Decode$oneOf(
@@ -6719,11 +6735,11 @@ var $author$project$Api$promptKind = A2(
 	$author$project$Api$text('kind'));
 var $author$project$Api$PromptOption = F4(
 	function (label, description, other, no) {
-		return {dp: description, dK: label, dT: no, d4: other};
+		return {dB: description, dW: label, d4: no, eh: other};
 	});
 var $author$project$Api$Question = F4(
 	function (header, question, many, options) {
-		return {dB: header, dP: many, cs: options, d7: question};
+		return {dN: header, d0: many, cA: options, ek: question};
 	});
 var $author$project$Api$question = A5(
 	$elm$json$Json$Decode$map4,
@@ -6761,10 +6777,10 @@ var $author$project$Api$prompt = A2(
 			function (t, kind, id, summary, title, command, detail, questions) {
 				return function (scr) {
 					return {
-						b0: command,
-						b5: detail,
-						aO: id,
-						bh: (A2(
+						b8: command,
+						cd: detail,
+						aU: id,
+						bq: (A2(
 							$elm$core$List$member,
 							kind,
 							_List_fromArray(
@@ -6773,15 +6789,15 @@ var $author$project$Api$prompt = A2(
 							A2(
 								$elm$core$Basics$composeR,
 								function ($) {
-									return $.cs;
+									return $.cA;
 								},
 								$elm$core$List$isEmpty),
 							questions))) ? 4 : kind,
-						cC: questions,
-						cJ: scr,
-						cV: summary,
-						aV: t,
-						cY: title
+						cK: questions,
+						cR: scr,
+						c0: summary,
+						a$: t,
+						c3: title
 					};
 				};
 			}),
@@ -6843,7 +6859,7 @@ var $elm$core$Task$attempt = F2(
 	});
 var $author$project$Api$ComputerList = F2(
 	function (here, computers) {
-		return {dk: computers, dD: here};
+		return {dw: computers, dP: here};
 	});
 var $elm$core$List$takeReverse = F3(
 	function (n, list, kept) {
@@ -7017,18 +7033,39 @@ var $author$project$Api$destEncode = function (d) {
 				_Utils_Tuple2(
 				'terminal',
 				$elm$json$Json$Encode$string(
-					$author$project$Api$terminalToString(d.aV))),
+					$author$project$Api$terminalToString(d.a$))),
 				_Utils_Tuple2(
 				'name',
-				$elm$json$Json$Encode$string(d.aC)),
+				$elm$json$Json$Encode$string(d.aH)),
 				_Utils_Tuple2(
 				'machine',
-				$elm$json$Json$Encode$string(d.bG)),
+				$elm$json$Json$Encode$string(d.bP)),
 				_Utils_Tuple2(
 				'space',
-				$elm$json$Json$Encode$string(d.cQ))
+				$elm$json$Json$Encode$string(d.cY))
 			]));
 };
+var $author$project$Api$Doing = function (a) {
+	return {$: 0, a: a};
+};
+var $author$project$Api$doing = A4(
+	$elm$json$Json$Decode$map3,
+	F3(
+		function (s, w, l) {
+			return $author$project$Api$Doing(
+				{d_: l, bX: s, eJ: w});
+		}),
+	$author$project$Api$text('status'),
+	$elm$json$Json$Decode$oneOf(
+		_List_fromArray(
+			[
+				A2($elm$json$Json$Decode$field, 'working', $elm$json$Json$Decode$bool),
+				A2(
+				$elm$json$Json$Decode$map,
+				$elm$core$Basics$eq('working'),
+				$author$project$Api$text('status'))
+			])),
+	$author$project$Api$text('doing'));
 var $elm$http$Http$BadStatus_ = F2(
 	function (a, b) {
 		return {$: 3, a: a, b: b};
@@ -7603,7 +7640,7 @@ var $elm$http$Http$resolve = F2(
 			case 3:
 				var metadata = response.a;
 				return $elm$core$Result$Err(
-					$elm$http$Http$BadStatus(metadata.ej));
+					$elm$http$Http$BadStatus(metadata.bY));
 			default:
 				var body = response.b;
 				return A2(
@@ -7630,7 +7667,7 @@ var $elm$http$Http$Request = function (a) {
 };
 var $elm$http$Http$State = F2(
 	function (reqs, subs) {
-		return {cE: reqs, cU: subs};
+		return {cM: reqs, c$: subs};
 	});
 var $elm$http$Http$init = $elm$core$Task$succeed(
 	A2($elm$http$Http$State, $elm$core$Dict$empty, _List_Nil));
@@ -7674,7 +7711,7 @@ var $elm$http$Http$updateReqs = F3(
 					return A2(
 						$elm$core$Task$andThen,
 						function (pid) {
-							var _v4 = req.bS;
+							var _v4 = req.bC;
 							if (_v4.$ === 1) {
 								return A3($elm$http$Http$updateReqs, router, otherCmds, reqs);
 							} else {
@@ -7704,7 +7741,7 @@ var $elm$http$Http$onEffects = F4(
 				return $elm$core$Task$succeed(
 					A2($elm$http$Http$State, reqs, subs));
 			},
-			A3($elm$http$Http$updateReqs, router, cmds, state.cE));
+			A3($elm$http$Http$updateReqs, router, cmds, state.cM));
 	});
 var $elm$http$Http$maybeSend = F4(
 	function (router, desiredTracker, progress, _v0) {
@@ -7729,7 +7766,7 @@ var $elm$http$Http$onSelfMsg = F3(
 				A2(
 					$elm$core$List$filterMap,
 					A3($elm$http$Http$maybeSend, router, tracker, progress),
-					state.cU)));
+					state.c$)));
 	});
 var $elm$http$Http$Cancel = function (a) {
 	return {$: 0, a: a};
@@ -7743,14 +7780,14 @@ var $elm$http$Http$cmdMap = F2(
 			var r = cmd.a;
 			return $elm$http$Http$Request(
 				{
-					c7: r.c7,
-					bv: r.bv,
-					bz: A2(_Http_mapExpect, func, r.bz),
-					bD: r.bD,
-					bJ: r.bJ,
-					bR: r.bR,
-					bS: r.bS,
-					aW: r.aW
+					dj: r.dj,
+					bh: r.bh,
+					bl: A2(_Http_mapExpect, func, r.bl),
+					bo: r.bo,
+					bt: r.bt,
+					bB: r.bB,
+					bC: r.bC,
+					a0: r.a0
 				});
 		}
 	});
@@ -7773,7 +7810,7 @@ var $elm$http$Http$subscription = _Platform_leaf('Http');
 var $elm$http$Http$request = function (r) {
 	return $elm$http$Http$command(
 		$elm$http$Http$Request(
-			{c7: false, bv: r.bv, bz: r.bz, bD: r.bD, bJ: r.bJ, bR: r.bR, bS: r.bS, aW: r.aW}));
+			{dj: false, bh: r.bh, bl: r.bl, bo: r.bo, bt: r.bt, bB: r.bB, bC: r.bC, a0: r.a0}));
 };
 var $elm$url$Url$Builder$toQueryPair = function (_v0) {
 	var key = _v0.a;
@@ -7809,41 +7846,41 @@ var $elm$url$Url$Builder$string = F2(
 var $author$project$Api$url = F3(
 	function (server, path, params) {
 		return _Utils_ap(
-			server.bX,
+			server.b3,
 			A2(
 				$elm$url$Url$Builder$absolute,
 				_List_fromArray(
 					[path]),
 				A2(
 					$elm$core$List$cons,
-					A2($elm$url$Url$Builder$string, 'k', server.cf),
+					A2($elm$url$Url$Builder$string, 'k', server.cn),
 					params)));
 	});
 var $author$project$Main$get = F6(
 	function (model, path, params, decoder, toMsg, timeout) {
 		return $elm$http$Http$request(
 			{
-				bv: $elm$http$Http$emptyBody,
-				bz: A2($elm$http$Http$expectJson, toMsg, decoder),
-				bD: _List_Nil,
-				bJ: 'GET',
-				bR: $elm$core$Maybe$Just(timeout),
-				bS: $elm$core$Maybe$Nothing,
-				aW: A3($author$project$Api$url, model.ad, path, params)
+				bh: $elm$http$Http$emptyBody,
+				bl: A2($elm$http$Http$expectJson, toMsg, decoder),
+				bo: _List_Nil,
+				bt: 'GET',
+				bB: $elm$core$Maybe$Just(timeout),
+				bC: $elm$core$Maybe$Nothing,
+				a0: A3($author$project$Api$url, model.ag, path, params)
 			});
 	});
 var $elm$browser$Browser$Dom$getViewportOf = _Browser_getViewportOf;
 var $author$project$Api$Herd = F6(
 	function (machine, agents, picked, voices, defaultVoice, page) {
-		return {c6: agents, $7: defaultVoice, bG: machine, d5: page, cu: picked, et: voices};
+		return {di: agents, dA: defaultVoice, bP: machine, ei: page, cC: picked, eF: voices};
 	});
 var $author$project$Api$VoiceInfo = F2(
 	function (name, about) {
-		return {c3: about, aC: name};
+		return {df: about, aH: name};
 	});
 var $author$project$Api$Agent = F8(
 	function (dest, app, status, since, active, last, hello, voice) {
-		return {c4: active, c9: app, b4: dest, dC: hello, ch: last, eh: since, cR: status, c_: voice};
+		return {dg: active, dl: app, cc: dest, dO: hello, cp: last, eu: since, bX: status, c5: voice};
 	});
 var $author$project$Api$dest = A5(
 	$elm$json$Json$Decode$map4,
@@ -7941,7 +7978,7 @@ var $elm$http$Http$jsonBody = function (value) {
 };
 var $author$project$Api$Picked = F2(
 	function (picked, voice) {
-		return {cu: picked, c_: voice};
+		return {cC: picked, c5: voice};
 	});
 var $author$project$Api$picked = A3(
 	$elm$json$Json$Decode$map2,
@@ -7975,18 +8012,18 @@ var $author$project$Main$post = F4(
 	function (model, path, params, body) {
 		return $elm$http$Http$request(
 			{
-				bv: body,
-				bz: $elm$http$Http$expectWhatever($author$project$Machine$Told),
-				bD: _List_Nil,
-				bJ: 'POST',
-				bR: $elm$core$Maybe$Just(8000),
-				bS: $elm$core$Maybe$Nothing,
-				aW: A3($author$project$Api$url, model.ad, path, params)
+				bh: body,
+				bl: $elm$http$Http$expectWhatever($author$project$Machine$Told),
+				bo: _List_Nil,
+				bt: 'POST',
+				bB: $elm$core$Maybe$Just(8000),
+				bC: $elm$core$Maybe$Nothing,
+				a0: A3($author$project$Api$url, model.ag, path, params)
 			});
 	});
 var $author$project$Api$Screen = F3(
 	function (cols, text, status) {
-		return {dj: cols, cR: status, cX: text};
+		return {dv: cols, bX: status, c2: text};
 	});
 var $author$project$Api$screen = A4(
 	$elm$json$Json$Decode$map3,
@@ -8016,14 +8053,14 @@ var $author$project$Api$Changed = function (a) {
 };
 var $author$project$Api$TalkLog = F4(
 	function (cursor, items, said, last) {
-		return {dl: cursor, dJ: items, ch: last, ee: said};
+		return {dx: cursor, dV: items, cp: last, er: said};
 	});
 var $author$project$Api$Unchanged = function (a) {
 	return {$: 1, a: a};
 };
 var $author$project$Api$Cursor = F2(
 	function (chat, at) {
-		return {db: at, dh: chat};
+		return {dn: at, dt: chat};
 	});
 var $author$project$Api$cursor = A3(
 	$elm$json$Json$Decode$map2,
@@ -8039,7 +8076,7 @@ var $author$project$Api$TheAgent = 1;
 var $author$project$Api$You = 0;
 var $author$project$Api$LogItem = F5(
 	function (speaker, text, id, late, files) {
-		return {bA: files, aO: id, dL: late, ei: speaker, cX: text};
+		return {bK: files, aU: id, dX: late, ev: speaker, c2: text};
 	});
 var $elm$json$Json$Decode$float = _Json_decodeFloat;
 var $author$project$Api$Image = 0;
@@ -8104,15 +8141,15 @@ var $author$project$Api$fileRef = A7(
 	F6(
 		function (id, name, kind, mime, size, seconds) {
 			return {
-				aO: id,
-				bh: A2(
+				aU: id,
+				bq: A2(
 					$elm$core$Maybe$withDefault,
 					A2($author$project$Api$kindOf, mime, name),
 					kind),
-				bK: mime,
-				aC: name,
-				cK: seconds,
-				cO: size
+				bS: mime,
+				aH: name,
+				cS: seconds,
+				cW: size
 			};
 		}),
 	$author$project$Api$text('id'),
@@ -8239,7 +8276,7 @@ var $author$project$Main$perform = F2(
 						A2(
 							$elm$url$Url$Builder$string,
 							't',
-							$author$project$Api$terminalToString(dest.aV)),
+							$author$project$Api$terminalToString(dest.a$)),
 						A2(
 							$elm$core$Maybe$withDefault,
 							_List_Nil,
@@ -8248,13 +8285,13 @@ var $author$project$Main$perform = F2(
 								function (c) {
 									return _List_fromArray(
 										[
-											A2($elm$url$Url$Builder$string, 'id', c.dh),
-											A2($elm$url$Url$Builder$int, 'at', c.db)
+											A2($elm$url$Url$Builder$string, 'id', c.dt),
+											A2($elm$url$Url$Builder$int, 'at', c.dn)
 										]);
 								},
 								cursor))),
 					$author$project$Api$talk,
-					$author$project$Machine$GotTalk(dest.aV),
+					$author$project$Machine$GotTalk(dest.a$),
 					15000);
 			case 4:
 				return A6($author$project$Main$get, model, 'picked', _List_Nil, $author$project$Api$picked, $author$project$Machine$GotPicked, 4000);
@@ -8280,10 +8317,10 @@ var $author$project$Main$perform = F2(
 							A2(
 							$elm$url$Url$Builder$string,
 							't',
-							$author$project$Api$terminalToString(dest.aV))
+							$author$project$Api$terminalToString(dest.a$))
 						]),
 					$author$project$Api$screen,
-					$author$project$Machine$GotScreen(dest.aV),
+					$author$project$Machine$GotScreen(dest.a$),
 					6000);
 			case 10:
 				var dest = effect.a;
@@ -8296,22 +8333,22 @@ var $author$project$Main$perform = F2(
 							A2(
 							$elm$url$Url$Builder$string,
 							't',
-							$author$project$Api$terminalToString(dest.aV))
+							$author$project$Api$terminalToString(dest.a$))
 						]),
 					$author$project$Api$prompt,
-					$author$project$Machine$GotPrompt(dest.aV),
+					$author$project$Machine$GotPrompt(dest.a$),
 					8000);
 			case 11:
 				var dest = effect.a;
 				var a = effect.b;
 				return $elm$http$Http$request(
 					{
-						bv: $elm$http$Http$jsonBody(
+						bh: $elm$http$Http$jsonBody(
 							$author$project$Api$answerBody(
-								{c8: a.c8, aO: a.aO, aV: dest.aV})),
-						bz: A2(
+								{dk: a.dk, aU: a.aU, a$: dest.a$})),
+						bl: A2(
 							$elm$http$Http$expectStringResponse,
-							$author$project$Machine$GotAnswer(dest.aV),
+							$author$project$Machine$GotAnswer(dest.a$),
 							function (response) {
 								switch (response.$) {
 									case 4:
@@ -8326,7 +8363,7 @@ var $author$project$Main$perform = F2(
 										return A2(
 											$elm$core$Result$mapError,
 											function (_v3) {
-												return $elm$http$Http$BadStatus(meta.ej);
+												return $elm$http$Http$BadStatus(meta.bY);
 											},
 											A2($elm$json$Json$Decode$decodeString, $author$project$Api$answerReply, body));
 									case 1:
@@ -8339,33 +8376,96 @@ var $author$project$Main$perform = F2(
 											$elm$http$Http$BadUrl(u));
 								}
 							}),
-						bD: _List_Nil,
-						bJ: 'POST',
-						bR: $elm$core$Maybe$Just(30000),
-						bS: $elm$core$Maybe$Nothing,
-						aW: A3($author$project$Api$url, model.ad, 'answer', _List_Nil)
+						bo: _List_Nil,
+						bt: 'POST',
+						bB: $elm$core$Maybe$Just(30000),
+						bC: $elm$core$Maybe$Nothing,
+						a0: A3($author$project$Api$url, model.ag, 'answer', _List_Nil)
 					});
+			case 12:
+				var dest = effect.a;
+				return $elm$http$Http$request(
+					{
+						bh: $elm$http$Http$emptyBody,
+						bl: A2(
+							$elm$http$Http$expectStringResponse,
+							$author$project$Machine$GotDoing(dest.a$),
+							function (response) {
+								switch (response.$) {
+									case 4:
+										var body = response.b;
+										return A2(
+											$elm$core$Result$mapError,
+											A2($elm$core$Basics$composeR, $elm$json$Json$Decode$errorToString, $elm$http$Http$BadBody),
+											A2($elm$json$Json$Decode$decodeString, $author$project$Api$doing, body));
+									case 3:
+										var meta = response.a;
+										var body = response.b;
+										return ((meta.bY === 404) && ($elm$core$String$trim(body) === 'not found')) ? $elm$core$Result$Ok($author$project$Api$NoDoingHere) : $elm$core$Result$Err(
+											$elm$http$Http$BadStatus(meta.bY));
+									case 1:
+										return $elm$core$Result$Err($elm$http$Http$Timeout);
+									case 2:
+										return $elm$core$Result$Err($elm$http$Http$NetworkError);
+									default:
+										var u = response.a;
+										return $elm$core$Result$Err(
+											$elm$http$Http$BadUrl(u));
+								}
+							}),
+						bo: _List_Nil,
+						bt: 'GET',
+						bB: $elm$core$Maybe$Just(6000),
+						bC: $elm$core$Maybe$Nothing,
+						a0: A3(
+							$author$project$Api$url,
+							model.ag,
+							'doing',
+							_List_fromArray(
+								[
+									A2(
+									$elm$url$Url$Builder$string,
+									't',
+									$author$project$Api$terminalToString(dest.a$))
+								]))
+					});
+			case 13:
+				var dest = effect.a;
+				return A6(
+					$author$project$Main$get,
+					model,
+					'screen',
+					_List_fromArray(
+						[
+							A2(
+							$elm$url$Url$Builder$string,
+							't',
+							$author$project$Api$terminalToString(dest.a$))
+						]),
+					$author$project$Api$screen,
+					$author$project$Machine$GotWorkScreen(dest.a$),
+					6000);
 			case 9:
 				var at = effect.a;
 				return A2(
 					$elm$core$Task$attempt,
-					function (_v5) {
+					function (_v6) {
 						return $author$project$Machine$ViewerScrolled;
 					},
 					A2(
 						$elm$core$Task$andThen,
 						function (v) {
-							return A3($elm$browser$Browser$Dom$setViewportOf, 'slides', at * v.es.ev, 0);
+							return A3($elm$browser$Browser$Dom$setViewportOf, 'slides', at * v.eE.eH, 0);
 						},
 						A2(
 							$elm$core$Task$andThen,
-							function (_v4) {
+							function (_v5) {
 								return $elm$browser$Browser$Dom$getViewportOf('slides');
 							},
 							$elm$core$Process$sleep(20))));
 			default:
-				var voice = effect.a.c_;
-				var _for = effect.a.bB;
+				var voice = effect.a.c5;
+				var _for = effect.a.bL;
 				return A4(
 					$author$project$Main$post,
 					model,
@@ -8438,6 +8538,7 @@ var $author$project$Machine$FromHost = function (a) {
 	return {$: 0, a: a};
 };
 var $author$project$Machine$Online = {$: 1};
+var $author$project$Machine$PollDoing = {$: 63};
 var $author$project$Machine$PollHerd = {$: 3};
 var $author$project$Machine$PollScreen = {$: 14};
 var $author$project$Machine$PollTalk = {$: 2};
@@ -8451,7 +8552,7 @@ var $elm$time$Time$Every = F2(
 	});
 var $elm$time$Time$State = F2(
 	function (taggers, processes) {
-		return {cz: processes, cW: taggers};
+		return {cH: processes, c1: taggers};
 	});
 var $elm$time$Time$init = $elm$core$Task$succeed(
 	A2($elm$time$Time$State, $elm$core$Dict$empty, $elm$core$Dict$empty));
@@ -8593,7 +8694,7 @@ var $elm$time$Time$spawnHelp = F3(
 	});
 var $elm$time$Time$onEffects = F3(
 	function (router, subs, _v0) {
-		var processes = _v0.cz;
+		var processes = _v0.cH;
 		var rightStep = F3(
 			function (_v6, id, _v7) {
 				var spawns = _v7.a;
@@ -8660,7 +8761,7 @@ var $elm$time$Time$onEffects = F3(
 var $elm$time$Time$now = _Time_now($elm$time$Time$millisToPosix);
 var $elm$time$Time$onSelfMsg = F3(
 	function (router, interval, state) {
-		var _v0 = A2($elm$core$Dict$get, interval, state.cW);
+		var _v0 = A2($elm$core$Dict$get, interval, state.c1);
 		if (_v0.$ === 1) {
 			return $elm$core$Task$succeed(state);
 		} else {
@@ -9040,6 +9141,51 @@ var $author$project$Protocol$incoming = A2(
 	$elm$json$Json$Decode$andThen,
 	$author$project$Protocol$message,
 	A2($elm$json$Json$Decode$field, 't', $elm$json$Json$Decode$string));
+var $author$project$Machine$destOf = function (model) {
+	var _v0 = model.e;
+	if (_v0.$ === 1) {
+		var d = _v0.a;
+		return $elm$core$Maybe$Just(d);
+	} else {
+		return $elm$core$Maybe$Nothing;
+	}
+};
+var $author$project$Machine$agentWorking = function (model) {
+	var _v0 = _Utils_Tuple2(
+		$author$project$Machine$destOf(model),
+		model.T);
+	if ((!_v0.a.$) && (!_v0.b.$)) {
+		var d = _v0.a.a;
+		var l = _v0.b.a;
+		return _Utils_eq(l.a$, d.a$) && l.eJ;
+	} else {
+		return false;
+	}
+};
+var $author$project$Machine$working = function (model) {
+	var _v0 = _Utils_Tuple3(model.c5, model.h, model.a);
+	if (_v0.a.$ === 1) {
+		return false;
+	} else {
+		if (_v0.b.$ === 1) {
+			var _v1 = _v0.a;
+			return true;
+		} else {
+			if (_v0.c.$ === 4) {
+				var _v2 = _v0.a;
+				var s = _v0.c.a;
+				return s.bQ;
+			} else {
+				return false;
+			}
+		}
+	}
+};
+var $author$project$Machine$lookingAtWork = function (model) {
+	return (!_Utils_eq(
+		$author$project$Machine$destOf(model),
+		$elm$core$Maybe$Nothing)) && ((!$author$project$Machine$working(model)) && ($author$project$Machine$agentWorking(model) || ((!_Utils_eq(model.I, $author$project$Machine$NoWork)) || (!_Utils_eq(model.aq, $elm$core$Maybe$Nothing)))));
+};
 var $elm$core$Platform$Sub$none = $elm$core$Platform$Sub$batch(_List_Nil);
 var $elm$core$Result$withDefault = F2(
 	function (def, result) {
@@ -9066,13 +9212,13 @@ var $author$project$Main$subscriptions = function (model) {
 								$author$project$Protocol$Unknown('undecodable')),
 							$author$project$Machine$FromHost))),
 					function () {
-					var _v1 = m.bt;
+					var _v1 = m.bF;
 					if (!_v1) {
 						return $elm$core$Platform$Sub$batch(
 							_List_fromArray(
 								[
 									function () {
-									var _v2 = m.aj;
+									var _v2 = m.an;
 									if (_v2.$ === 1) {
 										return A2(
 											$elm$time$Time$every,
@@ -9090,10 +9236,16 @@ var $author$project$Main$subscriptions = function (model) {
 									function (_v4) {
 										return $author$project$Machine$PollTalk;
 									}),
+									$author$project$Machine$lookingAtWork(m) ? A2(
+									$elm$time$Time$every,
+									2000,
+									function (_v5) {
+										return $author$project$Machine$PollDoing;
+									}) : $elm$core$Platform$Sub$none,
 									A2(
 									$elm$time$Time$every,
 									_Utils_eq(m.w, $author$project$Machine$Online) ? 10000 : 4000,
-									function (_v5) {
+									function (_v6) {
 										return $author$project$Machine$PollHerd;
 									})
 								]));
@@ -9126,7 +9278,7 @@ var $author$project$Machine$lookAtTailscale = F3(
 		}();
 		return A2(
 			$author$project$Machine$when,
-			after.ag && (_Utils_eq(
+			after.aj && (_Utils_eq(
 				after.w,
 				$author$project$Machine$Offline(0)) && (failedLook || (!_Utils_eq(before.w, after.w)))),
 			_List_fromArray(
@@ -9134,15 +9286,6 @@ var $author$project$Machine$lookAtTailscale = F3(
 					$author$project$Machine$Host($author$project$Protocol$TailscaleCheck)
 				]));
 	});
-var $author$project$Machine$destOf = function (model) {
-	var _v0 = model.e;
-	if (_v0.$ === 1) {
-		var d = _v0.a;
-		return $elm$core$Maybe$Just(d);
-	} else {
-		return $elm$core$Maybe$Nothing;
-	}
-};
 var $author$project$Machine$talking = function (turn) {
 	switch (turn.$) {
 		case 1:
@@ -9181,17 +9324,17 @@ var $author$project$Machine$pinned = F3(
 			$author$project$Machine$destOf(after))))) ? _Utils_Tuple2(
 			_Utils_update(
 				after,
-				{az: true}),
+				{aE: true}),
 			_List_fromArray(
 				[
 					$author$project$Machine$Host(
 					$author$project$Protocol$Follow(true))
-				])) : ((scrolled && (!_Utils_eq(before.az, after.az))) ? _Utils_Tuple2(
+				])) : ((scrolled && (!_Utils_eq(before.aE, after.aE))) ? _Utils_Tuple2(
 			after,
 			_List_fromArray(
 				[
 					$author$project$Machine$Host(
-					$author$project$Protocol$Follow(after.az))
+					$author$project$Protocol$Follow(after.aE))
 				])) : _Utils_Tuple2(after, _List_Nil));
 	});
 var $author$project$Protocol$Awake = function (a) {
@@ -9237,7 +9380,7 @@ var $elm$url$Url$addPrefixed = F3(
 	});
 var $elm$url$Url$toString = function (url) {
 	var http = function () {
-		var _v0 = url.cA;
+		var _v0 = url.cI;
 		if (!_v0) {
 			return 'http://';
 		} else {
@@ -9247,17 +9390,17 @@ var $elm$url$Url$toString = function (url) {
 	return A3(
 		$elm$url$Url$addPrefixed,
 		'#',
-		url.b9,
+		url.ch,
 		A3(
 			$elm$url$Url$addPrefixed,
 			'?',
-			url.cB,
+			url.cJ,
 			_Utils_ap(
 				A2(
 					$elm$url$Url$addPort,
-					url.cw,
-					_Utils_ap(http, url.bg)),
-				url.bk)));
+					url.cE,
+					_Utils_ap(http, url.bp)),
+				url.bu)));
 };
 var $author$project$Api$linkToString = function (_v0) {
 	var u = _v0;
@@ -9341,7 +9484,7 @@ var $author$project$Machine$wordsOf = function (heard) {
 				$elm$core$Basics$neq(''),
 				_List_fromArray(
 					[
-						heard.ay,
+						heard.aD,
 						$author$project$Machine$joinHeard(heard.m)
 					]))));
 };
@@ -9355,13 +9498,13 @@ var $author$project$Machine$draftOf = function (turn) {
 			return $author$project$Machine$wordsOf(f.c);
 		case 3:
 			var f = turn.a;
-			return f.V;
+			return f.Y;
 		case 4:
 			var s = turn.a;
-			return s.ew;
+			return s.eI;
 		case 5:
 			var f = turn.a;
-			return f.ew;
+			return f.eI;
 		default:
 			return '';
 	}
@@ -9433,7 +9576,7 @@ var $author$project$Machine$remember = F2(
 						])),
 					A2(
 					$author$project$Machine$when,
-					!_Utils_eq(before.dk, after.dk),
+					!_Utils_eq(before.dw, after.dw),
 					_List_fromArray(
 						[
 							$author$project$Machine$Host(
@@ -9448,14 +9591,14 @@ var $author$project$Machine$remember = F2(
 												[
 													_Utils_Tuple2(
 													'name',
-													$elm$json$Json$Encode$string(c.aC)),
+													$elm$json$Json$Encode$string(c.aH)),
 													_Utils_Tuple2(
 													'link',
 													$elm$json$Json$Encode$string(
-														$author$project$Api$linkToString(c.dO)))
+														$author$project$Api$linkToString(c.d$)))
 												]));
 									},
-									after.dk)))
+									after.dw)))
 						])),
 					A2(
 					$author$project$Machine$when,
@@ -9480,6 +9623,346 @@ var $author$project$Machine$remember = F2(
 								$author$project$Machine$lasso(after)))
 						]))
 				]));
+	});
+var $author$project$Machine$Timer = F2(
+	function (a, b) {
+		return {$: 1, a: a, b: b};
+	});
+var $author$project$Machine$answering = function (exchange) {
+	if (exchange.$ === 1) {
+		return true;
+	} else {
+		return false;
+	}
+};
+var $author$project$Machine$Busy = {$: 1};
+var $author$project$Machine$WorkDone = function (a) {
+	return {$: 2, a: a};
+};
+var $author$project$Machine$fresh = function (model) {
+	return _Utils_Tuple2(
+		model.ab,
+		_Utils_update(
+			model,
+			{ab: model.ab + 1}));
+};
+var $author$project$Machine$limits = {bG: 300000, bH: 20000, bI: 120000, b7: 5000, b9: 1500, cg: 60000, bN: 300, cq: 1500, cr: 450, cs: 5000, n: 7000, cF: 8000, cU: 10000, c7: 1500, c8: 300, c9: 260, da: 15000, db: 1500};
+var $author$project$Machine$matchKey = function (text) {
+	return A2(
+		$elm$core$String$left,
+		200,
+		A2(
+			$elm$core$String$filter,
+			$elm$core$Char$isAlphaNum,
+			$elm$core$String$toLower(text)));
+};
+var $author$project$Machine$isYours = F3(
+	function (text, count, i) {
+		return (!i.ev) && (_Utils_eq(
+			$author$project$Machine$matchKey(i.c2),
+			$author$project$Machine$matchKey(text)) && _Utils_eq(
+			$elm$core$List$length(i.bK),
+			count));
+	});
+var $author$project$Machine$countYou = F3(
+	function (text, count, items) {
+		return $elm$core$List$length(
+			A2(
+				$elm$core$List$filter,
+				A2($author$project$Machine$isYours, text, count),
+				items));
+	});
+var $author$project$Machine$logItems = function (current) {
+	if (current.$ === 1) {
+		var log = current.b.x;
+		if (log.$ === 1) {
+			var l = log.a;
+			return l.dV;
+		} else {
+			return _List_Nil;
+		}
+	} else {
+		return _List_Nil;
+	}
+};
+var $author$project$Machine$upOf = function (a) {
+	var _v0 = a.aM;
+	if (_v0.$ === 1) {
+		var ref = _v0.a;
+		return $elm$core$Maybe$Just(ref);
+	} else {
+		return $elm$core$Maybe$Nothing;
+	}
+};
+var $author$project$Machine$ownCopy = F2(
+	function (model, ref) {
+		return {
+			K: A2(
+				$elm$core$Maybe$map,
+				function ($) {
+					return $.K;
+				},
+				$elm$core$List$head(
+					A2(
+						$elm$core$List$filter,
+						function (a) {
+							return _Utils_eq(
+								A2(
+									$elm$core$Maybe$map,
+									function ($) {
+										return $.aU;
+									},
+									$author$project$Machine$upOf(a)),
+								$elm$core$Maybe$Just(ref.aU));
+						},
+						_Utils_ap(model.i, model.bc)))),
+			ax: ref
+		};
+	});
+var $author$project$Machine$shown = function (model) {
+	var _v0 = model.e;
+	if (!_v0.$) {
+		return _List_Nil;
+	} else {
+		var d = _v0.a;
+		var c = _v0.b;
+		var files = $elm$core$List$map(
+			$author$project$Machine$ownCopy(model));
+		var fromLog = function () {
+			var _v3 = c.x;
+			if (_v3.$ === 1) {
+				var l = _v3.a;
+				return (_Utils_eq(l.dV, _List_Nil) && (l.er !== '')) ? _List_fromArray(
+					[
+						{bK: _List_Nil, u: false, F: false, ev: 1, c2: l.er}
+					]) : A2(
+					$elm$core$List$map,
+					function (i) {
+						return {
+							bK: files(i.bK),
+							u: false,
+							F: false,
+							ev: i.ev,
+							c2: i.c2
+						};
+					},
+					l.dV);
+			} else {
+				return _List_Nil;
+			}
+		}();
+		var fromMine = A2(
+			$elm$core$List$map,
+			function (m) {
+				switch (m.$) {
+					case 0:
+						var w = m.a;
+						return {
+							bK: files(w.bK),
+							u: true,
+							F: false,
+							ev: 0,
+							c2: w.c2
+						};
+					case 1:
+						var a = m.a;
+						return {bK: _List_Nil, u: true, F: false, ev: 1, c2: a.c2};
+					default:
+						var t = m.a;
+						return {bK: _List_Nil, u: true, F: true, ev: 1, c2: t};
+				}
+			},
+			c.u);
+		var onTheWay = function () {
+			var _v1 = model.a;
+			if (_v1.$ === 4) {
+				var s = _v1.a;
+				return (_Utils_eq(s.ai.a$, d.a$) && (_Utils_cmp(
+					A3(
+						$author$project$Machine$countYou,
+						s.eI,
+						$elm$core$List$length(s.bK),
+						$author$project$Machine$logItems(model.e)),
+					s.Q) < 1)) ? _List_fromArray(
+					[
+						{
+						bK: files(s.bK),
+						u: true,
+						F: false,
+						ev: 0,
+						c2: s.eI
+					}
+					]) : _List_Nil;
+			} else {
+				return _List_Nil;
+			}
+		}();
+		return _Utils_ap(
+			fromLog,
+			_Utils_ap(fromMine, onTheWay));
+	}
+};
+var $author$project$Machine$replied = function (model) {
+	var _v0 = $elm$core$List$reverse(
+		$author$project$Machine$shown(model));
+	if (_v0.b) {
+		var last = _v0.a;
+		return last.ev === 1;
+	} else {
+		return false;
+	}
+};
+var $author$project$Machine$wantsCard = function (model) {
+	return $author$project$Machine$agentWorking(model) && ((!$author$project$Machine$working(model)) && $author$project$Machine$replied(model));
+};
+var $author$project$Machine$cardStep = function (model) {
+	var want = $author$project$Machine$wantsCard(model);
+	var _v0 = model.I;
+	switch (_v0.$) {
+		case 1:
+			if (want) {
+				return _Utils_Tuple2(model, _List_Nil);
+			} else {
+				if ((!$author$project$Machine$agentWorking(model)) && ((!$author$project$Machine$working(model)) && $author$project$Machine$replied(model))) {
+					var _v1 = $author$project$Machine$fresh(model);
+					var t = _v1.a;
+					var m = _v1.b;
+					return _Utils_Tuple2(
+						_Utils_update(
+							m,
+							{
+								I: $author$project$Machine$WorkDone(t)
+							}),
+						_List_fromArray(
+							[
+								A2($author$project$Machine$Timer, t, $author$project$Machine$limits.c7)
+							]));
+				} else {
+					return _Utils_Tuple2(
+						_Utils_update(
+							model,
+							{I: $author$project$Machine$NoWork}),
+						_List_Nil);
+				}
+			}
+		case 0:
+			return want ? _Utils_Tuple2(
+				_Utils_update(
+					model,
+					{I: $author$project$Machine$Busy}),
+				_List_Nil) : _Utils_Tuple2(model, _List_Nil);
+		default:
+			return want ? _Utils_Tuple2(
+				_Utils_update(
+					model,
+					{I: $author$project$Machine$Busy}),
+				_List_Nil) : ($author$project$Machine$working(model) ? _Utils_Tuple2(
+				_Utils_update(
+					model,
+					{I: $author$project$Machine$NoWork}),
+				_List_Nil) : _Utils_Tuple2(model, _List_Nil));
+	}
+};
+var $author$project$Machine$fromHerd = function (model) {
+	var _v0 = _Utils_Tuple2(
+		$author$project$Machine$destOf(model),
+		model.r);
+	if ((!_v0.a.$) && (!_v0.b.$)) {
+		var d = _v0.a.a;
+		var h = _v0.b.a;
+		return A2(
+			$elm$core$Maybe$map,
+			function (a) {
+				return {
+					bn: false,
+					d_: A2(
+						$elm$core$Maybe$withDefault,
+						'',
+						A2(
+							$elm$core$Maybe$map,
+							function ($) {
+								return $.d_;
+							},
+							A2(
+								$elm$core$Maybe$andThen,
+								function (l) {
+									return _Utils_eq(l.a$, d.a$) ? $elm$core$Maybe$Just(l) : $elm$core$Maybe$Nothing;
+								},
+								model.T))),
+					a$: d.a$,
+					eJ: !a.bX
+				};
+			},
+			$elm$core$List$head(
+				A2(
+					$elm$core$List$filter,
+					function (a) {
+						return _Utils_eq(a.cc.a$, d.a$);
+					},
+					h.di)));
+	} else {
+		return $elm$core$Maybe$Nothing;
+	}
+};
+var $author$project$Machine$settleWork = F3(
+	function (msg, before, after) {
+		var ended = $author$project$Machine$answering(before.h) && (!$author$project$Machine$answering(after.h));
+		var _v0 = function () {
+			if (ended) {
+				var _v1 = $author$project$Machine$fresh(after);
+				var t = _v1.a;
+				var m = _v1.b;
+				return _Utils_Tuple2(
+					_Utils_update(
+						m,
+						{
+							T: $elm$core$Maybe$Nothing,
+							aq: $elm$core$Maybe$Nothing,
+							am: $elm$core$Maybe$Just(t)
+						}),
+					_List_fromArray(
+						[
+							A2($author$project$Machine$Timer, t, $author$project$Machine$limits.db)
+						]));
+			} else {
+				return _Utils_Tuple2(after, _List_Nil);
+			}
+		}();
+		var a1 = _v0.a;
+		var fx1 = _v0.b;
+		var a2 = (!_Utils_eq(
+			$author$project$Machine$destOf(before),
+			$author$project$Machine$destOf(a1))) ? _Utils_update(
+			a1,
+			{
+				T: $author$project$Machine$fromHerd(a1),
+				I: $author$project$Machine$NoWork
+			}) : a1;
+		var a3 = function () {
+			if ((msg.$ === 4) && (!msg.a.$)) {
+				return (_Utils_eq(a2.am, $elm$core$Maybe$Nothing) && (!A2(
+					$elm$core$Maybe$withDefault,
+					false,
+					A2(
+						$elm$core$Maybe$map,
+						function ($) {
+							return $.bn;
+						},
+						a2.T)))) ? _Utils_update(
+					a2,
+					{
+						T: $author$project$Machine$fromHerd(a2)
+					}) : a2;
+			} else {
+				return a2;
+			}
+		}();
+		var _v2 = $author$project$Machine$cardStep(a3);
+		var a4 = _v2.a;
+		var fx4 = _v2.b;
+		return _Utils_Tuple2(
+			a4,
+			_Utils_ap(fx1, fx4));
 	});
 var $author$project$Machine$AnswerSendTicks = {$: 58};
 var $author$project$Machine$AnswerSheet = function (a) {
@@ -9578,10 +10061,6 @@ var $author$project$Machine$TellPicked = function (a) {
 var $author$project$Machine$TellVoice = function (a) {
 	return {$: 7, a: a};
 };
-var $author$project$Machine$Timer = F2(
-	function (a, b) {
-		return {$: 1, a: a, b: b};
-	});
 var $author$project$Machine$TryAgain = {$: 35};
 var $author$project$Protocol$UploadStart = function (a) {
 	return {$: 24, a: a};
@@ -9616,23 +10095,23 @@ var $author$project$Machine$TellAnswer = F2(
 var $author$project$Machine$advance = F5(
 	function (part, label, a, p, model) {
 		var labels = _Utils_ap(
-			a.ah,
+			a.ak,
 			_List_fromArray(
 				[label]));
 		var answers = _Utils_ap(
-			a.c8,
+			a.dk,
 			_List_fromArray(
 				[part]));
 		return (_Utils_cmp(
-			a.db + 1,
-			$elm$core$List$length(p.cC)) < 0) ? _Utils_Tuple2(
+			a.dn + 1,
+			$elm$core$List$length(p.cK)) < 0) ? _Utils_Tuple2(
 			_Utils_update(
 				model,
 				{
 					g: $author$project$Machine$AnswerSheet(
 						_Utils_update(
 							a,
-							{c8: answers, db: a.db + 1, ah: labels, S: $elm$core$Maybe$Nothing, G: $author$project$Machine$Choosing, M: _List_Nil, l: ''}))
+							{dk: answers, dn: a.dn + 1, ak: labels, U: $elm$core$Maybe$Nothing, G: $author$project$Machine$Choosing, N: _List_Nil, l: ''}))
 				}),
 			_List_fromArray(
 				[
@@ -9645,14 +10124,14 @@ var $author$project$Machine$advance = F5(
 					g: $author$project$Machine$AnswerSheet(
 						_Utils_update(
 							a,
-							{c8: answers, ah: labels, S: $elm$core$Maybe$Nothing, G: $author$project$Machine$Posting, M: _List_Nil, l: ''}))
+							{dk: answers, ak: labels, U: $elm$core$Maybe$Nothing, G: $author$project$Machine$Posting, N: _List_Nil, l: ''}))
 				}),
 			_List_fromArray(
 				[
 					A2(
 					$author$project$Machine$TellAnswer,
-					a.b4,
-					{c8: answers, aO: p.aO}),
+					a.cc,
+					{dk: answers, aU: p.aU}),
 					$author$project$Machine$Host(
 					$author$project$Protocol$Haptic(1))
 				]));
@@ -9700,7 +10179,7 @@ var $elm$core$List$drop = F2(
 var $author$project$Machine$currentQuestion = F2(
 	function (a, p) {
 		return $elm$core$List$head(
-			A2($elm$core$List$drop, a.db, p.cC));
+			A2($elm$core$List$drop, a.dn, p.cK));
 	});
 var $author$project$Machine$answerPick = F4(
 	function (n, a, p, model) {
@@ -9714,10 +10193,10 @@ var $author$project$Machine$answerPick = F4(
 			if (!_v0.b.$) {
 				var q = _v0.b.a;
 				var _v2 = $elm$core$List$head(
-					A2($elm$core$List$drop, n - 1, q.cs));
+					A2($elm$core$List$drop, n - 1, q.cA));
 				if (!_v2.$) {
 					var o = _v2.a;
-					return o.d4 ? _Utils_Tuple2(model, _List_Nil) : (q.dP ? _Utils_Tuple2(
+					return o.eh ? _Utils_Tuple2(model, _List_Nil) : (q.d0 ? _Utils_Tuple2(
 						_Utils_update(
 							model,
 							{
@@ -9725,11 +10204,11 @@ var $author$project$Machine$answerPick = F4(
 									_Utils_update(
 										a,
 										{
-											M: A2($elm$core$List$member, n, a.M) ? A2(
+											N: A2($elm$core$List$member, n, a.N) ? A2(
 												$elm$core$List$filter,
 												$elm$core$Basics$neq(n),
-												a.M) : _Utils_ap(
-												a.M,
+												a.N) : _Utils_ap(
+												a.N,
 												_List_fromArray(
 													[n]))
 										}))
@@ -9741,7 +10220,7 @@ var $author$project$Machine$answerPick = F4(
 							])) : A5(
 						$author$project$Machine$advance,
 						$author$project$Api$Pick(n),
-						o.dK,
+						o.dW,
 						a,
 						p,
 						model));
@@ -9752,6 +10231,16 @@ var $author$project$Machine$answerPick = F4(
 				return _Utils_Tuple2(model, _List_Nil);
 			}
 		}
+	});
+var $author$project$Machine$AskDoing = function (a) {
+	return {$: 12, a: a};
+};
+var $author$project$Machine$AskWorkScreen = function (a) {
+	return {$: 13, a: a};
+};
+var $author$project$Machine$askDoing = F2(
+	function (model, d) {
+		return model.aP ? $author$project$Machine$AskWorkScreen(d) : $author$project$Machine$AskDoing(d);
 	});
 var $author$project$Machine$Loaded = function (a) {
 	return {$: 1, a: a};
@@ -9772,7 +10261,7 @@ var $author$project$Machine$forgetCursor = function (current) {
 						x: $author$project$Machine$Loaded(
 							_Utils_update(
 								l,
-								{dl: $elm$core$Maybe$Nothing}))
+								{dx: $elm$core$Maybe$Nothing}))
 					}));
 		} else {
 			return current;
@@ -9785,7 +10274,7 @@ var $author$project$Machine$setTalk = F2(
 	function (on, a) {
 		return _Utils_update(
 			a,
-			{aU: on});
+			{a_: on});
 	});
 var $author$project$Machine$connected = function (model) {
 	var _v0 = model.w;
@@ -9823,7 +10312,7 @@ var $author$project$Machine$cursorOf = function (current) {
 		var log = current.b.x;
 		if (log.$ === 1) {
 			var l = log.a;
-			return l.dl;
+			return l.dx;
 		} else {
 			return $elm$core$Maybe$Nothing;
 		}
@@ -9846,13 +10335,13 @@ var $author$project$Machine$streamOf = function (exchange) {
 var $author$project$Machine$endFollowingIf = F2(
 	function (stream, model) {
 		return _Utils_eq(
-			$author$project$Machine$streamOf(model.i),
+			$author$project$Machine$streamOf(model.h),
 			$elm$core$Maybe$Just(stream)) ? _Utils_Tuple2(
 			_Utils_update(
 				model,
 				{
 					d: A2($author$project$Machine$setTalk, true, model.d),
-					i: $author$project$Machine$Quiet
+					h: $author$project$Machine$Quiet
 				}),
 			A2(
 				$elm$core$Maybe$withDefault,
@@ -9903,7 +10392,7 @@ var $author$project$Machine$failedToReach = F2(
 	});
 var $author$project$Api$fileUrl = F3(
 	function (server, _v0, id) {
-		var thumb = _v0.eo;
+		var thumb = _v0.eA;
 		return A3(
 			$author$project$Api$url,
 			server,
@@ -9941,7 +10430,7 @@ var $author$project$Machine$addMine = F3(
 		if (current.$ === 1) {
 			var d = current.a;
 			var c = current.b;
-			return _Utils_eq(d.aV, to.aV) ? A2(
+			return _Utils_eq(d.a$, to.a$) ? A2(
 				$author$project$Machine$With,
 				d,
 				_Utils_update(
@@ -9959,31 +10448,6 @@ var $author$project$Machine$addMine = F3(
 var $author$project$Machine$MyAnswer = function (a) {
 	return {$: 1, a: a};
 };
-var $author$project$Machine$matchKey = function (text) {
-	return A2(
-		$elm$core$String$left,
-		200,
-		A2(
-			$elm$core$String$filter,
-			$elm$core$Char$isAlphaNum,
-			$elm$core$String$toLower(text)));
-};
-var $author$project$Machine$isYours = F3(
-	function (text, count, i) {
-		return (!i.ei) && (_Utils_eq(
-			$author$project$Machine$matchKey(i.cX),
-			$author$project$Machine$matchKey(text)) && _Utils_eq(
-			$elm$core$List$length(i.bA),
-			count));
-	});
-var $author$project$Machine$countYou = F3(
-	function (text, count, items) {
-		return $elm$core$List$length(
-			A2(
-				$elm$core$List$filter,
-				A2($author$project$Machine$isYours, text, count),
-				items));
-	});
 var $elm$core$Tuple$pair = F2(
 	function (a, b) {
 		return _Utils_Tuple2(a, b);
@@ -10014,7 +10478,7 @@ var $author$project$Machine$settleMine = F2(
 				function (_v2) {
 					var n = _v2.a;
 					var i = _v2.b;
-					return (_Utils_cmp(n, at) > 0) && (i.ei === 1);
+					return (_Utils_cmp(n, at) > 0) && (i.ev === 1);
 				},
 				indexed);
 		};
@@ -10027,13 +10491,13 @@ var $author$project$Machine$settleMine = F2(
 						return _Utils_cmp(
 							A3(
 								$author$project$Machine$countYou,
-								w.cX,
-								$elm$core$List$length(w.bA),
+								w.c2,
+								$elm$core$List$length(w.bK),
 								items),
-							w.P) < 1;
+							w.Q) < 1;
 					case 1:
 						var a = m.a;
-						var _v1 = A3(wordsAt, a.ee, a.bc, a.P);
+						var _v1 = A3(wordsAt, a.er, a.bi, a.Q);
 						if (!_v1.$) {
 							var at = _v1.a;
 							return !answeredAfter(at);
@@ -10051,7 +10515,7 @@ var $author$project$Machine$answer = F3(
 		if (current.$ === 1) {
 			var d = current.a;
 			var c = current.b;
-			return _Utils_eq(d.aV, f.af.aV) ? A2(
+			return _Utils_eq(d.a$, f.ai.a$) ? A2(
 				$author$project$Machine$With,
 				d,
 				_Utils_update(
@@ -10063,7 +10527,7 @@ var $author$project$Machine$answer = F3(
 								var _v1 = c.x;
 								if (_v1.$ === 1) {
 									var l = _v1.a;
-									return l.dJ;
+									return l.dV;
 								} else {
 									return _List_Nil;
 								}
@@ -10074,7 +10538,7 @@ var $author$project$Machine$answer = F3(
 									function (m) {
 										if (m.$ === 1) {
 											var a = m.a;
-											return !_Utils_eq(a.bB, f.ew);
+											return !_Utils_eq(a.bL, f.eI);
 										} else {
 											return true;
 										}
@@ -10083,20 +10547,13 @@ var $author$project$Machine$answer = F3(
 								_List_fromArray(
 									[
 										$author$project$Machine$MyAnswer(
-										{P: f.P, bc: f.bc, bB: f.ew, ee: f.ee, cX: text})
+										{Q: f.Q, bi: f.bi, bL: f.eI, er: f.er, c2: text})
 									])))
 					})) : current;
 		} else {
 			return current;
 		}
 	});
-var $author$project$Machine$fresh = function (model) {
-	return _Utils_Tuple2(
-		model.Z,
-		_Utils_update(
-			model,
-			{Z: model.Z + 1}));
-};
 var $author$project$Machine$greetWith = F2(
 	function (hello, _v0) {
 		var model = _v0.a;
@@ -10107,7 +10564,7 @@ var $author$project$Machine$greetWith = F2(
 			var c = _v1.b;
 			var _v2 = c.x;
 			if (!_v2.$) {
-				var greet = _v2.a.Q;
+				var greet = _v2.a.R;
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
@@ -10120,7 +10577,7 @@ var $author$project$Machine$greetWith = F2(
 									{
 										x: $author$project$Machine$NotLoaded(
 											{
-												Q: A2(
+												R: A2(
 													$elm$core$Maybe$map,
 													function (_v3) {
 														return hello;
@@ -10137,7 +10594,6 @@ var $author$project$Machine$greetWith = F2(
 			return _Utils_Tuple2(model, fx);
 		}
 	});
-var $author$project$Machine$limits = {bu: 300000, bw: 20000, bx: 120000, b$: 5000, b1: 1500, b8: 60000, bE: 300, ci: 1500, cj: 450, ck: 5000, n: 7000, cx: 8000, cM: 10000};
 var $author$project$Protocol$AudioLoad = F2(
 	function (a, b) {
 		return {$: 4, a: a, b: b};
@@ -10158,13 +10614,13 @@ var $author$project$Machine$read = F3(
 				A2(
 					$elm$core$Basics$composeR,
 					function ($) {
-						return $.aV;
+						return $.a$;
 					},
 					$author$project$Api$terminalToString),
 				$author$project$Machine$destOf(model)));
 		var url = A3(
 			$author$project$Api$url,
-			model.ad,
+			model.ag,
 			'tts',
 			_Utils_ap(
 				_List_fromArray(
@@ -10187,8 +10643,8 @@ var $author$project$Machine$read = F3(
 		var _v0 = $author$project$Machine$fresh(model);
 		var id = _v0.a;
 		var m1 = _v0.b;
-		var clip = {aO: id, cX: text};
-		var _v1 = m1.c_;
+		var clip = {aU: id, c2: text};
+		var _v1 = m1.c5;
 		if (!_v1.$) {
 			var _v2 = $author$project$Machine$fresh(m1);
 			var timer = _v2.a;
@@ -10197,11 +10653,11 @@ var $author$project$Machine$read = F3(
 				_Utils_update(
 					m2,
 					{
-						c_: $author$project$Machine$Reading(
+						c5: $author$project$Machine$Reading(
 							{
-								Z: _List_Nil,
-								aD: clip,
-								bo: $author$project$Machine$Loading(timer)
+								ab: _List_Nil,
+								aI: clip,
+								by: $author$project$Machine$Loading(timer)
 							})
 					}),
 				_List_fromArray(
@@ -10210,7 +10666,7 @@ var $author$project$Machine$read = F3(
 						A2($author$project$Protocol$AudioLoad, id, url)),
 						$author$project$Machine$Host(
 						$author$project$Protocol$AudioPlay(id)),
-						A2($author$project$Machine$Timer, timer, $author$project$Machine$limits.bw)
+						A2($author$project$Machine$Timer, timer, $author$project$Machine$limits.bH)
 					]));
 		} else {
 			var r = _v1.a;
@@ -10218,12 +10674,12 @@ var $author$project$Machine$read = F3(
 				_Utils_update(
 					m1,
 					{
-						c_: $author$project$Machine$Reading(
+						c5: $author$project$Machine$Reading(
 							_Utils_update(
 								r,
 								{
-									Z: _Utils_ap(
-										r.Z,
+									ab: _Utils_ap(
+										r.ab,
 										_List_fromArray(
 											[clip]))
 								}))
@@ -10245,7 +10701,7 @@ var $author$project$Machine$say = F3(
 				m,
 				{
 					n: $elm$core$Maybe$Just(
-						{cX: text, p: id})
+						{c2: text, p: id})
 				}),
 			_List_fromArray(
 				[
@@ -10260,7 +10716,7 @@ var $author$project$Machine$helloOf = F2(
 			A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.dC;
+					return $.dO;
 				},
 				A2(
 					$elm$core$Maybe$andThen,
@@ -10269,21 +10725,21 @@ var $author$project$Machine$helloOf = F2(
 							A2(
 								$elm$core$List$filter,
 								function (a) {
-									return _Utils_eq(a.b4.aV, d.aV);
+									return _Utils_eq(a.cc.a$, d.a$);
 								},
-								h.c6));
+								h.di));
 					},
-					model.s)));
+					model.r)));
 	});
 var $author$project$Machine$hush = function (model) {
-	var _v0 = model.c_;
+	var _v0 = model.c5;
 	if (!_v0.$) {
 		return _Utils_Tuple2(model, _List_Nil);
 	} else {
 		return _Utils_Tuple2(
 			_Utils_update(
 				model,
-				{c_: $author$project$Machine$Silent}),
+				{c5: $author$project$Machine$Silent}),
 			_List_fromArray(
 				[
 					$author$project$Machine$Host($author$project$Protocol$AudioStop)
@@ -10291,13 +10747,13 @@ var $author$project$Machine$hush = function (model) {
 	}
 };
 var $author$project$Machine$stopFollowing = function (model) {
-	var _v0 = $author$project$Machine$streamOf(model.i);
+	var _v0 = $author$project$Machine$streamOf(model.h);
 	if (!_v0.$) {
 		var stream = _v0.a;
 		return _Utils_Tuple2(
 			_Utils_update(
 				model,
-				{i: $author$project$Machine$Quiet}),
+				{h: $author$project$Machine$Quiet}),
 			_List_fromArray(
 				[
 					$author$project$Machine$Host(
@@ -10309,9 +10765,9 @@ var $author$project$Machine$stopFollowing = function (model) {
 };
 var $author$project$Machine$switchTo = F3(
 	function (how, d, model) {
-		var hello = how.Q ? $elm$core$Maybe$Just(
+		var hello = how.R ? $elm$core$Maybe$Just(
 			A2($author$project$Machine$helloOf, d, model)) : $elm$core$Maybe$Nothing;
-		var _v0 = how.aP ? $author$project$Machine$stopFollowing(model) : _Utils_Tuple2(model, _List_Nil);
+		var _v0 = how.aV ? $author$project$Machine$stopFollowing(model) : _Utils_Tuple2(model, _List_Nil);
 		var left = _v0.a;
 		var leaveFx = _v0.b;
 		var _v1 = $author$project$Machine$hush(left);
@@ -10327,7 +10783,7 @@ var $author$project$Machine$switchTo = F3(
 						d,
 						{
 							x: $author$project$Machine$NotLoaded(
-								{Q: hello}),
+								{R: hello}),
 							u: _List_Nil
 						})
 				}),
@@ -10339,7 +10795,7 @@ var $author$project$Machine$switchTo = F3(
 var $author$project$Machine$followingEventIf = F3(
 	function (stream, event, model) {
 		if (!_Utils_eq(
-			$author$project$Machine$streamOf(model.i),
+			$author$project$Machine$streamOf(model.h),
 			$elm$core$Maybe$Just(stream))) {
 			return _Utils_Tuple2(model, _List_Nil);
 		} else {
@@ -10356,9 +10812,9 @@ var $author$project$Machine$followingEventIf = F3(
 			var m = _v0.b;
 			var again = _List_fromArray(
 				[
-					A2($author$project$Machine$Timer, timer, $author$project$Machine$limits.bu)
+					A2($author$project$Machine$Timer, timer, $author$project$Machine$limits.bG)
 				]);
-			var _v1 = _Utils_Tuple2(model.i, event);
+			var _v1 = _Utils_Tuple2(model.h, event);
 			_v1$0:
 			while (true) {
 				_v1$2:
@@ -10379,7 +10835,7 @@ var $author$project$Machine$followingEventIf = F3(
 												_Utils_update(
 													m,
 													{
-														i: $author$project$Machine$Trailing(
+														h: $author$project$Machine$Trailing(
 															_Utils_update(
 																t,
 																{p: timer}))
@@ -10399,7 +10855,7 @@ var $author$project$Machine$followingEventIf = F3(
 								var alive = _Utils_update(
 									m,
 									{
-										i: $author$project$Machine$Following(
+										h: $author$project$Machine$Following(
 											_Utils_update(
 												f,
 												{p: timer}))
@@ -10412,10 +10868,10 @@ var $author$project$Machine$followingEventIf = F3(
 												_Utils_update(
 													m,
 													{
-														i: $author$project$Machine$Following(
+														h: $author$project$Machine$Following(
 															_Utils_update(
 																f,
-																{be: true, p: timer}))
+																{bk: true, p: timer}))
 													}),
 												again);
 										case 2:
@@ -10430,14 +10886,14 @@ var $author$project$Machine$followingEventIf = F3(
 												{
 													e: A3($author$project$Machine$answer, f, text, alive.e)
 												});
-											return ((!alive.z) && ((!f.be) && ((!$author$project$Machine$talking(alive.a)) && _Utils_eq(
+											return ((!alive.z) && ((!f.bk) && ((!$author$project$Machine$talking(alive.a)) && _Utils_eq(
 												A2(
 													$elm$core$Maybe$map,
 													function ($) {
-														return $.aV;
+														return $.a$;
 													},
 													$author$project$Machine$destOf(alive)),
-												$elm$core$Maybe$Just(f.af.aV))))) ? A2(
+												$elm$core$Maybe$Just(f.ai.a$))))) ? A2(
 												$author$project$Machine$andAlso,
 												A2(
 													$elm$core$List$cons,
@@ -10463,14 +10919,14 @@ var $author$project$Machine$followingEventIf = F3(
 													A3(
 														$author$project$Machine$switchTo,
 														{
-															Q: (!alive.z) && ((!f.be) && (!$author$project$Machine$talking(alive.a))),
-															aP: false
+															R: (!alive.z) && ((!f.bk) && (!$author$project$Machine$talking(alive.a))),
+															aV: false
 														},
 														d,
 														_Utils_update(
 															alive,
 															{
-																i: $author$project$Machine$Trailing(
+																h: $author$project$Machine$Trailing(
 																	{B: f.B, p: timer})
 															}))));
 										case 7:
@@ -10490,7 +10946,7 @@ var $author$project$Machine$followingEventIf = F3(
 													{
 														e: A3(
 															$author$project$Machine$addMine,
-															f.af,
+															f.ai,
 															$author$project$Machine$Note(text),
 															alive.e)
 													}),
@@ -10515,7 +10971,7 @@ var $author$project$Machine$followingEventIf = F3(
 					_Utils_update(
 						m,
 						{
-							i: $author$project$Machine$Trailing(
+							h: $author$project$Machine$Trailing(
 								_Utils_update(
 									t,
 									{p: timer}))
@@ -10538,7 +10994,7 @@ var $author$project$Machine$aboutOf = function (p) {
 				n) > 0) ? ($elm$core$String$trimRight(
 				A2($elm$core$String$left, n - 1, s)) + '…') : s;
 		});
-	if (p.b0 !== '') {
+	if (p.b8 !== '') {
 		return A2(
 			_short,
 			28,
@@ -10548,9 +11004,9 @@ var $author$project$Machine$aboutOf = function (p) {
 				A2(
 					$elm$core$List$take,
 					2,
-					$elm$core$String$words(p.b0))));
+					$elm$core$String$words(p.b8))));
 	} else {
-		var _v0 = p.cC;
+		var _v0 = p.cK;
 		if (_v0.b) {
 			if (!_v0.b.b) {
 				var q = _v0.a;
@@ -10559,27 +11015,27 @@ var $author$project$Machine$aboutOf = function (p) {
 					32,
 					$author$project$Machine$firstOf(
 						_List_fromArray(
-							[q.dB, q.d7])));
+							[q.dN, q.ek])));
 			} else {
 				var qs = _v0;
 				return $elm$core$String$fromInt(
 					$elm$core$List$length(qs)) + ' questions';
 			}
 		} else {
-			return A2(_short, 32, p.cV);
+			return A2(_short, 32, p.c0);
 		}
 	}
 };
 var $author$project$Machine$computerName = function (model) {
 	return $author$project$Machine$firstOf(
 		_List_fromArray(
-			[model.dD, 'your computer']));
+			[model.dP, 'your computer']));
 };
 var $author$project$Machine$setHerd = F2(
 	function (on, a) {
 		return _Utils_update(
 			a,
-			{s: on});
+			{r: on});
 	});
 var $author$project$Machine$gotAnswer = F3(
 	function (t, result, model) {
@@ -10587,7 +11043,7 @@ var $author$project$Machine$gotAnswer = F3(
 			var _v3 = model.g;
 			if (_v3.$ === 4) {
 				var a = _v3.a;
-				return _Utils_eq(a.b4.aV, t) ? $elm$core$Maybe$Just(a) : $elm$core$Maybe$Nothing;
+				return _Utils_eq(a.cc.a$, t) ? $elm$core$Maybe$Just(a) : $elm$core$Maybe$Nothing;
 			} else {
 				return $elm$core$Maybe$Nothing;
 			}
@@ -10610,7 +11066,7 @@ var $author$project$Machine$gotAnswer = F3(
 								_Utils_update(
 									seen,
 									{
-										d6: $elm$core$Maybe$Just(_new)
+										ej: $elm$core$Maybe$Just(_new)
 									}),
 								m.o)
 						});
@@ -10630,12 +11086,12 @@ var $author$project$Machine$gotAnswer = F3(
 									_Utils_update(
 										a,
 										{
-											c8: _List_Nil,
-											db: 0,
-											ah: _List_Nil,
-											S: $elm$core$Maybe$Nothing,
+											dk: _List_Nil,
+											dn: 0,
+											ak: _List_Nil,
+											U: $elm$core$Maybe$Nothing,
 											G: $author$project$Machine$AnswerFailed(why),
-											M: _List_Nil
+											N: _List_Nil
 										}))
 							}),
 						_List_fromArray(
@@ -10649,7 +11105,7 @@ var $author$project$Machine$gotAnswer = F3(
 			});
 		if (!result.$) {
 			var r = result.a;
-			if (r.d0) {
+			if (r.ed) {
 				var label = A2(
 					$elm$core$Maybe$withDefault,
 					'',
@@ -10658,14 +11114,14 @@ var $author$project$Machine$gotAnswer = F3(
 						A2(
 							$elm$core$Basics$composeR,
 							function ($) {
-								return $.ah;
+								return $.ak;
 							},
 							$elm$core$String$join(', ')),
 						sheetFor));
 				var asked = A2(
 					$elm$core$Maybe$andThen,
 					function ($) {
-						return $.d6;
+						return $.ej;
 					},
 					A2($elm$core$Dict$get, key, model.o));
 				return _Utils_Tuple2(
@@ -10680,7 +11136,7 @@ var $author$project$Machine$gotAnswer = F3(
 										function (seen) {
 											return _Utils_update(
 												seen,
-												{d6: r.d6});
+												{ej: r.ej});
 										}),
 									m.o)
 							});
@@ -10688,23 +11144,23 @@ var $author$project$Machine$gotAnswer = F3(
 						_Utils_update(
 							model,
 							{
-								U: A3(
+								W: A3(
 									$elm$core$Dict$insert,
 									key,
 									{
-										c3: A2(
+										df: A2(
 											$elm$core$Maybe$withDefault,
 											'',
 											A2($elm$core$Maybe$map, $author$project$Machine$aboutOf, asked)),
-										dK: label
+										dW: label
 									},
-									model.U),
+									model.W),
 								d: A2($author$project$Machine$setHerd, true, model.d),
 								g: (!_Utils_eq(sheetFor, $elm$core$Maybe$Nothing)) ? $author$project$Machine$Closed : model.g
 							})),
 					A2(
 						$author$project$Machine$when,
-						!model.d.s,
+						!model.d.r,
 						_List_fromArray(
 							[$author$project$Machine$AskHerd])));
 			} else {
@@ -10712,14 +11168,90 @@ var $author$project$Machine$gotAnswer = F3(
 					failed,
 					$author$project$Machine$firstOf(
 						_List_fromArray(
-							[r.eu, 'It didn\'t take. Look at its terminal.'])),
-					A2(withPrompt, r.d6, model));
+							[r.eG, 'It didn\'t take. Look at its terminal.'])),
+					A2(withPrompt, r.ej, model));
 			}
 		} else {
 			return A2(
 				failed,
 				'Couldn\'t reach ' + ($author$project$Machine$computerName(model) + '. Look at its terminal, or try again.'),
 				model);
+		}
+	});
+var $author$project$Machine$heardLive = F5(
+	function (viaDoing, t, isWorking, line, model) {
+		if ((!_Utils_eq(
+			A2(
+				$elm$core$Maybe$map,
+				function ($) {
+					return $.a$;
+				},
+				$author$project$Machine$destOf(model)),
+			$elm$core$Maybe$Just(t))) || (!_Utils_eq(model.am, $elm$core$Maybe$Nothing))) {
+			return model;
+		} else {
+			var had = A2(
+				$elm$core$Maybe$withDefault,
+				'',
+				A2(
+					$elm$core$Maybe$map,
+					function ($) {
+						return $.d_;
+					},
+					A2(
+						$elm$core$Maybe$andThen,
+						function (l) {
+							return _Utils_eq(l.a$, t) ? $elm$core$Maybe$Just(l) : $elm$core$Maybe$Nothing;
+						},
+						model.T)));
+			return _Utils_update(
+				model,
+				{
+					T: $elm$core$Maybe$Just(
+						{
+							bn: viaDoing,
+							d_: ((line === '') && isWorking) ? had : line,
+							a$: t,
+							eJ: isWorking
+						})
+				});
+		}
+	});
+var $author$project$Machine$gotDoing = F3(
+	function (t, result, model) {
+		if (!result.$) {
+			if (!result.a.$) {
+				var x = result.a.a;
+				return _Utils_Tuple2(
+					A5($author$project$Machine$heardLive, true, t, x.eJ, x.d_, model),
+					_List_Nil);
+			} else {
+				var _v1 = result.a;
+				var _v2 = $author$project$Machine$destOf(model);
+				if (!_v2.$) {
+					var d = _v2.a;
+					return _Utils_eq(d.a$, t) ? _Utils_Tuple2(
+						_Utils_update(
+							model,
+							{X: true, aP: true}),
+						_List_fromArray(
+							[
+								$author$project$Machine$AskWorkScreen(d)
+							])) : _Utils_Tuple2(
+						_Utils_update(
+							model,
+							{aP: true}),
+						_List_Nil);
+				} else {
+					return _Utils_Tuple2(
+						_Utils_update(
+							model,
+							{aP: true}),
+						_List_Nil);
+				}
+			}
+		} else {
+			return _Utils_Tuple2(model, _List_Nil);
 		}
 	});
 var $author$project$Machine$gotHerd = F2(
@@ -10744,17 +11276,17 @@ var $author$project$Machine$gotHerd = F2(
 					A2(
 						$elm$core$List$filter,
 						function (a) {
-							return _Utils_eq(a.aV, d.aV);
+							return _Utils_eq(a.a$, d.a$);
 						},
 						A2(
 							$elm$core$List$map,
 							function ($) {
-								return $.b4;
+								return $.cc;
 							},
-							h.c6)));
+							h.di)));
 			};
 			var firstChoice = function () {
-				var _v6 = A2($elm$core$Maybe$andThen, found, h.cu);
+				var _v6 = A2($elm$core$Maybe$andThen, found, h.cC);
 				if (!_v6.$) {
 					var p = _v6.a;
 					return $elm$core$Maybe$Just(p);
@@ -10763,27 +11295,27 @@ var $author$project$Machine$gotHerd = F2(
 						A2(
 							$elm$core$List$map,
 							function ($) {
-								return $.b4;
+								return $.cc;
 							},
-							h.c6));
+							h.di));
 				}
 			}();
 			var asleep = function (d) {
-				return (!_Utils_eq(model.s, $elm$core$Maybe$Nothing)) && ((d.bG !== '') && (!A2(
+				return (!_Utils_eq(model.r, $elm$core$Maybe$Nothing)) && ((d.bP !== '') && (!A2(
 					$elm$core$List$any,
 					function (a) {
-						return _Utils_eq(a.b4.bG, d.bG);
+						return _Utils_eq(a.cc.bP, d.bP);
 					},
-					h.c6)));
+					h.di)));
 			};
 			var _v1 = $author$project$Machine$connected(
 				_Utils_update(
 					model,
 					{
-						s: $elm$core$Maybe$Just(h),
-						dD: $author$project$Machine$firstOf(
+						r: $elm$core$Maybe$Just(h),
+						dP: $author$project$Machine$firstOf(
 							_List_fromArray(
-								[h.bG, model.dD]))
+								[h.bP, model.dP]))
 					}));
 			var m = _v1.a;
 			var fx = _v1.b;
@@ -10796,7 +11328,7 @@ var $author$project$Machine$gotHerd = F2(
 						fx,
 						A3(
 							$author$project$Machine$switchTo,
-							{Q: false, aP: false},
+							{R: false, aV: false},
 							d,
 							m));
 				} else {
@@ -10832,7 +11364,7 @@ var $author$project$Machine$gotHerd = F2(
 								fx,
 								A3(
 									$author$project$Machine$switchTo,
-									{Q: false, aP: true},
+									{R: false, aV: true},
 									other,
 									m));
 						} else {
@@ -10860,23 +11392,16 @@ var $author$project$Machine$inHerd = F2(
 				A2(
 					$elm$core$Basics$composeR,
 					function ($) {
-						return $.c6;
+						return $.di;
 					},
 					$elm$core$List$any(
 						function (a) {
-							return _Utils_eq(a.b4.aV, d.aV);
+							return _Utils_eq(a.cc.a$, d.a$);
 						})),
-				model.s));
+				model.r));
 	});
-var $author$project$Machine$answering = function (exchange) {
-	if (exchange.$ === 1) {
-		return true;
-	} else {
-		return false;
-	}
-};
 var $author$project$Machine$quiet = function (model) {
-	return _Utils_eq(model.a, $author$project$Machine$Idle) && (!$author$project$Machine$answering(model.i));
+	return _Utils_eq(model.a, $author$project$Machine$Idle) && (!$author$project$Machine$answering(model.h));
 };
 var $author$project$Machine$gotPicked = F2(
 	function (result, model) {
@@ -10890,22 +11415,22 @@ var $author$project$Machine$gotPicked = F2(
 			var _v1 = $author$project$Machine$connected(model);
 			var m = _v1.a;
 			var fx = _v1.b;
-			var _v2 = p.cu;
+			var _v2 = p.cC;
 			if (!_v2.$) {
 				var d = _v2.a;
 				return ((!_Utils_eq(
-					$elm$core$Maybe$Just(d.aV),
+					$elm$core$Maybe$Just(d.a$),
 					A2(
 						$elm$core$Maybe$map,
 						function ($) {
-							return $.aV;
+							return $.a$;
 						},
 						$author$project$Machine$destOf(m)))) && ($author$project$Machine$quiet(m) && A2($author$project$Machine$inHerd, d, m))) ? A2(
 					$author$project$Machine$andAlso,
 					fx,
 					A3(
 						$author$project$Machine$switchTo,
-						{Q: false, aP: false},
+						{R: false, aV: false},
 						d,
 						m)) : _Utils_Tuple2(m, fx);
 			} else {
@@ -10914,7 +11439,7 @@ var $author$project$Machine$gotPicked = F2(
 		}
 	});
 var $author$project$Machine$newAnswering = function (d) {
-	return {c8: _List_Nil, db: 0, b4: d, ah: _List_Nil, S: $elm$core$Maybe$Nothing, G: $author$project$Machine$Choosing, M: _List_Nil, l: ''};
+	return {dk: _List_Nil, dn: 0, cc: d, ak: _List_Nil, U: $elm$core$Maybe$Nothing, G: $author$project$Machine$Choosing, N: _List_Nil, l: ''};
 };
 var $author$project$Machine$gotPrompt = F3(
 	function (t, result, model) {
@@ -10929,20 +11454,20 @@ var $author$project$Machine$gotPrompt = F3(
 				var before = A2(
 					$elm$core$Maybe$map,
 					function ($) {
-						return $.aO;
+						return $.aU;
 					},
-					seen.d6);
-				var _new = (p.bh !== 5) && (!_Utils_eq(
+					seen.ej);
+				var _new = (p.bq !== 5) && (!_Utils_eq(
 					before,
-					$elm$core$Maybe$Just(p.aO)));
+					$elm$core$Maybe$Just(p.aU)));
 				var sheet = function () {
 					var _v2 = model.g;
 					if (_v2.$ === 4) {
 						var a = _v2.a;
-						return (_Utils_eq(a.b4.aV, t) && ((!_Utils_eq(
+						return (_Utils_eq(a.cc.a$, t) && ((!_Utils_eq(
 							before,
-							$elm$core$Maybe$Just(p.aO))) && (!_Utils_eq(a.G, $author$project$Machine$Posting)))) ? $author$project$Machine$AnswerSheet(
-							$author$project$Machine$newAnswering(a.b4)) : model.g;
+							$elm$core$Maybe$Just(p.aU))) && (!_Utils_eq(a.G, $author$project$Machine$Posting)))) ? $author$project$Machine$AnswerSheet(
+							$author$project$Machine$newAnswering(a.cc)) : model.g;
 					} else {
 						return model.g;
 					}
@@ -10951,7 +11476,7 @@ var $author$project$Machine$gotPrompt = F3(
 					_Utils_update(
 						model,
 						{
-							U: _new ? A2($elm$core$Dict$remove, key, model.U) : model.U,
+							W: _new ? A2($elm$core$Dict$remove, key, model.W) : model.W,
 							o: A3(
 								$elm$core$Dict$insert,
 								key,
@@ -10959,7 +11484,7 @@ var $author$project$Machine$gotPrompt = F3(
 									seen,
 									{
 										d: false,
-										d6: $elm$core$Maybe$Just(p)
+										ej: $elm$core$Maybe$Just(p)
 									}),
 								model.o),
 							g: sheet
@@ -10991,28 +11516,28 @@ var $author$project$Machine$took = F4(
 				{
 					x: $author$project$Machine$Loaded(
 						{
-							dl: $elm$core$Maybe$Just(log.dl),
-							dJ: log.dJ,
-							bi: known,
-							ee: log.ee
+							dx: $elm$core$Maybe$Just(log.dx),
+							dV: log.dV,
+							br: known,
+							er: log.er
 						}),
-					u: A2($author$project$Machine$settleMine, log.dJ, conv.u)
+					u: A2($author$project$Machine$settleMine, log.dV, conv.u)
 				});
 		};
 		var late = A2(
 			$elm$core$List$map,
 			function ($) {
-				return $.aO;
+				return $.aU;
 			},
 			A2(
 				$elm$core$List$filter,
 				function ($) {
-					return $.dL;
+					return $.dX;
 				},
-				log.dJ));
+				log.dV));
 		var _v0 = conv.x;
 		if (!_v0.$) {
-			var greet = _v0.a.Q;
+			var greet = _v0.a.R;
 			var m = _Utils_update(
 				model,
 				{
@@ -11027,7 +11552,7 @@ var $author$project$Machine$took = F4(
 						$elm$core$List$filter,
 						$elm$core$Basics$neq(''),
 						_List_fromArray(
-							[hello, log.ee])));
+							[hello, log.er])));
 				return ((text !== '') && ((!model.z) && $author$project$Machine$quiet(model))) ? A3($author$project$Machine$read, $elm$core$Maybe$Nothing, text, m) : _Utils_Tuple2(m, _List_Nil);
 			} else {
 				return _Utils_Tuple2(m, _List_Nil);
@@ -11037,15 +11562,15 @@ var $author$project$Machine$took = F4(
 			var news = A2(
 				$elm$core$List$filter,
 				function (i) {
-					return i.dL && (!A2($elm$core$List$member, i.aO, l.bi));
+					return i.dX && (!A2($elm$core$List$member, i.aU, l.br));
 				},
-				log.dJ);
-			var mineLast = _Utils_eq(log.ch, model.aQ);
+				log.dV);
+			var mineLast = _Utils_eq(log.cp, model.aW);
 			return ((!_Utils_eq(news, _List_Nil)) && (mineLast && (!$author$project$Machine$quiet(model)))) ? _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						e: loaded(l.bi)
+						e: loaded(l.br)
 					}),
 				_List_Nil) : (((!_Utils_eq(news, _List_Nil)) && (mineLast && (!model.z))) ? A3(
 				$elm$core$List$foldl,
@@ -11053,7 +11578,7 @@ var $author$project$Machine$took = F4(
 					function (i, acc) {
 						return A2(
 							$author$project$Machine$andThenStep,
-							A2($author$project$Machine$read, $elm$core$Maybe$Nothing, i.cX),
+							A2($author$project$Machine$read, $elm$core$Maybe$Nothing, i.c2),
 							acc);
 					}),
 				_Utils_Tuple2(
@@ -11095,13 +11620,13 @@ var $author$project$Machine$gotTalk = F3(
 			A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.aV;
+					return $.a$;
 				},
 				$author$project$Machine$destOf(model)),
 			$elm$core$Maybe$Just(t));
 		if (result.$ === 1) {
 			if ((result.a.$ === 3) && (result.a.a === 404)) {
-				var _v1 = _Utils_eq(model.s, $elm$core$Maybe$Nothing) ? _Utils_Tuple2(model, _List_Nil) : $author$project$Machine$connected(model);
+				var _v1 = _Utils_eq(model.r, $elm$core$Maybe$Nothing) ? _Utils_Tuple2(model, _List_Nil) : $author$project$Machine$connected(model);
 				var m = _v1.a;
 				var fx = _v1.b;
 				return forUs ? _Utils_Tuple2(
@@ -11112,7 +11637,7 @@ var $author$project$Machine$gotTalk = F3(
 								$author$project$Machine$withLog,
 								function (_v2) {
 									return $author$project$Machine$Loaded(
-										{dl: $elm$core$Maybe$Nothing, dJ: _List_Nil, bi: _List_Nil, ee: ''});
+										{dx: $elm$core$Maybe$Nothing, dV: _List_Nil, br: _List_Nil, er: ''});
 								},
 								m.e)
 						}),
@@ -11155,7 +11680,7 @@ var $author$project$Machine$gotTalk = F3(
 														_Utils_update(
 															l,
 															{
-																dl: $elm$core$Maybe$Just(c)
+																dx: $elm$core$Maybe$Just(c)
 															}))
 												}))
 									}),
@@ -11197,7 +11722,7 @@ var $elm$core$String$replace = F3(
 			A2($elm$core$String$split, before, string));
 	});
 var $author$project$Machine$iconOf = function (computer) {
-	var link = $author$project$Api$linkToString(computer.dO);
+	var link = $author$project$Api$linkToString(computer.d$);
 	return A3($elm$core$String$replace, '/?k=', '/icon.png?k=', link);
 };
 var $author$project$Machine$isAnswering = function (model) {
@@ -11254,6 +11779,91 @@ var $author$project$Machine$leaveVoiceSheet = function (model) {
 		return _Utils_Tuple2(model, _List_Nil);
 	}
 };
+var $elm$core$String$lines = _String_lines;
+var $author$project$Work$short = function (s) {
+	return ($elm$core$String$length(s) > 90) ? ($elm$core$String$trimRight(
+		A2($elm$core$String$left, 89, s)) + '…') : s;
+};
+var $author$project$Work$spinnerGlyphs = _List_fromArray(
+	['·', '✢', '✳', '✶', '✻', '✽', '*', '✺', '✹', '✷', '✸']);
+var $author$project$Work$spinner = function (l) {
+	var _v0 = $elm$core$String$uncons(l);
+	if (!_v0.$) {
+		var _v1 = _v0.a;
+		var c = _v1.a;
+		var rest = _v1.b;
+		var words = $elm$core$String$trim(rest);
+		var cut = function () {
+			var _v2 = A2($elm$core$String$indexes, ' (', words);
+			if (_v2.b) {
+				var at = _v2.a;
+				return A2($elm$core$String$left, at, words);
+			} else {
+				return words;
+			}
+		}();
+		return (A2($elm$core$List$member, c, $author$project$Work$spinnerGlyphs) && (A2($elm$core$String$startsWith, ' ', rest) && ((A2($elm$core$String$contains, '…', words) || A2($elm$core$String$contains, 'esc to interrupt', words)) && ($elm$core$String$trim(cut) !== '')))) ? $elm$core$Maybe$Just(
+			$author$project$Work$short(
+				$elm$core$String$trim(cut))) : $elm$core$Maybe$Nothing;
+	} else {
+		return $elm$core$Maybe$Nothing;
+	}
+};
+var $author$project$Work$tool = function (l) {
+	if (A2($elm$core$String$startsWith, '⏺ ', l)) {
+		var call = $elm$core$String$trim(
+			A2($elm$core$String$dropLeft, 2, l));
+		var name = A2(
+			$elm$core$Maybe$withDefault,
+			'',
+			$elm$core$List$head(
+				A2($elm$core$String$split, '(', call)));
+		return (A2($elm$core$String$contains, '(', call) && ((name !== '') && (!A2($elm$core$String$contains, ' ', name)))) ? $elm$core$Maybe$Just(
+			$author$project$Work$short(call)) : $elm$core$Maybe$Nothing;
+	} else {
+		return $elm$core$Maybe$Nothing;
+	}
+};
+var $author$project$Work$lineFromScreen = function (screen) {
+	var lines = $elm$core$List$reverse(
+		A2(
+			$elm$core$List$map,
+			$elm$core$String$trim,
+			$elm$core$String$lines(screen)));
+	var firstJust = F2(
+		function (f, list) {
+			firstJust:
+			while (true) {
+				if (list.b) {
+					var x = list.a;
+					var rest = list.b;
+					var _v1 = f(x);
+					if (!_v1.$) {
+						var y = _v1.a;
+						return $elm$core$Maybe$Just(y);
+					} else {
+						var $temp$f = f,
+							$temp$list = rest;
+						f = $temp$f;
+						list = $temp$list;
+						continue firstJust;
+					}
+				} else {
+					return $elm$core$Maybe$Nothing;
+				}
+			}
+		});
+	var _v2 = A2(firstJust, $author$project$Work$spinner, lines);
+	if (!_v2.$) {
+		var s = _v2.a;
+		return s;
+	} else {
+		return A2(
+			$elm$core$Maybe$withDefault,
+			'',
+			A2(firstJust, $author$project$Work$tool, lines));
+	}
+};
 var $author$project$Machine$Opening = function (a) {
 	return {$: 0, a: a};
 };
@@ -11280,18 +11890,18 @@ var $author$project$Machine$listen = F2(
 				{
 					a: $author$project$Machine$Listening(
 						{
-							bd: false,
+							bj: false,
 							c: heard,
-							aR: $author$project$Machine$Opening(open),
-							aq: $author$project$Machine$Pressing(hold)
+							aX: $author$project$Machine$Opening(open),
+							av: $author$project$Machine$Pressing(hold)
 						})
 				}),
 			_Utils_ap(
 				_List_fromArray(
 					[
 						$author$project$Machine$Host($author$project$Protocol$SpeechStart),
-						A2($author$project$Machine$Timer, hold, $author$project$Machine$limits.bE),
-						A2($author$project$Machine$Timer, open, $author$project$Machine$limits.ck),
+						A2($author$project$Machine$Timer, hold, $author$project$Machine$limits.bN),
+						A2($author$project$Machine$Timer, open, $author$project$Machine$limits.cs),
 						$author$project$Machine$Host(
 						$author$project$Protocol$Haptic(0))
 					]),
@@ -11308,11 +11918,11 @@ var $author$project$Machine$listen = F2(
 var $author$project$Machine$lostAnswer = F3(
 	function (stream, trouble, model) {
 		return _Utils_eq(
-			$author$project$Machine$streamOf(model.i),
+			$author$project$Machine$streamOf(model.h),
 			$elm$core$Maybe$Just(stream)) ? _Utils_Tuple2(
 			_Utils_update(
 				model,
-				{w: trouble, i: $author$project$Machine$Quiet}),
+				{w: trouble, h: $author$project$Machine$Quiet}),
 			_List_Nil) : _Utils_Tuple2(model, _List_Nil);
 	});
 var $author$project$Machine$micOff = function (turn) {
@@ -11331,7 +11941,7 @@ var $author$project$Machine$micOff = function (turn) {
 			var f = turn.a;
 			return A2(
 				$author$project$Machine$when,
-				f.X,
+				f._,
 				_List_fromArray(
 					[
 						$author$project$Machine$Host($author$project$Protocol$SpeechAbort)
@@ -11346,14 +11956,14 @@ var $elm$core$Basics$min = F2(
 	});
 var $author$project$Machine$nextClipIf = F3(
 	function (clip, why, model) {
-		var _v0 = model.c_;
+		var _v0 = model.c5;
 		if (_v0.$ === 1) {
 			var r = _v0.a;
-			if (!_Utils_eq(r.aD.aO, clip)) {
+			if (!_Utils_eq(r.aI.aU, clip)) {
 				return _Utils_Tuple2(model, _List_Nil);
 			} else {
 				var _v1 = function () {
-					var _v2 = r.Z;
+					var _v2 = r.ab;
 					if (_v2.b) {
 						var first = _v2.a;
 						var rest = _v2.b;
@@ -11364,24 +11974,24 @@ var $author$project$Machine$nextClipIf = F3(
 							_Utils_update(
 								m1,
 								{
-									c_: $author$project$Machine$Reading(
+									c5: $author$project$Machine$Reading(
 										{
-											Z: rest,
-											aD: first,
-											bo: $author$project$Machine$Loading(timer)
+											ab: rest,
+											aI: first,
+											by: $author$project$Machine$Loading(timer)
 										})
 								}),
 							_List_fromArray(
 								[
 									$author$project$Machine$Host(
-									$author$project$Protocol$AudioPlay(first.aO)),
-									A2($author$project$Machine$Timer, timer, $author$project$Machine$limits.bw)
+									$author$project$Protocol$AudioPlay(first.aU)),
+									A2($author$project$Machine$Timer, timer, $author$project$Machine$limits.bH)
 								]));
 					} else {
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
-								{c_: $author$project$Machine$Silent}),
+								{c5: $author$project$Machine$Silent}),
 							_List_Nil);
 					}
 				}();
@@ -11406,10 +12016,10 @@ var $author$project$Machine$AskPrompt = function (a) {
 };
 var $author$project$Machine$openAnswer = F2(
 	function (d, model) {
-		var key = $author$project$Api$terminalToString(d.aV);
+		var key = $author$project$Api$terminalToString(d.a$);
 		var seen = A2(
 			$elm$core$Maybe$withDefault,
-			{d: false, d6: $elm$core$Maybe$Nothing, eh: 0},
+			{d: false, ej: $elm$core$Maybe$Nothing, eu: 0},
 			A2($elm$core$Dict$get, key, model.o));
 		var _v0 = $author$project$Machine$leaveVoiceSheet(model);
 		var hushed = _v0.a;
@@ -11425,7 +12035,7 @@ var $author$project$Machine$openAnswer = F2(
 							seen,
 							{d: true}),
 						model.o),
-					ab: $author$project$Machine$NotRemoving,
+					ae: $author$project$Machine$NotRemoving,
 					g: $author$project$Machine$AnswerSheet(
 						$author$project$Machine$newAnswering(d))
 				}),
@@ -11454,20 +12064,20 @@ var $author$project$Machine$phraseNow = F2(
 					A2(
 						$elm$core$List$filter,
 						$elm$core$Basics$neq(''),
-						$elm$core$String$words(f.at))),
+						$elm$core$String$words(f.ay))),
 				$elm$core$String$words(now)));
 		return ($elm$core$String$trim(text) === '') ? _List_Nil : _List_fromArray(
 			[
 				$author$project$Machine$Host(
 				$author$project$Protocol$EditPhrase(
 					{
-						dy: _final,
-						aO: f.ao,
-						cX: $elm$core$String$trim(text)
+						dK: _final,
+						aU: f.at,
+						c2: $elm$core$String$trim(text)
 					}))
 			]);
 	});
-var $author$project$Machine$fileLimits = {bY: (100 * 1024) * 1024, cm: 10};
+var $author$project$Machine$fileLimits = {b4: (100 * 1024) * 1024, cu: 10};
 var $author$project$Api$uploadUrl = F2(
 	function (server, f) {
 		return A3(
@@ -11476,17 +12086,17 @@ var $author$project$Api$uploadUrl = F2(
 			'upload',
 			_List_fromArray(
 				[
-					A2($elm$url$Url$Builder$string, 'name', f.aC),
-					A2($elm$url$Url$Builder$string, 'type', f.bK)
+					A2($elm$url$Url$Builder$string, 'name', f.aH),
+					A2($elm$url$Url$Builder$string, 'type', f.bS)
 				]));
 	});
 var $author$project$Machine$pickFiles = F2(
 	function (picked, model) {
-		var room = $author$project$Machine$fileLimits.cm - $elm$core$List$length(model.h);
+		var room = $author$project$Machine$fileLimits.cu - $elm$core$List$length(model.i);
 		var fits = A2(
 			$elm$core$List$filter,
 			function (p) {
-				return _Utils_cmp(p.cO, $author$project$Machine$fileLimits.bY) < 1;
+				return _Utils_cmp(p.cW, $author$project$Machine$fileLimits.b4) < 1;
 			},
 			picked);
 		var taking = A2($elm$core$List$take, room, fits);
@@ -11506,18 +12116,18 @@ var $author$project$Machine$pickFiles = F2(
 					_Utils_update(
 						next,
 						{
-							h: _Utils_ap(
-								next.h,
+							i: _Utils_ap(
+								next.i,
 								_List_fromArray(
 									[
 										{
-										J: p.J,
-										aO: id,
-										bh: A2($author$project$Api$kindOf, p.bK, p.aC),
-										bK: p.bK,
-										aC: p.aC,
-										cO: p.cO,
-										aH: $author$project$Machine$Uploading(0)
+										K: p.K,
+										aU: id,
+										bq: A2($author$project$Api$kindOf, p.bS, p.aH),
+										bS: p.bS,
+										aH: p.aH,
+										cW: p.cW,
+										aM: $author$project$Machine$Uploading(0)
 									}
 									]))
 						}),
@@ -11528,12 +12138,12 @@ var $author$project$Machine$pickFiles = F2(
 								$author$project$Machine$Host(
 								$author$project$Protocol$UploadStart(
 									{
-										J: p.J,
-										aO: id,
-										aW: A2(
+										K: p.K,
+										aU: id,
+										a0: A2(
 											$author$project$Api$uploadUrl,
-											model.ad,
-											{bK: p.bK, aC: p.aC})
+											model.ag,
+											{bS: p.bS, aH: p.aH})
 									}))
 							])));
 			});
@@ -11576,7 +12186,7 @@ var $author$project$Machine$pollTalk = function (model) {
 		var c = _v0.b;
 		var talk = A2(
 			$author$project$Machine$when,
-			!asking.aU,
+			!asking.a_,
 			_List_fromArray(
 				[
 					A2(
@@ -11586,7 +12196,7 @@ var $author$project$Machine$pollTalk = function (model) {
 				]));
 		var picked = A2(
 			$author$project$Machine$when,
-			(!asking.cu) && $author$project$Machine$quiet(model),
+			(!asking.cC) && $author$project$Machine$quiet(model),
 			_List_fromArray(
 				[$author$project$Machine$AskPicked]));
 		return _Utils_Tuple2(
@@ -11596,19 +12206,19 @@ var $author$project$Machine$pollTalk = function (model) {
 					d: _Utils_update(
 						asking,
 						{
-							cu: asking.cu || (!_Utils_eq(picked, _List_Nil)),
-							aU: asking.aU || (!_Utils_eq(talk, _List_Nil))
+							cC: asking.cC || (!_Utils_eq(picked, _List_Nil)),
+							a_: asking.a_ || (!_Utils_eq(talk, _List_Nil))
 						})
 				}),
 			_Utils_ap(talk, picked));
 	} else {
-		return asking.s ? _Utils_Tuple2(model, _List_Nil) : _Utils_Tuple2(
+		return asking.r ? _Utils_Tuple2(model, _List_Nil) : _Utils_Tuple2(
 			_Utils_update(
 				model,
 				{
 					d: _Utils_update(
 						asking,
-						{s: true})
+						{r: true})
 				}),
 			_List_fromArray(
 				[$author$project$Machine$AskHerd]));
@@ -11619,16 +12229,16 @@ var $author$project$Machine$promptOf = F2(
 		return A2(
 			$elm$core$Maybe$andThen,
 			function (p) {
-				return (p.bh === 5) ? $elm$core$Maybe$Nothing : $elm$core$Maybe$Just(p);
+				return (p.bq === 5) ? $elm$core$Maybe$Nothing : $elm$core$Maybe$Just(p);
 			},
 			A2(
 				$elm$core$Maybe$andThen,
 				function ($) {
-					return $.d6;
+					return $.ej;
 				},
 				A2(
 					$elm$core$Dict$get,
-					$author$project$Api$terminalToString(d.aV),
+					$author$project$Api$terminalToString(d.a$),
 					model.o)));
 	});
 var $elm$core$Dict$filter = F2(
@@ -11643,20 +12253,20 @@ var $elm$core$Dict$filter = F2(
 			dict);
 	});
 var $author$project$Machine$promptsFromHerd = function (model) {
-	var _v0 = model.s;
+	var _v0 = model.r;
 	if (_v0.$ === 1) {
 		return _Utils_Tuple2(model, _List_Nil);
 	} else {
 		var h = _v0.a;
 		var key = function (a) {
-			return $author$project$Api$terminalToString(a.b4.aV);
+			return $author$project$Api$terminalToString(a.cc.a$);
 		};
 		var blocked = A2(
 			$elm$core$List$filter,
 			function (a) {
-				return a.cR === 1;
+				return a.bX === 1;
 			},
-			h.c6);
+			h.di);
 		var kept = A2(
 			$elm$core$Dict$filter,
 			F2(
@@ -11680,15 +12290,15 @@ var $author$project$Machine$promptsFromHerd = function (model) {
 				return true;
 			} else {
 				var seen = _v1.a;
-				return (!seen.d) && ((!_Utils_eq(seen.eh, a.eh)) || (A2(
+				return (!seen.d) && ((!_Utils_eq(seen.eu, a.eu)) || (A2(
 					$elm$core$Maybe$withDefault,
 					5,
 					A2(
 						$elm$core$Maybe$map,
 						function ($) {
-							return $.bh;
+							return $.bq;
 						},
-						seen.d6)) === 5));
+						seen.ej)) === 5));
 			}
 		};
 		var asks = A2($elm$core$List$filter, stale, blocked);
@@ -11701,16 +12311,16 @@ var $author$project$Machine$promptsFromHerd = function (model) {
 						key(a),
 						{
 							d: true,
-							d6: A2(
+							ej: A2(
 								$elm$core$Maybe$andThen,
 								function ($) {
-									return $.d6;
+									return $.ej;
 								},
 								A2(
 									$elm$core$Dict$get,
 									key(a),
 									kept)),
-							eh: a.eh
+							eu: a.eu
 						},
 						d);
 				}),
@@ -11725,7 +12335,7 @@ var $author$project$Machine$promptsFromHerd = function (model) {
 				A2(
 					$elm$core$Basics$composeR,
 					function ($) {
-						return $.b4;
+						return $.cc;
 					},
 					$author$project$Machine$AskPrompt),
 				asks));
@@ -11756,19 +12366,6 @@ var $author$project$Machine$isNotUploaded = function (upload) {
 		return false;
 	}
 };
-var $author$project$Machine$logItems = function (current) {
-	if (current.$ === 1) {
-		var log = current.b.x;
-		if (log.$ === 1) {
-			var l = log.a;
-			return l.dJ;
-		} else {
-			return _List_Nil;
-		}
-	} else {
-		return _List_Nil;
-	}
-};
 var $author$project$Api$sendBody = function (m) {
 	return $elm$json$Json$Encode$object(
 		_Utils_ap(
@@ -11777,51 +12374,23 @@ var $author$project$Api$sendBody = function (m) {
 					_Utils_Tuple2(
 					'terminal',
 					$elm$json$Json$Encode$string(
-						$author$project$Api$terminalToString(m.b4.aV))),
+						$author$project$Api$terminalToString(m.cc.a$))),
 					_Utils_Tuple2(
 					'words',
-					$elm$json$Json$Encode$string(m.ew)),
+					$elm$json$Json$Encode$string(m.eI)),
 					_Utils_Tuple2(
 					'speak',
 					$elm$json$Json$Encode$bool(true)),
 					_Utils_Tuple2(
 					'from',
-					$elm$json$Json$Encode$string(m.dA))
+					$elm$json$Json$Encode$string(m.dM))
 				]),
-			_Utils_eq(m.bA, _List_Nil) ? _List_Nil : _List_fromArray(
+			_Utils_eq(m.bK, _List_Nil) ? _List_Nil : _List_fromArray(
 				[
 					_Utils_Tuple2(
 					'files',
-					A2($elm$json$Json$Encode$list, $elm$json$Json$Encode$string, m.bA))
+					A2($elm$json$Json$Encode$list, $elm$json$Json$Encode$string, m.bK))
 				])));
-};
-var $author$project$Machine$upOf = function (a) {
-	var _v0 = a.aH;
-	if (_v0.$ === 1) {
-		var ref = _v0.a;
-		return $elm$core$Maybe$Just(ref);
-	} else {
-		return $elm$core$Maybe$Nothing;
-	}
-};
-var $author$project$Machine$working = function (model) {
-	var _v0 = _Utils_Tuple3(model.c_, model.i, model.a);
-	if (_v0.a.$ === 1) {
-		return false;
-	} else {
-		if (_v0.b.$ === 1) {
-			var _v1 = _v0.a;
-			return true;
-		} else {
-			if (_v0.c.$ === 4) {
-				var _v2 = _v0.a;
-				var s = _v0.c.a;
-				return s.bH;
-			} else {
-				return false;
-			}
-		}
-	}
 };
 var $author$project$Machine$sendWords = F2(
 	function (raw, before) {
@@ -11832,20 +12401,20 @@ var $author$project$Machine$sendWords = F2(
 				case 1:
 					return _Utils_update(
 						before,
-						{aT: true});
+						{aZ: true});
 				case 2:
 					return _Utils_update(
 						before,
-						{aT: true});
+						{aZ: true});
 				case 3:
 					return _Utils_update(
 						before,
-						{aT: true});
+						{aZ: true});
 				default:
 					return before;
 			}
 		}();
-		if ((words === '') && $elm$core$List$isEmpty(model.h)) {
+		if ((words === '') && $elm$core$List$isEmpty(model.i)) {
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
@@ -11857,14 +12426,14 @@ var $author$project$Machine$sendWords = F2(
 				A2(
 					$elm$core$Basics$composeR,
 					function ($) {
-						return $.aH;
+						return $.aM;
 					},
 					$author$project$Machine$isUploading),
-				model.h)) {
+				model.i)) {
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{ac: true, a: $author$project$Machine$Idle, l: words}),
+						{af: true, a: $author$project$Machine$Idle, l: words}),
 					$author$project$Machine$micOff(model.a));
 			} else {
 				if (A2(
@@ -11872,17 +12441,17 @@ var $author$project$Machine$sendWords = F2(
 					A2(
 						$elm$core$Basics$composeR,
 						function ($) {
-							return $.aH;
+							return $.aM;
 						},
 						$author$project$Machine$isNotUploaded),
-					model.h)) {
+					model.i)) {
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
 							{
-								ac: false,
+								af: false,
 								a: $author$project$Machine$Failed(
-									{ar: $author$project$Machine$FilesNotUp, ew: words})
+									{aw: $author$project$Machine$FilesNotUp, eI: words})
 							}),
 						A2(
 							$elm$core$List$cons,
@@ -11898,7 +12467,7 @@ var $author$project$Machine$sendWords = F2(
 								model,
 								{
 									a: $author$project$Machine$Failed(
-										{ar: $author$project$Machine$NoAgentYet, ew: words})
+										{aw: $author$project$Machine$NoAgentYet, eI: words})
 								}),
 							A2(
 								$elm$core$List$cons,
@@ -11910,7 +12479,7 @@ var $author$project$Machine$sendWords = F2(
 							var _v2 = _v0.a;
 							var d = _v2.a;
 							var _v3 = _v0.b;
-							var files = A2($elm$core$List$filterMap, $author$project$Machine$upOf, model.h);
+							var files = A2($elm$core$List$filterMap, $author$project$Machine$upOf, model.i);
 							var _v4 = $author$project$Machine$fresh(model);
 							var stream = _v4.a;
 							var m1 = _v4.b;
@@ -11924,26 +12493,26 @@ var $author$project$Machine$sendWords = F2(
 								_Utils_update(
 									hushed,
 									{
-										U: A2(
+										W: A2(
 											$elm$core$Dict$remove,
-											$author$project$Api$terminalToString(d.aV),
-											model.U),
-										a0: $author$project$Machine$working(model) ? (model.a0 + 1) : 0,
+											$author$project$Api$terminalToString(d.a$),
+											model.W),
+										a6: $author$project$Machine$working(model) ? (model.a6 + 1) : 0,
 										n: $elm$core$Maybe$Nothing,
-										ac: false,
+										af: false,
 										a: $author$project$Machine$Sending(
 											{
-												P: A3(
+												Q: A3(
 													$author$project$Machine$countYou,
 													words,
 													$elm$core$List$length(files),
 													$author$project$Machine$logItems(model.e)),
-												bA: files,
-												bH: $author$project$Machine$working(model),
+												bK: files,
+												bQ: $author$project$Machine$working(model),
 												B: stream,
 												p: stream,
-												af: d,
-												ew: words
+												ai: d,
+												eI: words
 											})
 									}),
 								_Utils_ap(
@@ -11953,23 +12522,23 @@ var $author$project$Machine$sendWords = F2(
 											A3(
 												$author$project$Protocol$SendOpen,
 												stream,
-												A3($author$project$Api$url, model.ad, 'send', _List_Nil),
+												A3($author$project$Api$url, model.ag, 'send', _List_Nil),
 												$author$project$Api$sendBody(
 													{
-														b4: d,
-														bA: A2(
+														cc: d,
+														bK: A2(
 															$elm$core$List$map,
 															function ($) {
-																return $.aO;
+																return $.aU;
 															},
 															files),
-														dA: model.aQ,
-														ew: words
+														dM: model.aW,
+														eI: words
 													}))),
 											A2(
 											$author$project$Machine$Timer,
 											stream,
-											$elm$core$List$isEmpty(files) ? $author$project$Machine$limits.cM : $author$project$Machine$limits.b8),
+											$elm$core$List$isEmpty(files) ? $author$project$Machine$limits.cU : $author$project$Machine$limits.cg),
 											$author$project$Machine$Host(
 											$author$project$Protocol$Haptic(1))
 										]),
@@ -11983,7 +12552,7 @@ var $author$project$Machine$sendWords = F2(
 									model,
 									{
 										a: $author$project$Machine$Failed(
-											{ar: $author$project$Machine$NotConnected, ew: words})
+											{aw: $author$project$Machine$NotConnected, eI: words})
 									}),
 								A2(
 									$elm$core$List$cons,
@@ -11997,17 +12566,17 @@ var $author$project$Machine$sendWords = F2(
 		}
 	});
 var $author$project$Machine$sendIfUp = function (model) {
-	return (model.ac && (_Utils_eq(model.a, $author$project$Machine$Idle) && A2(
+	return (model.af && (_Utils_eq(model.a, $author$project$Machine$Idle) && A2(
 		$elm$core$List$all,
 		function (a) {
 			return !_Utils_eq(
 				$author$project$Machine$upOf(a),
 				$elm$core$Maybe$Nothing);
 		},
-		model.h))) ? (($elm$core$List$isEmpty(model.h) && ($elm$core$String$trim(model.l) === '')) ? _Utils_Tuple2(
+		model.i))) ? (($elm$core$List$isEmpty(model.i) && ($elm$core$String$trim(model.l) === '')) ? _Utils_Tuple2(
 		_Utils_update(
 			model,
-			{ac: false}),
+			{af: false}),
 		_List_Nil) : A2(
 		$author$project$Machine$sendWords,
 		model.l,
@@ -12056,54 +12625,54 @@ var $author$project$Machine$sendingEvent = F3(
 							$elm$core$List$any,
 							function (f) {
 								return _Utils_eq(
-									$elm$core$Maybe$Just(f.aO),
+									$elm$core$Maybe$Just(f.aU),
 									A2(
 										$elm$core$Maybe$map,
 										function ($) {
-											return $.aO;
+											return $.aU;
 										},
 										$author$project$Machine$upOf(a)));
 							},
-							s.bA);
+							s.bK);
 					},
-					m2.h);
+					m2.i);
 				var gone = _v3.a;
 				var stay = _v3.b;
 				var here = $author$project$Machine$logItems(m2.e);
 				var mine = $author$project$Machine$MyWords(
-					{P: s.P, bA: s.bA, aO: wordsId, cX: s.ew});
+					{Q: s.Q, bK: s.bK, aU: wordsId, c2: s.eI});
 				return _Utils_Tuple2(
 					_Utils_update(
 						m2,
 						{
-							h: stay,
+							i: stay,
 							e: _Utils_eq(
 								A2(
 									$author$project$Machine$settleMine,
 									here,
 									_List_fromArray(
 										[mine])),
-								_List_Nil) ? m2.e : A3($author$project$Machine$addMine, s.af, mine, m2.e),
-							i: $author$project$Machine$Following(
+								_List_Nil) ? m2.e : A3($author$project$Machine$addMine, s.ai, mine, m2.e),
+							h: $author$project$Machine$Following(
 								{
-									P: s.P,
-									bc: $elm$core$List$length(s.bA),
-									be: false,
-									ee: s.ew,
+									Q: s.Q,
+									bi: $elm$core$List$length(s.bK),
+									bk: false,
+									er: s.eI,
 									B: s.B,
 									p: timer,
-									af: s.af,
-									ew: wordsId
+									ai: s.ai,
+									eI: wordsId
 								}),
-							a7: A2(
+							bc: A2(
 								$elm$core$List$take,
 								40,
-								_Utils_ap(gone, m2.a7)),
+								_Utils_ap(gone, m2.bc)),
 							a: $author$project$Machine$Idle
 						}),
 					_List_fromArray(
 						[
-							A2($author$project$Machine$Timer, timer, $author$project$Machine$limits.bu)
+							A2($author$project$Machine$Timer, timer, $author$project$Machine$limits.bG)
 						]));
 			case 8:
 				var text = event.a;
@@ -12113,8 +12682,8 @@ var $author$project$Machine$sendingEvent = F3(
 						{
 							a: $author$project$Machine$Failed(
 								{
-									ar: $author$project$Machine$AgentSaid(text),
-									ew: s.ew
+									aw: $author$project$Machine$AgentSaid(text),
+									eI: s.eI
 								})
 						}),
 					_List_fromArray(
@@ -12130,7 +12699,7 @@ var $author$project$Machine$sendingEvent = F3(
 						model,
 						{
 							a: $author$project$Machine$Failed(
-								{ar: $author$project$Machine$ConnectionLost, ew: s.ew})
+								{aw: $author$project$Machine$ConnectionLost, eI: s.eI})
 						}),
 					_List_fromArray(
 						[
@@ -12161,21 +12730,21 @@ var $author$project$Machine$setPicked = F2(
 	function (on, a) {
 		return _Utils_update(
 			a,
-			{cu: on});
+			{cC: on});
 	});
 var $author$project$Machine$setUpload = F3(
 	function (id, upload, model) {
 		return _Utils_update(
 			model,
 			{
-				h: A2(
+				i: A2(
 					$elm$core$List$map,
 					function (a) {
-						return _Utils_eq(a.aO, id) ? _Utils_update(
+						return _Utils_eq(a.aU, id) ? _Utils_update(
 							a,
-							{aH: upload}) : a;
+							{aM: upload}) : a;
 					},
-					model.h)
+					model.i)
 			});
 	});
 var $elm$core$List$sortBy = _List_sortBy;
@@ -12217,10 +12786,10 @@ var $author$project$Machine$yesNoOrLabel = F5(
 		if (A2($elm$core$List$member, all, yesWords)) {
 			var _v0 = firstWhere(
 				function (o) {
-					return (!o.dT) && ((!o.d4) && A2(
+					return (!o.d4) && ((!o.eh) && A2(
 						$elm$core$String$startsWith,
 						'yes',
-						$elm$core$String$toLower(o.dK)));
+						$elm$core$String$toLower(o.dW)));
 				});
 			if (!_v0.$) {
 				var n = _v0.a;
@@ -12228,14 +12797,14 @@ var $author$project$Machine$yesNoOrLabel = F5(
 			} else {
 				return firstWhere(
 					function (o) {
-						return (!o.dT) && (!o.d4);
+						return (!o.d4) && (!o.eh);
 					});
 			}
 		} else {
 			if (A2($elm$core$List$member, all, noWords)) {
 				return firstWhere(
 					function ($) {
-						return $.dT;
+						return $.d4;
 					});
 			} else {
 				return byLabel;
@@ -12285,7 +12854,7 @@ var $author$project$Machine$spokenPick = F2(
 				function (i, o) {
 					return _Utils_Tuple2(i + 1, o);
 				}),
-			q.cs);
+			q.cA);
 		var number = function (w) {
 			switch (w) {
 				case '1':
@@ -12367,7 +12936,7 @@ var $author$project$Machine$spokenPick = F2(
 					$elm$core$List$filter,
 					function (_v10) {
 						var o = _v10.b;
-						return !o.d4;
+						return !o.eh;
 					},
 					numbered)));
 		var ordinal = function (w) {
@@ -12421,7 +12990,7 @@ var $author$project$Machine$spokenPick = F2(
 		};
 		var fill = _List_fromArray(
 			['option', 'number', 'the', 'please', 'pick', 'choose', 'go', 'with', 'take', 'answer', 'its', 'lets', 'i', 'ill', 'id', 'choice', 'um', 'uh', 'like', 'want', 'say', 'okay', 'ok', 'oh', 'is', 'a', 'an', 'for', 'me']);
-		var count = $elm$core$List$length(q.cs);
+		var count = $elm$core$List$length(q.cA);
 		var inRange = function (n) {
 			return ((n >= 1) && (_Utils_cmp(n, count) < 1)) ? $elm$core$Maybe$Just(n) : $elm$core$Maybe$Nothing;
 		};
@@ -12441,8 +13010,8 @@ var $author$project$Machine$spokenPick = F2(
 					var l = A2(
 						$elm$core$String$join,
 						' ',
-						$author$project$Machine$plainWords(o.dK));
-					return (!o.d4) && ((l !== '') && (_Utils_eq(l, said_) || (($elm$core$String$length(said_) >= 4) && A2($elm$core$String$startsWith, said_, l))));
+						$author$project$Machine$plainWords(o.dW));
+					return (!o.eh) && ((l !== '') && (_Utils_eq(l, said_) || (($elm$core$String$length(said_) >= 4) && A2($elm$core$String$startsWith, said_, l))));
 				},
 				numbered);
 			if (fits.b && (!fits.b.b)) {
@@ -12506,13 +13075,13 @@ var $author$project$Machine$stoppedFixing = F2(
 							f,
 							{
 								c: {
-									ay: $author$project$Machine$wordsOf(f.c),
+									aD: $author$project$Machine$wordsOf(f.c),
 									m: _List_Nil
 								},
-								aN: false,
-								X: false,
-								ao: phrase,
-								at: ''
+								aT: false,
+								_: false,
+								at: phrase,
+								ay: ''
 							}))
 				}),
 			A2($author$project$Machine$phraseNow, true, f));
@@ -12528,7 +13097,7 @@ var $author$project$Machine$stopListening = function (model) {
 			return A3($author$project$Machine$keepWords, '', f.c, model);
 		case 3:
 			var f = _v0.a;
-			return f.X ? A2(
+			return f._ ? A2(
 				$author$project$Machine$andAlso,
 				_List_fromArray(
 					[
@@ -12540,7 +13109,7 @@ var $author$project$Machine$stopListening = function (model) {
 	}
 };
 var $author$project$Machine$submitTyped = function (model) {
-	if (($elm$core$String$trim(model.l) === '') && $elm$core$List$isEmpty(model.h)) {
+	if (($elm$core$String$trim(model.l) === '') && $elm$core$List$isEmpty(model.i)) {
 		return _Utils_Tuple2(model, _List_Nil);
 	} else {
 		var _v0 = model.a;
@@ -12550,7 +13119,7 @@ var $author$project$Machine$submitTyped = function (model) {
 				model.l,
 				_Utils_update(
 					model,
-					{aT: false, l: ''}));
+					{aZ: false, l: ''}));
 		} else {
 			return _Utils_Tuple2(model, _List_Nil);
 		}
@@ -12558,14 +13127,14 @@ var $author$project$Machine$submitTyped = function (model) {
 };
 var $author$project$Machine$tapped = F2(
 	function (l, model) {
-		return ((!$elm$core$List$isEmpty(model.h)) && ($author$project$Machine$wordsOf(l.c) === '')) ? A2($author$project$Machine$sendWords, '', model) : _Utils_Tuple2(
+		return ((!$elm$core$List$isEmpty(model.i)) && ($author$project$Machine$wordsOf(l.c) === '')) ? A2($author$project$Machine$sendWords, '', model) : _Utils_Tuple2(
 			_Utils_update(
 				model,
 				{
 					a: $author$project$Machine$Listening(
 						_Utils_update(
 							l,
-							{aq: $author$project$Machine$Tapped}))
+							{av: $author$project$Machine$Tapped}))
 				}),
 			_List_Nil);
 	});
@@ -12645,7 +13214,7 @@ var $author$project$Machine$withSheet = F2(
 		var _v0 = model.g;
 		if (_v0.$ === 4) {
 			var a = _v0.a;
-			var _v1 = A2($author$project$Machine$promptOf, model, a.b4);
+			var _v1 = A2($author$project$Machine$promptOf, model, a.cc);
 			if (!_v1.$) {
 				var p = _v1.a;
 				return A3(f, a, p, model);
@@ -12656,15 +13225,125 @@ var $author$project$Machine$withSheet = F2(
 			return _Utils_Tuple2(model, _List_Nil);
 		}
 	});
+var $author$project$Machine$workTimer = function (work) {
+	switch (work.$) {
+		case 2:
+			var t = work.a;
+			return $elm$core$Maybe$Just(t);
+		case 3:
+			var t = work.a;
+			return $elm$core$Maybe$Just(t);
+		case 4:
+			var t = work.a;
+			return $elm$core$Maybe$Just(t);
+		default:
+			return $elm$core$Maybe$Nothing;
+	}
+};
+var $author$project$Machine$WorkFading = function (a) {
+	return {$: 3, a: a};
+};
+var $author$project$Machine$WorkFolding = function (a) {
+	return {$: 4, a: a};
+};
+var $elm$core$Tuple$mapBoth = F3(
+	function (funcA, funcB, _v0) {
+		var x = _v0.a;
+		var y = _v0.b;
+		return _Utils_Tuple2(
+			funcA(x),
+			funcB(y));
+	});
+var $author$project$Machine$workTimerFired = F2(
+	function (id, model) {
+		if (_Utils_eq(
+			model.am,
+			$elm$core$Maybe$Just(id))) {
+			var _v0 = $author$project$Machine$fresh(
+				_Utils_update(
+					model,
+					{am: $elm$core$Maybe$Nothing}));
+			var t = _v0.a;
+			var m = _v0.b;
+			var look = _Utils_Tuple2(
+				_Utils_update(
+					m,
+					{
+						aq: $elm$core$Maybe$Just(t)
+					}),
+				_List_fromArray(
+					[
+						A2($author$project$Machine$Timer, t, $author$project$Machine$limits.da)
+					]));
+			var _v1 = $author$project$Machine$destOf(m);
+			if (!_v1.$) {
+				var d = _v1.a;
+				return (m.X || $author$project$Machine$working(m)) ? look : A3(
+					$elm$core$Tuple$mapBoth,
+					function (x) {
+						return _Utils_update(
+							x,
+							{X: true});
+					},
+					$elm$core$List$cons(
+						A2($author$project$Machine$askDoing, m, d)),
+					look);
+			} else {
+				return look;
+			}
+		} else {
+			if (_Utils_eq(
+				model.aq,
+				$elm$core$Maybe$Just(id))) {
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{aq: $elm$core$Maybe$Nothing}),
+					_List_Nil);
+			} else {
+				var next = F2(
+					function (work, ms) {
+						var _v3 = $author$project$Machine$fresh(model);
+						var t = _v3.a;
+						var m = _v3.b;
+						return _Utils_Tuple2(
+							_Utils_update(
+								m,
+								{
+									I: work(t)
+								}),
+							_List_fromArray(
+								[
+									A2($author$project$Machine$Timer, t, ms)
+								]));
+					});
+				var _v2 = model.I;
+				switch (_v2.$) {
+					case 2:
+						return A2(next, $author$project$Machine$WorkFading, $author$project$Machine$limits.c8);
+					case 3:
+						return A2(next, $author$project$Machine$WorkFolding, $author$project$Machine$limits.c9);
+					case 4:
+						return _Utils_Tuple2(
+							_Utils_update(
+								model,
+								{I: $author$project$Machine$NoWork}),
+							_List_Nil);
+					default:
+						return _Utils_Tuple2(model, _List_Nil);
+				}
+			}
+		}
+	});
 var $author$project$Machine$finish = F2(
 	function (l, model) {
-		var _v84 = l.aR;
-		if (!_v84.$) {
+		var _v86 = l.aX;
+		if (!_v86.$) {
 			return A2($author$project$Machine$settle, l.c, model);
 		} else {
-			var _v85 = $author$project$Machine$fresh(model);
-			var id = _v85.a;
-			var m = _v85.b;
+			var _v87 = $author$project$Machine$fresh(model);
+			var id = _v87.a;
+			var m = _v87.b;
 			return _Utils_Tuple2(
 				_Utils_update(
 					m,
@@ -12675,7 +13354,7 @@ var $author$project$Machine$finish = F2(
 				_List_fromArray(
 					[
 						$author$project$Machine$Host($author$project$Protocol$SpeechStop),
-						A2($author$project$Machine$Timer, id, $author$project$Machine$limits.ci)
+						A2($author$project$Machine$Timer, id, $author$project$Machine$limits.cq)
 					]));
 		}
 	});
@@ -12687,12 +13366,12 @@ var $author$project$Machine$fromHost = F2(
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{az: bottom}),
+						{aE: bottom}),
 					_List_Nil);
 			case 0:
-				var _v61 = model.a;
-				if (_v61.$ === 1) {
-					var l = _v61.a;
+				var _v63 = model.a;
+				if (_v63.$ === 1) {
+					var l = _v63.a;
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
@@ -12700,7 +13379,7 @@ var $author$project$Machine$fromHost = F2(
 								a: $author$project$Machine$Listening(
 									_Utils_update(
 										l,
-										{aR: $author$project$Machine$Open}))
+										{aX: $author$project$Machine$Open}))
 							}),
 						_List_Nil);
 				} else {
@@ -12708,10 +13387,10 @@ var $author$project$Machine$fromHost = F2(
 				}
 			case 1:
 				var pieces = message.a;
-				var _v62 = model.a;
-				switch (_v62.$) {
+				var _v64 = model.a;
+				switch (_v64.$) {
 					case 1:
-						var l = _v62.a;
+						var l = _v64.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
@@ -12720,17 +13399,17 @@ var $author$project$Machine$fromHost = F2(
 										_Utils_update(
 											l,
 											{
-												bd: false,
+												bj: false,
 												c: A2($author$project$Machine$withPieces, pieces, l.c),
-												aR: $author$project$Machine$Open
+												aX: $author$project$Machine$Open
 											}))
 								}),
 							_List_Nil);
 					case 2:
-						var f = _v62.a;
-						var _v63 = $author$project$Machine$fresh(model);
-						var id = _v63.a;
-						var m = _v63.b;
+						var f = _v64.a;
+						var _v65 = $author$project$Machine$fresh(model);
+						var id = _v65.a;
+						var m = _v65.b;
 						return _Utils_Tuple2(
 							_Utils_update(
 								m,
@@ -12743,26 +13422,26 @@ var $author$project$Machine$fromHost = F2(
 								}),
 							_List_fromArray(
 								[
-									A2($author$project$Machine$Timer, id, $author$project$Machine$limits.cj)
+									A2($author$project$Machine$Timer, id, $author$project$Machine$limits.cr)
 								]));
 					case 3:
-						var f = _v62.a;
+						var f = _v64.a;
 						var heard = A2($author$project$Machine$withPieces, pieces, f.c);
-						if (!f.aN) {
+						if (!f.aT) {
 							return _Utils_Tuple2(model, _List_Nil);
 						} else {
 							if ((_Utils_cmp(
 								$elm$core$List$length(heard.m),
 								$elm$core$List$length(f.c.m)) > 0) && (!_Utils_eq(f.c.m, _List_Nil))) {
-								var _v64 = $author$project$Machine$fresh(model);
-								var phrase = _v64.a;
-								var m = _v64.b;
+								var _v66 = $author$project$Machine$fresh(model);
+								var phrase = _v66.a;
+								var m = _v66.b;
 								var next = _Utils_update(
 									f,
 									{
 										c: heard,
-										ao: phrase,
-										at: $author$project$Machine$joinHeard(f.c.m)
+										at: phrase,
+										ay: $author$project$Machine$joinHeard(f.c.m)
 									});
 								return _Utils_Tuple2(
 									_Utils_update(
@@ -12792,14 +13471,14 @@ var $author$project$Machine$fromHost = F2(
 			case 2:
 				var carried = function (h) {
 					return {
-						ay: $author$project$Machine$wordsOf(h),
+						aD: $author$project$Machine$wordsOf(h),
 						m: _List_Nil
 					};
 				};
-				var _v65 = model.a;
-				switch (_v65.$) {
+				var _v67 = model.a;
+				switch (_v67.$) {
 					case 1:
-						var l = _v65.a;
+						var l = _v67.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
@@ -12813,7 +13492,7 @@ var $author$project$Machine$fromHost = F2(
 								}),
 							_List_Nil);
 					case 2:
-						var f = _v65.a;
+						var f = _v67.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
@@ -12827,10 +13506,10 @@ var $author$project$Machine$fromHost = F2(
 								}),
 							_List_Nil);
 					case 3:
-						var f = _v65.a;
-						var _v66 = $author$project$Machine$fresh(model);
-						var phrase = _v66.a;
-						var m = _v66.b;
+						var f = _v67.a;
+						var _v68 = $author$project$Machine$fresh(model);
+						var phrase = _v68.a;
+						var m = _v68.b;
 						return _Utils_Tuple2(
 							_Utils_update(
 								m,
@@ -12840,8 +13519,8 @@ var $author$project$Machine$fromHost = F2(
 											f,
 											{
 												c: carried(f.c),
-												ao: phrase,
-												at: ''
+												at: phrase,
+												ay: ''
 											}))
 								}),
 							A2($author$project$Machine$phraseNow, true, f));
@@ -12849,26 +13528,26 @@ var $author$project$Machine$fromHost = F2(
 						return _Utils_Tuple2(model, _List_Nil);
 				}
 			case 3:
-				var _v67 = model.a;
-				switch (_v67.$) {
+				var _v69 = model.a;
+				switch (_v69.$) {
 					case 1:
-						var l = _v67.a;
+						var l = _v69.a;
 						return A3($author$project$Machine$keepWords, 'Listening stopped.', l.c, model);
 					case 3:
-						var f = _v67.a;
+						var f = _v69.a;
 						return A2($author$project$Machine$stoppedFixing, f, model);
 					case 2:
-						var f = _v67.a;
+						var f = _v69.a;
 						return A2($author$project$Machine$settle, f.c, model);
 					default:
 						return _Utils_Tuple2(model, _List_Nil);
 				}
 			case 4:
 				if (message.a.$ === 4) {
-					var _v68 = message.a;
-					var _v69 = model.a;
-					if (_v69.$ === 1) {
-						var l = _v69.a;
+					var _v70 = message.a;
+					var _v71 = model.a;
+					if (_v71.$ === 1) {
+						var l = _v71.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
@@ -12877,7 +13556,7 @@ var $author$project$Machine$fromHost = F2(
 										_Utils_update(
 											l,
 											{
-												bd: $author$project$Machine$wordsOf(l.c) === ''
+												bj: $author$project$Machine$wordsOf(l.c) === ''
 											}))
 								}),
 							_List_Nil);
@@ -12886,20 +13565,20 @@ var $author$project$Machine$fromHost = F2(
 					}
 				} else {
 					var problem = message.a;
-					var _v70 = model.a;
-					switch (_v70.$) {
+					var _v72 = model.a;
+					switch (_v72.$) {
 						case 1:
-							var l = _v70.a;
+							var l = _v72.a;
 							return A3(
 								$author$project$Machine$keepWords,
 								$author$project$Machine$speechProblemText(problem),
 								l.c,
 								model);
 						case 3:
-							var f = _v70.a;
-							return function (_v71) {
-								var m = _v71.a;
-								var fx = _v71.b;
+							var f = _v72.a;
+							return function (_v73) {
+								var m = _v73.a;
+								var fx = _v73.b;
 								return A2(
 									$author$project$Machine$andAlso,
 									fx,
@@ -12911,7 +13590,7 @@ var $author$project$Machine$fromHost = F2(
 							}(
 								A2($author$project$Machine$stoppedFixing, f, model));
 						case 2:
-							var f = _v70.a;
+							var f = _v72.a;
 							return A2($author$project$Machine$settle, f.c, model);
 						default:
 							return _Utils_Tuple2(model, _List_Nil);
@@ -12922,31 +13601,31 @@ var $author$project$Machine$fromHost = F2(
 			case 6:
 				var clip = message.a;
 				var seconds = message.b;
-				var _v72 = model.c_;
-				if (_v72.$ === 1) {
-					var r = _v72.a;
-					if (_Utils_eq(r.aD.aO, clip)) {
+				var _v74 = model.c5;
+				if (_v74.$ === 1) {
+					var r = _v74.a;
+					if (_Utils_eq(r.aI.aU, clip)) {
 						var ms = A2(
 							$elm$core$Maybe$withDefault,
-							$author$project$Machine$limits.bx,
+							$author$project$Machine$limits.bI,
 							A2(
 								$elm$core$Maybe$map,
 								function (s) {
-									return $elm$core$Basics$round(s * 1000) + $author$project$Machine$limits.b$;
+									return $elm$core$Basics$round(s * 1000) + $author$project$Machine$limits.b7;
 								},
 								seconds));
-						var _v73 = $author$project$Machine$fresh(model);
-						var id = _v73.a;
-						var m = _v73.b;
+						var _v75 = $author$project$Machine$fresh(model);
+						var id = _v75.a;
+						var m = _v75.b;
 						return _Utils_Tuple2(
 							_Utils_update(
 								m,
 								{
-									c_: $author$project$Machine$Reading(
+									c5: $author$project$Machine$Reading(
 										_Utils_update(
 											r,
 											{
-												bo: $author$project$Machine$Playing(id)
+												by: $author$project$Machine$Playing(id)
 											}))
 								}),
 							_List_fromArray(
@@ -12954,7 +13633,7 @@ var $author$project$Machine$fromHost = F2(
 									A2(
 									$author$project$Machine$Timer,
 									id,
-									A2($elm$core$Basics$min, ms, $author$project$Machine$limits.bx))
+									A2($elm$core$Basics$min, ms, $author$project$Machine$limits.bI))
 								]));
 					} else {
 						return _Utils_Tuple2(model, _List_Nil);
@@ -12968,7 +13647,7 @@ var $author$project$Machine$fromHost = F2(
 			case 8:
 				if (!message.b) {
 					var clip = message.a;
-					var _v74 = message.b;
+					var _v76 = message.b;
 					return A3(
 						$author$project$Machine$nextClipIf,
 						clip,
@@ -12985,9 +13664,9 @@ var $author$project$Machine$fromHost = F2(
 			case 9:
 				var stream = message.a;
 				var event = message.b;
-				var _v75 = _Utils_Tuple2(model.a, model.i);
-				if (_v75.a.$ === 4) {
-					var s = _v75.a.a;
+				var _v77 = _Utils_Tuple2(model.a, model.h);
+				if (_v77.a.$ === 4) {
+					var s = _v77.a.a;
 					return _Utils_eq(s.B, stream) ? A3($author$project$Machine$sendingEvent, s, event, model) : A3($author$project$Machine$followingEventIf, stream, event, model);
 				} else {
 					return A3($author$project$Machine$followingEventIf, stream, event, model);
@@ -13010,9 +13689,9 @@ var $author$project$Machine$fromHost = F2(
 						return $author$project$Machine$Offline(0);
 					}
 				}();
-				var _v76 = _Utils_Tuple2(model.a, model.i);
-				if (_v76.a.$ === 4) {
-					var s = _v76.a.a;
+				var _v78 = _Utils_Tuple2(model.a, model.h);
+				if (_v78.a.$ === 4) {
+					var s = _v78.a.a;
 					return _Utils_eq(s.B, stream) ? _Utils_Tuple2(
 						_Utils_update(
 							model,
@@ -13020,10 +13699,10 @@ var $author$project$Machine$fromHost = F2(
 								w: trouble,
 								a: $author$project$Machine$Failed(
 									{
-										ar: _Utils_eq(
+										aw: _Utils_eq(
 											trouble,
 											$author$project$Machine$Offline(1)) ? $author$project$Machine$LinkNoLongerWorks : $author$project$Machine$ConnectionLost,
-										ew: s.ew
+										eI: s.eI
 									})
 							}),
 						_List_fromArray(
@@ -13036,15 +13715,15 @@ var $author$project$Machine$fromHost = F2(
 				}
 			case 11:
 				var stream = message.a;
-				var _v78 = _Utils_Tuple2(model.a, model.i);
-				if (_v78.a.$ === 4) {
-					var s = _v78.a.a;
+				var _v80 = _Utils_Tuple2(model.a, model.h);
+				if (_v80.a.$ === 4) {
+					var s = _v80.a.a;
 					return _Utils_eq(s.B, stream) ? _Utils_Tuple2(
 						_Utils_update(
 							model,
 							{
 								a: $author$project$Machine$Failed(
-									{ar: $author$project$Machine$ConnectionLost, ew: s.ew})
+									{aw: $author$project$Machine$ConnectionLost, eI: s.eI})
 							}),
 						_List_Nil) : A2($author$project$Machine$endFollowingIf, stream, model);
 				} else {
@@ -13053,24 +13732,24 @@ var $author$project$Machine$fromHost = F2(
 			case 12:
 				var probe = message.a;
 				var ok = message.b;
-				var _v79 = model.W;
-				if (_v79.$ === 1) {
-					var computer = _v79.a;
-					var id = _v79.b;
+				var _v81 = model.Z;
+				if (_v81.$ === 1) {
+					var computer = _v81.a;
+					var id = _v81.b;
 					return (!_Utils_eq(id, probe)) ? _Utils_Tuple2(model, _List_Nil) : (ok ? _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{W: $author$project$Machine$Staying}),
+							{Z: $author$project$Machine$Staying}),
 						_List_fromArray(
 							[
 								$author$project$Machine$Host(
 								$author$project$Protocol$Go(
-									$author$project$Api$linkToString(computer.dO)))
+									$author$project$Api$linkToString(computer.d$)))
 							])) : _Utils_Tuple2(
 						_Utils_update(
 							model,
 							{
-								W: $author$project$Machine$CouldntReach(computer)
+								Z: $author$project$Machine$CouldntReach(computer)
 							}),
 						_List_Nil));
 				} else {
@@ -13078,23 +13757,23 @@ var $author$project$Machine$fromHost = F2(
 				}
 			case 13:
 				if (!message.a) {
-					var _v80 = $author$project$Machine$hush(
+					var _v82 = $author$project$Machine$hush(
 						_Utils_update(
 							model,
-							{bt: 1}));
-					var hushed = _v80.a;
-					var fx = _v80.b;
+							{bF: 1}));
+					var hushed = _v82.a;
+					var fx = _v82.b;
 					return A2(
 						$author$project$Machine$andAlso,
 						fx,
 						function () {
-							var _v81 = hushed.a;
-							switch (_v81.$) {
+							var _v83 = hushed.a;
+							switch (_v83.$) {
 								case 1:
-									var l = _v81.a;
+									var l = _v83.a;
 									return A3($author$project$Machine$keepWords, '', l.c, hushed);
 								case 2:
-									var f = _v81.a;
+									var f = _v83.a;
 									return A2($author$project$Machine$settle, f.c, hushed);
 								default:
 									return _Utils_Tuple2(hushed, _List_Nil);
@@ -13106,14 +13785,14 @@ var $author$project$Machine$fromHost = F2(
 							model,
 							{
 								d: {
-									s: true,
-									cu: false,
-									aU: !_Utils_eq(
+									r: true,
+									cC: false,
+									a_: !_Utils_eq(
 										$author$project$Machine$destOf(model),
 										$elm$core$Maybe$Nothing)
 								},
 								e: $author$project$Machine$forgetCursor(model.e),
-								bt: 0
+								bF: 0
 							}),
 						A2(
 							$elm$core$List$cons,
@@ -13141,38 +13820,38 @@ var $author$project$Machine$fromHost = F2(
 						$author$project$Machine$limits.n,
 						_Utils_update(
 							model,
-							{aJ: $elm$core$Maybe$Nothing}));
+							{aO: $elm$core$Maybe$Nothing}));
 				}
 			case 18:
 				var off = message.a;
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{bp: off}),
+						{bz: off}),
 					_List_Nil);
 			case 15:
 				return A2($author$project$Machine$step, $author$project$Machine$PressDown, model);
 			case 16:
 				var ms = message.a;
-				var _v82 = _Utils_Tuple2(model.a, ms);
-				if ((_v82.a.$ === 1) && (!_v82.b.$)) {
-					var l = _v82.a.a;
-					var down = _v82.b.a;
-					return _Utils_eq(l.aq, $author$project$Machine$Tapped) ? A2($author$project$Machine$step, $author$project$Machine$PressUp, model) : ((_Utils_cmp(down, $author$project$Machine$limits.bE) < 0) ? A2($author$project$Machine$tapped, l, model) : A2($author$project$Machine$finish, l, model));
+				var _v84 = _Utils_Tuple2(model.a, ms);
+				if ((_v84.a.$ === 1) && (!_v84.b.$)) {
+					var l = _v84.a.a;
+					var down = _v84.b.a;
+					return _Utils_eq(l.av, $author$project$Machine$Tapped) ? A2($author$project$Machine$step, $author$project$Machine$PressUp, model) : ((_Utils_cmp(down, $author$project$Machine$limits.bN) < 0) ? A2($author$project$Machine$tapped, l, model) : A2($author$project$Machine$finish, l, model));
 				} else {
 					return A2($author$project$Machine$step, $author$project$Machine$PressUp, model);
 				}
 			case 19:
 				var id = message.a;
 				var part = message.b;
-				var _v83 = A2(
+				var _v85 = A2(
 					$elm$core$List$filter,
 					function (a) {
-						return _Utils_eq(a.aO, id);
+						return _Utils_eq(a.aU, id);
 					},
-					model.h);
-				if (_v83.b) {
-					var upload = _v83.a.aH;
+					model.i);
+				if (_v85.b) {
+					var upload = _v85.a.aM;
 					return $author$project$Machine$isUploading(upload) ? _Utils_Tuple2(
 						A3(
 							$author$project$Machine$setUpload,
@@ -13206,9 +13885,9 @@ var $author$project$Machine$fromHost = F2(
 				return (A2(
 					$elm$core$List$any,
 					function (a) {
-						return _Utils_eq(a.aO, id);
+						return _Utils_eq(a.aU, id);
 					},
-					model.h) && model.ac) ? A2(
+					model.i) && model.af) ? A2(
 					$author$project$Machine$andAlso,
 					_List_fromArray(
 						[
@@ -13221,27 +13900,27 @@ var $author$project$Machine$fromHost = F2(
 						$author$project$Machine$limits.n,
 						_Utils_update(
 							failed,
-							{ac: false}))) : _Utils_Tuple2(failed, _List_Nil);
+							{af: false}))) : _Utils_Tuple2(failed, _List_Nil);
 			default:
 				return _Utils_Tuple2(model, _List_Nil);
 		}
 	});
 var $author$project$Machine$heardAnswer = F4(
 	function (words, a, p, model) {
-		var _v56 = _Utils_Tuple2(
+		var _v58 = _Utils_Tuple2(
 			a.G,
 			A2($author$project$Machine$currentQuestion, a, p));
-		if (_v56.a.$ === 1) {
-			var _v57 = _v56.a;
+		if (_v58.a.$ === 1) {
+			var _v59 = _v58.a;
 			return _Utils_Tuple2(model, _List_Nil);
 		} else {
-			if (!_v56.b.$) {
-				var q = _v56.b.a;
+			if (!_v58.b.$) {
+				var q = _v58.b.a;
 				var wait = F3(
 					function (part, label, number) {
-						var _v59 = $author$project$Machine$fresh(model);
-						var timer = _v59.a;
-						var m = _v59.b;
+						var _v61 = $author$project$Machine$fresh(model);
+						var timer = _v61.a;
+						var m = _v61.b;
 						return _Utils_Tuple2(
 							_Utils_update(
 								m,
@@ -13250,8 +13929,8 @@ var $author$project$Machine$heardAnswer = F4(
 										_Utils_update(
 											a,
 											{
-												S: $elm$core$Maybe$Just(
-													{c: words, dK: label, d$: number, ct: part, p: timer}),
+												U: $elm$core$Maybe$Just(
+													{c: words, dW: label, ec: number, cB: part, p: timer}),
 												G: $author$project$Machine$Choosing
 											}))
 								}),
@@ -13270,10 +13949,10 @@ var $author$project$Machine$heardAnswer = F4(
 						$author$project$Machine$plainWords(words)),
 					_List_fromArray(
 						['send', 'send it', 'done', 'thats it', 'thats all', 'submit']));
-				var _v58 = A2($author$project$Machine$spokenPick, q, words);
-				if (!_v58.$) {
-					var n = _v58.a;
-					return q.dP ? A4($author$project$Machine$answerPick, n, a, p, model) : A3(
+				var _v60 = A2($author$project$Machine$spokenPick, q, words);
+				if (!_v60.$) {
+					var n = _v60.a;
+					return q.d0 ? A4($author$project$Machine$answerPick, n, a, p, model) : A3(
 						wait,
 						$author$project$Api$Pick(n),
 						A2(
@@ -13282,13 +13961,13 @@ var $author$project$Machine$heardAnswer = F4(
 							A2(
 								$elm$core$Maybe$map,
 								function ($) {
-									return $.dK;
+									return $.dW;
 								},
 								$elm$core$List$head(
-									A2($elm$core$List$drop, n - 1, q.cs)))),
+									A2($elm$core$List$drop, n - 1, q.cA)))),
 						n);
 				} else {
-					return (q.dP && (sends && (!_Utils_eq(a.M, _List_Nil)))) ? A2($author$project$Machine$step, $author$project$Machine$AnswerSendTicks, model) : A3(
+					return (q.d0 && (sends && (!_Utils_eq(a.N, _List_Nil)))) ? A2($author$project$Machine$step, $author$project$Machine$AnswerSendTicks, model) : A3(
 						wait,
 						$author$project$Api$Words(words),
 						words,
@@ -13346,11 +14025,67 @@ var $author$project$Machine$step = F2(
 					return A2($author$project$Machine$fromHost, message, model);
 				case 1:
 					var id = msg.a;
-					return A2($author$project$Machine$timerFired, id, model);
+					return A2(
+						$elm$core$List$member,
+						$elm$core$Maybe$Just(id),
+						_List_fromArray(
+							[
+								model.am,
+								model.aq,
+								$author$project$Machine$workTimer(model.I)
+							])) ? A2($author$project$Machine$workTimerFired, id, model) : A2($author$project$Machine$timerFired, id, model);
+				case 63:
+					var _v15 = $author$project$Machine$destOf(model);
+					if (!_v15.$) {
+						var d = _v15.a;
+						return (model.X || ((!_Utils_eq(model.am, $elm$core$Maybe$Nothing)) || $author$project$Machine$working(model))) ? _Utils_Tuple2(model, _List_Nil) : _Utils_Tuple2(
+							_Utils_update(
+								model,
+								{X: true}),
+							_List_fromArray(
+								[
+									A2($author$project$Machine$askDoing, model, d)
+								]));
+					} else {
+						return _Utils_Tuple2(model, _List_Nil);
+					}
+				case 64:
+					var t = msg.a;
+					var result = msg.b;
+					return A3(
+						$author$project$Machine$gotDoing,
+						t,
+						result,
+						_Utils_update(
+							model,
+							{X: false}));
+				case 65:
+					var t = msg.a;
+					var result = msg.b;
+					if (!result.$) {
+						var s = result.a;
+						return _Utils_Tuple2(
+							A5(
+								$author$project$Machine$heardLive,
+								false,
+								t,
+								s.bX === 'working',
+								$author$project$Work$lineFromScreen(s.c2),
+								_Utils_update(
+									model,
+									{X: false})),
+							_List_Nil);
+					} else {
+						return _Utils_Tuple2(
+							_Utils_update(
+								model,
+								{X: false}),
+							_List_Nil);
+					}
 				case 2:
 					return $author$project$Machine$pollTalk(model);
 				case 3:
-					return model.d.s ? _Utils_Tuple2(model, _List_Nil) : _Utils_Tuple2(
+					return model.d.r ? _Utils_Tuple2(model, _List_Nil) : _Utils_Tuple2(
 						_Utils_update(
 							model,
 							{
@@ -13370,7 +14105,7 @@ var $author$project$Machine$step = F2(
 								model,
 								{
 									d: A2($author$project$Machine$setHerd, false, model.d),
-									br: false
+									bD: false
 								})));
 				case 53:
 					var t = msg.a;
@@ -13391,7 +14126,7 @@ var $author$project$Machine$step = F2(
 						$author$project$Machine$withSheet,
 						model,
 						F3(
-							function (a, _v15, m) {
+							function (a, _v17, m) {
 								return _Utils_Tuple2(
 									_Utils_update(
 										m,
@@ -13424,10 +14159,10 @@ var $author$project$Machine$step = F2(
 						model,
 						F3(
 							function (a, p, m) {
-								if (_Utils_eq(a.M, _List_Nil) || _Utils_eq(a.G, $author$project$Machine$Posting)) {
+								if (_Utils_eq(a.N, _List_Nil) || _Utils_eq(a.G, $author$project$Machine$Posting)) {
 									return _Utils_Tuple2(m, _List_Nil);
 								} else {
-									var ticks = $elm$core$List$sort(a.M);
+									var ticks = $elm$core$List$sort(a.N);
 									var labels = A2(
 										$elm$core$Maybe$withDefault,
 										_List_Nil,
@@ -13440,10 +14175,10 @@ var $author$project$Machine$step = F2(
 														return A2(
 															$elm$core$Maybe$map,
 															function ($) {
-																return $.dK;
+																return $.dW;
 															},
 															$elm$core$List$head(
-																A2($elm$core$List$drop, n - 1, q.cs)));
+																A2($elm$core$List$drop, n - 1, q.cA)));
 													},
 													ticks);
 											},
@@ -13463,8 +14198,8 @@ var $author$project$Machine$step = F2(
 						$author$project$Machine$withSheet,
 						model,
 						F3(
-							function (a, _v16, m) {
-								return ((_Utils_cmp(i, a.db) < 0) && (!_Utils_eq(a.G, $author$project$Machine$Posting))) ? _Utils_Tuple2(
+							function (a, _v18, m) {
+								return ((_Utils_cmp(i, a.dn) < 0) && (!_Utils_eq(a.G, $author$project$Machine$Posting))) ? _Utils_Tuple2(
 									_Utils_update(
 										m,
 										{
@@ -13472,12 +14207,12 @@ var $author$project$Machine$step = F2(
 												_Utils_update(
 													a,
 													{
-														c8: A2($elm$core$List$take, i, a.c8),
-														db: i,
-														ah: A2($elm$core$List$take, i, a.ah),
-														S: $elm$core$Maybe$Nothing,
+														dk: A2($elm$core$List$take, i, a.dk),
+														dn: i,
+														ak: A2($elm$core$List$take, i, a.ak),
+														U: $elm$core$Maybe$Nothing,
 														G: $author$project$Machine$Choosing,
-														M: _List_Nil
+														N: _List_Nil
 													}))
 										}),
 									_List_Nil) : _Utils_Tuple2(m, _List_Nil);
@@ -13487,7 +14222,7 @@ var $author$project$Machine$step = F2(
 						$author$project$Machine$withSheet,
 						model,
 						F3(
-							function (a, _v17, m) {
+							function (a, _v19, m) {
 								return _Utils_Tuple2(
 									_Utils_update(
 										m,
@@ -13495,11 +14230,11 @@ var $author$project$Machine$step = F2(
 											g: $author$project$Machine$AnswerSheet(
 												_Utils_update(
 													a,
-													{S: $elm$core$Maybe$Nothing}))
+													{U: $elm$core$Maybe$Nothing}))
 										}),
 									A2(
 										$author$project$Machine$when,
-										!_Utils_eq(a.S, $elm$core$Maybe$Nothing),
+										!_Utils_eq(a.U, $elm$core$Maybe$Nothing),
 										_List_fromArray(
 											[
 												$author$project$Machine$Host(
@@ -13507,20 +14242,20 @@ var $author$project$Machine$step = F2(
 											])));
 							}));
 				case 61:
-					var _v18 = model.g;
-					if (_v18.$ === 4) {
-						var a = _v18.a;
+					var _v20 = model.g;
+					if (_v20.$ === 4) {
+						var a = _v20.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
 								{
-									aj: $author$project$Machine$Watching(
-										{d: true, b4: a.b4, aC: a.b4.aC, F: 'Connecting…', cJ: $elm$core$Maybe$Nothing, aV: a.b4.aV}),
+									an: $author$project$Machine$Watching(
+										{d: true, cc: a.cc, aH: a.cc.aH, F: 'Connecting…', cR: $elm$core$Maybe$Nothing, a$: a.cc.a$}),
 									g: $author$project$Machine$Closed
 								}),
 							_List_fromArray(
 								[
-									$author$project$Machine$AskScreen(a.b4)
+									$author$project$Machine$AskScreen(a.cc)
 								]));
 					} else {
 						return _Utils_Tuple2(model, _List_Nil);
@@ -13555,18 +14290,18 @@ var $author$project$Machine$step = F2(
 					var result = msg.a;
 					if (!result.$) {
 						var list = result.a;
-						return model.ag ? $author$project$Machine$connected(
+						return model.aj ? $author$project$Machine$connected(
 							_Utils_update(
 								model,
 								{
-									dD: $author$project$Machine$firstOf(
+									dP: $author$project$Machine$firstOf(
 										_List_fromArray(
-											[list.dD, model.dD]))
+											[list.dP, model.dP]))
 								})) : $author$project$Machine$connected(
 							_Utils_update(
 								model,
 								{
-									dk: A2($elm$core$Maybe$withDefault, model.dk, list.dk)
+									dw: A2($elm$core$Maybe$withDefault, model.dw, list.dw)
 								}));
 					} else {
 						var e = result.a;
@@ -13585,26 +14320,26 @@ var $author$project$Machine$step = F2(
 							_List_Nil);
 					}
 				case 9:
-					var _v21 = model.a;
-					switch (_v21.$) {
+					var _v23 = model.a;
+					switch (_v23.$) {
 						case 0:
 							return ($elm$core$String$trim(model.l) === '') ? A2($author$project$Machine$listen, $author$project$Machine$noneHeard, model) : _Utils_Tuple2(model, _List_Nil);
 						case 5:
-							var f = _v21.a;
+							var f = _v23.a;
 							return A2(
 								$author$project$Machine$listen,
-								{ay: f.ew, m: _List_Nil},
+								{aD: f.eI, m: _List_Nil},
 								model);
 						default:
 							return _Utils_Tuple2(model, _List_Nil);
 					}
 				case 10:
-					var _v22 = model.a;
-					switch (_v22.$) {
+					var _v24 = model.a;
+					switch (_v24.$) {
 						case 1:
-							var l = _v22.a;
-							var _v23 = l.aq;
-							if (!_v23.$) {
+							var l = _v24.a;
+							var _v25 = l.av;
+							if (!_v25.$) {
 								return A2($author$project$Machine$tapped, l, model);
 							} else {
 								return A2($author$project$Machine$finish, l, model);
@@ -13612,43 +14347,43 @@ var $author$project$Machine$step = F2(
 						case 0:
 							return $author$project$Machine$submitTyped(model);
 						case 3:
-							var f = _v22.a;
-							return f.a4 ? _Utils_Tuple2(
+							var f = _v24.a;
+							return f.ba ? _Utils_Tuple2(
 								_Utils_update(
 									model,
 									{
 										a: $author$project$Machine$Fixing(
 											_Utils_update(
 												f,
-												{a4: false}))
+												{ba: false}))
 									}),
-								_List_Nil) : A2($author$project$Machine$sendWords, f.V, model);
+								_List_Nil) : A2($author$project$Machine$sendWords, f.Y, model);
 						default:
 							return _Utils_Tuple2(model, _List_Nil);
 					}
 				case 11:
-					var _v24 = model.a;
-					if (_v24.$ === 1) {
-						var l = _v24.a;
+					var _v26 = model.a;
+					if (_v26.$ === 1) {
+						var l = _v26.a;
 						if ($author$project$Machine$wordsOf(l.c) === '') {
 							return _Utils_Tuple2(model, _List_Nil);
 						} else {
-							var _v25 = $author$project$Machine$fresh(model);
-							var phrase = _v25.a;
-							var m = _v25.b;
+							var _v27 = $author$project$Machine$fresh(model);
+							var phrase = _v27.a;
+							var m = _v27.b;
 							return _Utils_Tuple2(
 								_Utils_update(
 									m,
 									{
 										a: $author$project$Machine$Fixing(
 											{
-												V: $author$project$Machine$wordsOf(l.c),
+												Y: $author$project$Machine$wordsOf(l.c),
 												c: l.c,
-												aN: true,
-												a4: !_Utils_eq(l.aq, $author$project$Machine$Tapped),
-												X: true,
-												ao: phrase,
-												at: $author$project$Machine$joinHeard(l.c.m)
+												aT: true,
+												ba: !_Utils_eq(l.av, $author$project$Machine$Tapped),
+												_: true,
+												at: phrase,
+												ay: $author$project$Machine$joinHeard(l.c.m)
 											})
 									}),
 								_List_fromArray(
@@ -13662,15 +14397,15 @@ var $author$project$Machine$step = F2(
 						return _Utils_Tuple2(model, _List_Nil);
 					}
 				case 12:
-					var _v26 = model.e;
-					if (_v26.$ === 1) {
-						var d = _v26.a;
+					var _v28 = model.e;
+					if (_v28.$ === 1) {
+						var d = _v28.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
 								{
-									aj: $author$project$Machine$Watching(
-										{d: true, b4: d, aC: d.aC, F: 'Connecting…', cJ: $elm$core$Maybe$Nothing, aV: d.aV}),
+									an: $author$project$Machine$Watching(
+										{d: true, cc: d, aH: d.aH, F: 'Connecting…', cR: $elm$core$Maybe$Nothing, a$: d.a$}),
 									g: $author$project$Machine$Closed
 								}),
 							_List_fromArray(
@@ -13684,24 +14419,24 @@ var $author$project$Machine$step = F2(
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{aj: $author$project$Machine$NoSession}),
+							{an: $author$project$Machine$NoSession}),
 						_List_Nil);
 				case 14:
-					var _v27 = model.aj;
-					if (_v27.$ === 1) {
-						var w = _v27.a;
+					var _v29 = model.an;
+					if (_v29.$ === 1) {
+						var w = _v29.a;
 						return w.d ? _Utils_Tuple2(model, _List_Nil) : _Utils_Tuple2(
 							_Utils_update(
 								model,
 								{
-									aj: $author$project$Machine$Watching(
+									an: $author$project$Machine$Watching(
 										_Utils_update(
 											w,
 											{d: true}))
 								}),
 							_List_fromArray(
 								[
-									$author$project$Machine$AskScreen(w.b4)
+									$author$project$Machine$AskScreen(w.cc)
 								]));
 					} else {
 						return _Utils_Tuple2(model, _List_Nil);
@@ -13709,14 +14444,14 @@ var $author$project$Machine$step = F2(
 				case 15:
 					var t = msg.a;
 					var result = msg.b;
-					var _v28 = model.aj;
-					if (_v28.$ === 1) {
-						var w = _v28.a;
-						return (!_Utils_eq(w.aV, t)) ? _Utils_Tuple2(model, _List_Nil) : _Utils_Tuple2(
+					var _v30 = model.an;
+					if (_v30.$ === 1) {
+						var w = _v30.a;
+						return (!_Utils_eq(w.a$, t)) ? _Utils_Tuple2(model, _List_Nil) : _Utils_Tuple2(
 							_Utils_update(
 								model,
 								{
-									aj: $author$project$Machine$Watching(
+									an: $author$project$Machine$Watching(
 										function () {
 											if (!result.$) {
 												var s = result.a;
@@ -13724,8 +14459,8 @@ var $author$project$Machine$step = F2(
 													w,
 													{
 														d: false,
-														F: $author$project$Machine$sessionNote(s.cR),
-														cJ: $elm$core$Maybe$Just(s)
+														F: $author$project$Machine$sessionNote(s.bX),
+														cR: $elm$core$Maybe$Just(s)
 													});
 											} else {
 												if ((result.a.$ === 3) && (result.a.a === 404)) {
@@ -13745,10 +14480,10 @@ var $author$project$Machine$step = F2(
 						return _Utils_Tuple2(model, _List_Nil);
 					}
 				case 16:
-					var _v30 = model.a;
-					if (_v30.$ === 3) {
-						var f = _v30.a;
-						if (f.X) {
+					var _v32 = model.a;
+					if (_v32.$ === 3) {
+						var f = _v32.a;
+						if (f._) {
 							return _Utils_Tuple2(
 								_Utils_update(
 									model,
@@ -13756,7 +14491,7 @@ var $author$project$Machine$step = F2(
 										a: $author$project$Machine$Fixing(
 											_Utils_update(
 												f,
-												{X: false}))
+												{_: false}))
 									}),
 								_List_fromArray(
 									[
@@ -13765,9 +14500,9 @@ var $author$project$Machine$step = F2(
 										$author$project$Protocol$Haptic(0))
 									]));
 						} else {
-							var _v31 = $author$project$Machine$fresh(model);
-							var phrase = _v31.a;
-							var m = _v31.b;
+							var _v33 = $author$project$Machine$fresh(model);
+							var phrase = _v33.a;
+							var m = _v33.b;
 							return _Utils_Tuple2(
 								_Utils_update(
 									m,
@@ -13778,13 +14513,13 @@ var $author$project$Machine$step = F2(
 												f,
 												{
 													c: {
-														ay: $author$project$Machine$wordsOf(f.c),
+														aD: $author$project$Machine$wordsOf(f.c),
 														m: _List_Nil
 													},
-													aN: true,
-													X: true,
-													ao: phrase,
-													at: ''
+													aT: true,
+													_: true,
+													at: phrase,
+													ay: ''
 												}))
 									}),
 								_List_fromArray(
@@ -13800,9 +14535,9 @@ var $author$project$Machine$step = F2(
 					}
 				case 17:
 					var draft = msg.a;
-					var _v32 = model.a;
-					if (_v32.$ === 3) {
-						var f = _v32.a;
+					var _v34 = model.a;
+					if (_v34.$ === 3) {
+						var f = _v34.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
@@ -13810,32 +14545,32 @@ var $author$project$Machine$step = F2(
 									a: $author$project$Machine$Fixing(
 										_Utils_update(
 											f,
-											{V: draft}))
+											{Y: draft}))
 								}),
 							_List_Nil);
 					} else {
 						return _Utils_Tuple2(model, _List_Nil);
 					}
 				case 18:
-					var _v33 = model.a;
-					switch (_v33.$) {
+					var _v35 = model.a;
+					switch (_v35.$) {
 						case 1:
-							var l = _v33.a;
+							var l = _v35.a;
 							return A2($author$project$Machine$finish, l, model);
 						case 3:
-							var f = _v33.a;
-							return A2($author$project$Machine$sendWords, f.V, model);
+							var f = _v35.a;
+							return A2($author$project$Machine$sendWords, f.Y, model);
 						case 5:
-							var f = _v33.a;
-							return A2($author$project$Machine$sendWords, f.ew, model);
+							var f = _v35.a;
+							return A2($author$project$Machine$sendWords, f.eI, model);
 						case 0:
 							return $author$project$Machine$submitTyped(model);
 						default:
 							return _Utils_Tuple2(model, _List_Nil);
 					}
 				case 19:
-					var _v34 = model.a;
-					switch (_v34.$) {
+					var _v36 = model.a;
+					switch (_v36.$) {
 						case 4:
 							return _Utils_Tuple2(model, _List_Nil);
 						case 0:
@@ -13852,11 +14587,11 @@ var $author$project$Machine$step = F2(
 									$author$project$Machine$micOff(model.a)));
 					}
 				case 20:
-					var _v35 = model.a;
-					if (_v35.$ === 5) {
-						var f = _v35.a;
+					var _v37 = model.a;
+					if (_v37.$ === 5) {
+						var f = _v37.a;
 						if (_Utils_eq(model.w, $author$project$Machine$Online)) {
-							return A2($author$project$Machine$sendWords, f.ew, model);
+							return A2($author$project$Machine$sendWords, f.eI, model);
 						} else {
 							var $temp$msg = $author$project$Machine$TryAgain,
 								$temp$model = model;
@@ -13868,14 +14603,14 @@ var $author$project$Machine$step = F2(
 						return _Utils_Tuple2(model, _List_Nil);
 					}
 				case 21:
-					var _v36 = model.a;
-					if (_v36.$ === 5) {
-						var f = _v36.a;
+					var _v38 = model.a;
+					if (_v38.$ === 5) {
+						var f = _v38.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
 								{
-									a: $author$project$Machine$fixing(f.ew)
+									a: $author$project$Machine$fixing(f.eI)
 								}),
 							_List_fromArray(
 								[
@@ -13894,11 +14629,11 @@ var $author$project$Machine$step = F2(
 				case 23:
 					return $author$project$Machine$submitTyped(model);
 				case 24:
-					var _v37 = model.z;
-					if (!_v37) {
-						var _v38 = $author$project$Machine$hush(model);
-						var hushed = _v38.a;
-						var fx = _v38.b;
+					var _v39 = model.z;
+					if (!_v39) {
+						var _v40 = $author$project$Machine$hush(model);
+						var hushed = _v40.a;
+						var fx = _v40.b;
 						return A2(
 							$author$project$Machine$andAlso,
 							fx,
@@ -13926,13 +14661,13 @@ var $author$project$Machine$step = F2(
 					}
 				case 25:
 					var sheet = msg.a;
-					var _v39 = $author$project$Machine$leaveVoiceSheet(model);
-					var hushed = _v39.a;
-					var fx = _v39.b;
+					var _v41 = $author$project$Machine$leaveVoiceSheet(model);
+					var hushed = _v41.a;
+					var fx = _v41.b;
 					return _Utils_Tuple2(
 						_Utils_update(
 							hushed,
-							{ab: $author$project$Machine$NotRemoving, g: sheet}),
+							{ae: $author$project$Machine$NotRemoving, g: sheet}),
 						_Utils_ap(
 							fx,
 							function () {
@@ -13943,7 +14678,7 @@ var $author$project$Machine$step = F2(
 									case 1:
 										return A2(
 											$author$project$Machine$when,
-											!model.d.s,
+											!model.d.r,
 											_List_fromArray(
 												[$author$project$Machine$AskHerd]));
 									default:
@@ -13951,13 +14686,13 @@ var $author$project$Machine$step = F2(
 								}
 							}()));
 				case 26:
-					var _v41 = $author$project$Machine$leaveVoiceSheet(model);
-					var hushed = _v41.a;
-					var fx = _v41.b;
+					var _v43 = $author$project$Machine$leaveVoiceSheet(model);
+					var hushed = _v43.a;
+					var fx = _v43.b;
 					return _Utils_Tuple2(
 						_Utils_update(
 							hushed,
-							{ab: $author$project$Machine$NotRemoving, g: $author$project$Machine$Closed}),
+							{ae: $author$project$Machine$NotRemoving, g: $author$project$Machine$Closed}),
 						fx);
 				case 27:
 					var d = msg.a;
@@ -13965,11 +14700,11 @@ var $author$project$Machine$step = F2(
 						model,
 						{g: $author$project$Machine$Closed});
 					return _Utils_eq(
-						$elm$core$Maybe$Just(d.aV),
+						$elm$core$Maybe$Just(d.a$),
 						A2(
 							$elm$core$Maybe$map,
 							function ($) {
-								return $.aV;
+								return $.a$;
 							},
 							$author$project$Machine$destOf(model))) ? _Utils_Tuple2(closed, _List_Nil) : A2(
 						$author$project$Machine$andAlso,
@@ -13979,14 +14714,14 @@ var $author$project$Machine$step = F2(
 							]),
 						A3(
 							$author$project$Machine$switchTo,
-							{Q: !model.z, aP: true},
+							{R: !model.z, aV: true},
 							d,
 							closed));
 				case 28:
 					var name = msg.a;
-					var _v42 = $author$project$Machine$hush(model);
-					var hushed = _v42.a;
-					var fx = _v42.b;
+					var _v44 = $author$project$Machine$hush(model);
+					var hushed = _v44.a;
+					var fx = _v44.b;
 					return A2(
 						$author$project$Machine$andAlso,
 						A2(
@@ -14004,10 +14739,10 @@ var $author$project$Machine$step = F2(
 										$elm$core$Maybe$Just(name))
 								})));
 				case 29:
-					var forEveryone = msg.a.dz;
-					var _v43 = model.g;
-					if ((_v43.$ === 3) && (!_v43.a.$)) {
-						var name = _v43.a.a;
+					var forEveryone = msg.a.dL;
+					var _v45 = model.g;
+					if ((_v45.$ === 3) && (!_v45.a.$)) {
+						var name = _v45.a.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
@@ -14018,13 +14753,13 @@ var $author$project$Machine$step = F2(
 								[
 									$author$project$Machine$TellVoice(
 									{
-										bB: forEveryone ? $elm$core$Maybe$Nothing : A2(
+										bL: forEveryone ? $elm$core$Maybe$Nothing : A2(
 											$elm$core$Maybe$map,
 											function ($) {
-												return $.aV;
+												return $.a$;
 											},
 											$author$project$Machine$destOf(model)),
-										c_: name
+										c5: name
 									})
 								]));
 					} else {
@@ -14033,17 +14768,17 @@ var $author$project$Machine$step = F2(
 				case 30:
 					var text = msg.a;
 					var again = function () {
-						var _v45 = model.c_;
-						if (_v45.$ === 1) {
-							var r = _v45.a;
-							return _Utils_eq(r.aD.cX, text);
+						var _v47 = model.c5;
+						if (_v47.$ === 1) {
+							var r = _v47.a;
+							return _Utils_eq(r.aI.c2, text);
 						} else {
 							return false;
 						}
 					}();
-					var _v44 = $author$project$Machine$hush(model);
-					var hushed = _v44.a;
-					var fx = _v44.b;
+					var _v46 = $author$project$Machine$hush(model);
+					var hushed = _v46.a;
+					var fx = _v46.b;
 					return again ? _Utils_Tuple2(hushed, fx) : A2(
 						$author$project$Machine$andAlso,
 						A2(
@@ -14055,15 +14790,15 @@ var $author$project$Machine$step = F2(
 					return $author$project$Machine$hush(model);
 				case 32:
 					var text = msg.a;
-					var _v46 = $author$project$Machine$fresh(model);
-					var timer = _v46.a;
-					var m = _v46.b;
+					var _v48 = $author$project$Machine$fresh(model);
+					var timer = _v48.a;
+					var m = _v48.b;
 					return _Utils_Tuple2(
 						_Utils_update(
 							m,
 							{
-								aJ: $elm$core$Maybe$Just(
-									{cX: text, p: timer})
+								aO: $elm$core$Maybe$Just(
+									{c2: text, p: timer})
 							}),
 						_List_fromArray(
 							[
@@ -14071,14 +14806,14 @@ var $author$project$Machine$step = F2(
 								$author$project$Protocol$Copy(text)),
 								$author$project$Machine$Host(
 								$author$project$Protocol$Haptic(5)),
-								A2($author$project$Machine$Timer, timer, $author$project$Machine$limits.b1)
+								A2($author$project$Machine$Timer, timer, $author$project$Machine$limits.b9)
 							]));
 				case 34:
 					return _Utils_Tuple2(
 						model,
 						A2(
 							$author$project$Machine$when,
-							model.a2,
+							model.a8,
 							_List_fromArray(
 								[
 									$author$project$Machine$Host($author$project$Protocol$DemoLeave)
@@ -14089,24 +14824,24 @@ var $author$project$Machine$step = F2(
 							model,
 							{
 								d: A2($author$project$Machine$setHerd, true, model.d),
-								br: true
+								bD: true
 							}),
 						A2(
 							$author$project$Machine$when,
-							!model.d.s,
+							!model.d.r,
 							_List_fromArray(
 								[$author$project$Machine$AskHerd])));
 				case 36:
-					var _v47 = $author$project$Machine$stopListening(
+					var _v49 = $author$project$Machine$stopListening(
 						_Utils_update(
 							model,
-							{ab: $author$project$Machine$NotRemoving, g: $author$project$Machine$Closed}));
-					var quieted = _v47.a;
-					var quietFx = _v47.b;
-					var _v48 = $author$project$Machine$hush(quieted);
-					var hushed = _v48.a;
-					var hushFx = _v48.b;
-					return model.ag ? _Utils_Tuple2(
+							{ae: $author$project$Machine$NotRemoving, g: $author$project$Machine$Closed}));
+					var quieted = _v49.a;
+					var quietFx = _v49.b;
+					var _v50 = $author$project$Machine$hush(quieted);
+					var hushed = _v50.a;
+					var hushFx = _v50.b;
+					return model.aj ? _Utils_Tuple2(
 						hushed,
 						_Utils_ap(
 							quietFx,
@@ -14128,42 +14863,42 @@ var $author$project$Machine$step = F2(
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{ab: what}),
+							{ae: what}),
 						_List_Nil);
 				case 39:
-					var _v49 = model.ab;
-					switch (_v49.$) {
+					var _v51 = model.ae;
+					switch (_v51.$) {
 						case 0:
 							return _Utils_Tuple2(model, _List_Nil);
 						case 1:
 							return _Utils_Tuple2(
 								_Utils_update(
 									model,
-									{ab: $author$project$Machine$NotRemoving, g: $author$project$Machine$Closed}),
+									{ae: $author$project$Machine$NotRemoving, g: $author$project$Machine$Closed}),
 								_List_fromArray(
 									[
 										$author$project$Machine$Host(
 										$author$project$Protocol$Forget($elm$core$Maybe$Nothing))
 									]));
 						default:
-							var c = _v49.a;
+							var c = _v51.a;
 							return _Utils_Tuple2(
 								_Utils_update(
 									model,
 									{
-										dk: A2(
+										dw: A2(
 											$elm$core$List$filter,
 											$elm$core$Basics$neq(c),
-											model.dk),
-										W: $author$project$Machine$Staying,
-										ab: $author$project$Machine$NotRemoving
+											model.dw),
+										Z: $author$project$Machine$Staying,
+										ae: $author$project$Machine$NotRemoving
 									}),
 								_List_fromArray(
 									[
 										$author$project$Machine$Host(
 										$author$project$Protocol$Forget(
 											$elm$core$Maybe$Just(
-												$author$project$Api$linkToString(c.dO))))
+												$author$project$Api$linkToString(c.d$))))
 									]));
 					}
 				case 40:
@@ -14173,13 +14908,13 @@ var $author$project$Machine$step = F2(
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{a3: true}),
+							{a9: true}),
 						_List_Nil);
 				case 42:
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{a3: false}),
+							{a9: false}),
 						_List_Nil);
 				case 43:
 					var picked = msg.a;
@@ -14188,18 +14923,18 @@ var $author$project$Machine$step = F2(
 						picked,
 						_Utils_update(
 							model,
-							{a3: false}));
+							{a9: false}));
 				case 44:
 					var id = msg.a;
 					var left = _Utils_update(
 						model,
 						{
-							h: A2(
+							i: A2(
 								$elm$core$List$filter,
 								function (a) {
-									return !_Utils_eq(a.aO, id);
+									return !_Utils_eq(a.aU, id);
 								},
-								model.h)
+								model.i)
 						});
 					return A2(
 						$author$project$Machine$andThenStep,
@@ -14213,14 +14948,14 @@ var $author$project$Machine$step = F2(
 								])));
 				case 45:
 					var id = msg.a;
-					var _v50 = A2(
+					var _v52 = A2(
 						$elm$core$List$filter,
 						function (a) {
-							return _Utils_eq(a.aO, id);
+							return _Utils_eq(a.aU, id);
 						},
-						model.h);
-					if (_v50.b) {
-						var a = _v50.a;
+						model.i);
+					if (_v52.b) {
+						var a = _v52.a;
 						return _Utils_Tuple2(
 							A3(
 								$author$project$Machine$setUpload,
@@ -14232,12 +14967,12 @@ var $author$project$Machine$step = F2(
 									$author$project$Machine$Host(
 									$author$project$Protocol$UploadStart(
 										{
-											J: a.J,
-											aO: id,
-											aW: A2(
+											K: a.K,
+											aU: id,
+											a0: A2(
 												$author$project$Api$uploadUrl,
-												model.ad,
-												{bK: a.bK, aC: a.aC})
+												model.ag,
+												{bS: a.bS, aH: a.aH})
 										}))
 								]));
 					} else {
@@ -14249,43 +14984,43 @@ var $author$project$Machine$step = F2(
 						_Utils_update(
 							model,
 							{
-								aw: $author$project$Machine$Viewing(
+								aB: $author$project$Machine$Viewing(
 									{
-										db: v.db,
-										bA: v.bA,
-										af: function () {
-											var _v51 = model.e;
-											if (_v51.$ === 1) {
-												var d = _v51.a;
-												return d.aC;
+										dn: v.dn,
+										bK: v.bK,
+										ai: function () {
+											var _v53 = model.e;
+											if (_v53.$ === 1) {
+												var d = _v53.a;
+												return d.aH;
 											} else {
 												return '';
 											}
 										}(),
-										ew: v.ew
+										eI: v.eI
 									})
 							}),
 						_List_fromArray(
 							[
-								$author$project$Machine$ScrollSlides(v.db)
+								$author$project$Machine$ScrollSlides(v.dn)
 							]));
 				case 47:
 					var at = msg.a;
-					var _v52 = model.aw;
-					if (_v52.$ === 1) {
-						var v = _v52.a;
+					var _v54 = model.aB;
+					if (_v54.$ === 1) {
+						var v = _v54.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
 								{
-									aw: $author$project$Machine$Viewing(
+									aB: $author$project$Machine$Viewing(
 										_Utils_update(
 											v,
 											{
-												db: A3(
+												dn: A3(
 													$elm$core$Basics$clamp,
 													0,
-													$elm$core$List$length(v.bA) - 1,
+													$elm$core$List$length(v.bK) - 1,
 													at)
 											}))
 								}),
@@ -14295,17 +15030,17 @@ var $author$project$Machine$step = F2(
 					}
 				case 48:
 					var at = msg.a;
-					var _v53 = model.aw;
-					if (_v53.$ === 1) {
-						var v = _v53.a;
+					var _v55 = model.aB;
+					if (_v55.$ === 1) {
+						var v = _v55.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
 								{
-									aw: $author$project$Machine$Viewing(
+									aB: $author$project$Machine$Viewing(
 										_Utils_update(
 											v,
-											{db: at}))
+											{dn: at}))
 								}),
 							_List_fromArray(
 								[
@@ -14320,7 +15055,7 @@ var $author$project$Machine$step = F2(
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{aw: $author$project$Machine$NoViewer}),
+							{aB: $author$project$Machine$NoViewer}),
 						_List_Nil);
 				case 51:
 					var f = msg.a;
@@ -14331,13 +15066,13 @@ var $author$project$Machine$step = F2(
 								$author$project$Machine$Host(
 								$author$project$Protocol$FileOpen(
 									{
-										bK: f.as.bK,
-										aC: f.as.aC,
-										aW: A3(
+										bS: f.ax.bS,
+										aH: f.ax.aH,
+										a0: A3(
 											$author$project$Api$fileUrl,
-											model.ad,
-											{eo: false},
-											f.as.aO)
+											model.ag,
+											{eA: false},
+											f.ax.aU)
 									}))
 							]));
 				case 52:
@@ -14349,30 +15084,30 @@ var $author$project$Machine$step = F2(
 								$author$project$Machine$Host(
 								$author$project$Protocol$FileShare(
 									{
-										J: f.J,
-										bK: f.as.bK,
-										aC: f.as.aC,
-										aW: A3(
+										K: f.K,
+										bS: f.ax.bS,
+										aH: f.ax.aH,
+										a0: A3(
 											$author$project$Api$fileUrl,
-											model.ad,
-											{eo: false},
-											f.as.aO)
+											model.ag,
+											{eA: false},
+											f.ax.aU)
 									}))
 							]));
 				default:
 					var computer = msg.a;
-					var _v54 = model.W;
-					if (_v54.$ === 1) {
+					var _v56 = model.Z;
+					if (_v56.$ === 1) {
 						return _Utils_Tuple2(model, _List_Nil);
 					} else {
-						var _v55 = $author$project$Machine$fresh(model);
-						var id = _v55.a;
-						var m = _v55.b;
+						var _v57 = $author$project$Machine$fresh(model);
+						var id = _v57.a;
+						var m = _v57.b;
 						return _Utils_Tuple2(
 							_Utils_update(
 								m,
 								{
-									W: A2($author$project$Machine$Checking, computer, id)
+									Z: A2($author$project$Machine$Checking, computer, id)
 								}),
 							_List_fromArray(
 								[
@@ -14381,7 +15116,7 @@ var $author$project$Machine$step = F2(
 										$author$project$Protocol$Probe,
 										id,
 										$author$project$Machine$iconOf(computer))),
-									A2($author$project$Machine$Timer, id, $author$project$Machine$limits.cx)
+									A2($author$project$Machine$Timer, id, $author$project$Machine$limits.cF)
 								]));
 					}
 			}
@@ -14402,7 +15137,7 @@ var $author$project$Machine$timerFired = F2(
 		};
 		var micTimer = F2(
 			function (l, m) {
-				var _v12 = l.aR;
+				var _v12 = l.aX;
 				if (!_v12.$) {
 					var open = _v12.a;
 					return _Utils_eq(open, id) ? A3($author$project$Machine$keepWords, 'Couldn\'t start listening. Tap to try again.', l.c, m) : _Utils_Tuple2(m, _List_Nil);
@@ -14417,17 +15152,17 @@ var $author$project$Machine$timerFired = F2(
 					function ($) {
 						return $.p;
 					},
-					m.aJ),
+					m.aO),
 				$elm$core$Maybe$Just(id)) ? _Utils_update(
 				m,
-				{aJ: $elm$core$Maybe$Nothing}) : m;
+				{aO: $elm$core$Maybe$Nothing}) : m;
 		};
 		var _v0 = function () {
 			var _v1 = model.a;
 			switch (_v1.$) {
 				case 1:
 					var l = _v1.a;
-					var _v2 = _Utils_Tuple2(l.aq, l.aR);
+					var _v2 = _Utils_Tuple2(l.av, l.aX);
 					if (!_v2.a.$) {
 						var hold = _v2.a.a;
 						return _Utils_eq(hold, id) ? _Utils_Tuple2(
@@ -14437,7 +15172,7 @@ var $author$project$Machine$timerFired = F2(
 									a: $author$project$Machine$Listening(
 										_Utils_update(
 											l,
-											{aq: $author$project$Machine$Holding}))
+											{av: $author$project$Machine$Holding}))
 								}),
 							_List_Nil) : A2(micTimer, l, model);
 					} else {
@@ -14453,7 +15188,7 @@ var $author$project$Machine$timerFired = F2(
 							model,
 							{
 								a: $author$project$Machine$Failed(
-									{ar: $author$project$Machine$NoAnswerFromComputer, ew: s.ew})
+									{aw: $author$project$Machine$NoAnswerFromComputer, eI: s.eI})
 							}),
 						_List_fromArray(
 							[
@@ -14469,7 +15204,7 @@ var $author$project$Machine$timerFired = F2(
 		var afterTurn = _v0.a;
 		var turnFx = _v0.b;
 		var _v3 = function () {
-			var _v4 = afterTurn.i;
+			var _v4 = afterTurn.h;
 			switch (_v4.$) {
 				case 1:
 					var f = _v4.a;
@@ -14486,13 +15221,13 @@ var $author$project$Machine$timerFired = F2(
 							$author$project$Machine$limits.n,
 							_Utils_update(
 								afterTurn,
-								{i: $author$project$Machine$Quiet}))) : _Utils_Tuple2(afterTurn, _List_Nil);
+								{h: $author$project$Machine$Quiet}))) : _Utils_Tuple2(afterTurn, _List_Nil);
 				case 2:
 					var t = _v4.a;
 					return _Utils_eq(t.p, id) ? _Utils_Tuple2(
 						_Utils_update(
 							afterTurn,
-							{i: $author$project$Machine$Quiet}),
+							{h: $author$project$Machine$Quiet}),
 						_List_fromArray(
 							[
 								$author$project$Machine$Host(
@@ -14505,10 +15240,10 @@ var $author$project$Machine$timerFired = F2(
 		var afterExchange = _v3.a;
 		var exchangeFx = _v3.b;
 		var _v5 = function () {
-			var _v6 = afterExchange.c_;
+			var _v6 = afterExchange.c5;
 			if (_v6.$ === 1) {
 				var r = _v6.a;
-				var _v7 = r.bo;
+				var _v7 = r.by;
 				if (!_v7.$) {
 					var t = _v7.a;
 					return _Utils_eq(t, id) ? A2(
@@ -14519,7 +15254,7 @@ var $author$project$Machine$timerFired = F2(
 							]),
 						A3(
 							$author$project$Machine$nextClipIf,
-							r.aD.aO,
+							r.aI.aU,
 							$elm$core$Maybe$Just('Couldn\'t read that out loud.'),
 							afterExchange)) : _Utils_Tuple2(afterExchange, _List_Nil);
 				} else {
@@ -14530,7 +15265,7 @@ var $author$project$Machine$timerFired = F2(
 							[
 								$author$project$Machine$Host($author$project$Protocol$AudioStop)
 							]),
-						A3($author$project$Machine$nextClipIf, r.aD.aO, $elm$core$Maybe$Nothing, afterExchange)) : _Utils_Tuple2(afterExchange, _List_Nil);
+						A3($author$project$Machine$nextClipIf, r.aI.aU, $elm$core$Maybe$Nothing, afterExchange)) : _Utils_Tuple2(afterExchange, _List_Nil);
 				}
 			} else {
 				return _Utils_Tuple2(afterExchange, _List_Nil);
@@ -14539,14 +15274,14 @@ var $author$project$Machine$timerFired = F2(
 		var afterVoice = _v5.a;
 		var voiceFx = _v5.b;
 		var afterGoing = function () {
-			var _v11 = afterVoice.W;
+			var _v11 = afterVoice.Z;
 			if (_v11.$ === 1) {
 				var computer = _v11.a;
 				var probe = _v11.b;
 				return _Utils_eq(probe, id) ? _Utils_update(
 					afterVoice,
 					{
-						W: $author$project$Machine$CouldntReach(computer)
+						Z: $author$project$Machine$CouldntReach(computer)
 					}) : afterVoice;
 			} else {
 				return afterVoice;
@@ -14557,18 +15292,18 @@ var $author$project$Machine$timerFired = F2(
 			if (_v9.$ === 4) {
 				var a = _v9.a;
 				var _v10 = _Utils_Tuple2(
-					a.S,
-					A2($author$project$Machine$promptOf, afterGoing, a.b4));
+					a.U,
+					A2($author$project$Machine$promptOf, afterGoing, a.cc));
 				if ((!_v10.a.$) && (!_v10.b.$)) {
 					var pick = _v10.a.a;
 					var p = _v10.b.a;
 					return _Utils_eq(pick.p, id) ? A5(
 						$author$project$Machine$advance,
-						pick.ct,
-						pick.dK,
+						pick.cB,
+						pick.dW,
 						_Utils_update(
 							a,
-							{S: $elm$core$Maybe$Nothing}),
+							{U: $elm$core$Maybe$Nothing}),
 						p,
 						afterGoing) : _Utils_Tuple2(afterGoing, _List_Nil);
 				} else {
@@ -14594,18 +15329,23 @@ var $author$project$Machine$update = F2(
 		var _v0 = A2($author$project$Machine$step, msg, model);
 		var after = _v0.a;
 		var effects = _v0.b;
-		var _v1 = A3($author$project$Machine$pinned, msg, model, after);
-		var kept = _v1.a;
-		var pin = _v1.b;
+		var _v1 = A3($author$project$Machine$settleWork, msg, model, after);
+		var settled = _v1.a;
+		var workFx = _v1.b;
+		var _v2 = A3($author$project$Machine$pinned, msg, model, settled);
+		var kept = _v2.a;
+		var pin = _v2.b;
 		return _Utils_Tuple2(
 			kept,
 			_Utils_ap(
 				effects,
 				_Utils_ap(
-					A2($author$project$Machine$remember, model, kept),
+					workFx,
 					_Utils_ap(
-						pin,
-						A3($author$project$Machine$lookAtTailscale, msg, model, kept)))));
+						A2($author$project$Machine$remember, model, kept),
+						_Utils_ap(
+							pin,
+							A3($author$project$Machine$lookAtTailscale, msg, model, kept))))));
 	});
 var $author$project$Main$update = F2(
 	function (msg, model) {
@@ -14650,7 +15390,7 @@ var $author$project$Machine$elsewhere = function (model) {
 	var here = A2(
 		$elm$core$Maybe$map,
 		function ($) {
-			return $.aV;
+			return $.a$;
 		},
 		$author$project$Machine$destOf(model));
 	return $elm$core$List$head(
@@ -14659,19 +15399,19 @@ var $author$project$Machine$elsewhere = function (model) {
 			function (a) {
 				return A2(
 					$elm$core$Maybe$map,
-					$elm$core$Tuple$pair(a.b4),
-					A2($author$project$Machine$promptOf, model, a.b4));
+					$elm$core$Tuple$pair(a.cc),
+					A2($author$project$Machine$promptOf, model, a.cc));
 			},
 			A2(
 				$elm$core$List$sortBy,
 				function ($) {
-					return $.eh;
+					return $.eu;
 				},
 				A2(
 					$elm$core$List$filter,
 					function (a) {
-						return (a.cR === 1) && (!_Utils_eq(
-							$elm$core$Maybe$Just(a.b4.aV),
+						return (a.bX === 1) && (!_Utils_eq(
+							$elm$core$Maybe$Just(a.cc.a$),
 							here));
 					},
 					A2(
@@ -14680,9 +15420,9 @@ var $author$project$Machine$elsewhere = function (model) {
 						A2(
 							$elm$core$Maybe$map,
 							function ($) {
-								return $.c6;
+								return $.di;
 							},
-							model.s))))));
+							model.r))))));
 };
 var $elm$html$Html$i = _VirtualDom_node('i');
 var $elm$virtual_dom$VirtualDom$Normal = function (a) {
@@ -14735,9 +15475,9 @@ var $author$project$View$banner = function (model) {
 							_List_Nil,
 							_List_fromArray(
 								[
-									$elm$html$Html$text(d.aC)
+									$elm$html$Html$text(d.aH)
 								])),
-							$elm$html$Html$text(' needs you · ' + p.cV)
+							$elm$html$Html$text(' needs you · ' + p.c0)
 						])),
 					A2(
 					$elm$html$Html$button,
@@ -14795,7 +15535,7 @@ var $elm$html$Html$Attributes$boolProperty = F2(
 var $elm$html$Html$Attributes$multiple = $elm$html$Html$Attributes$boolProperty('multiple');
 var $author$project$Machine$Picked = F4(
 	function (name, size, mime, file) {
-		return {J: file, bK: mime, aC: name, cO: size};
+		return {K: file, bS: mime, aH: name, cW: size};
 	});
 var $author$project$View$pickedFiles = function () {
 	var one = A5(
@@ -14870,22 +15610,22 @@ var $author$project$View$boxFiles = function (model) {
 		return A2(
 			$elm$core$List$filter,
 			function (a) {
-				var _v1 = a.aH;
+				var _v1 = a.aM;
 				if (_v1.$ === 1) {
 					var ref = _v1.a;
 					return !A2(
 						$elm$core$List$any,
 						function (f) {
-							return _Utils_eq(f.aO, ref.aO);
+							return _Utils_eq(f.aU, ref.aU);
 						},
-						s.bA);
+						s.bK);
 				} else {
 					return true;
 				}
 			},
-			model.h);
+			model.i);
 	} else {
-		return model.h;
+		return model.i;
 	}
 };
 var $elm$core$Tuple$second = function (_v0) {
@@ -14996,7 +15736,7 @@ var $author$project$View$talkingNow = function (model) {
 			return true;
 		case 3:
 			var f = _v0.a;
-			return f.X;
+			return f._;
 		default:
 			return false;
 	}
@@ -15059,7 +15799,7 @@ var $elm$virtual_dom$VirtualDom$style = _VirtualDom_style;
 var $elm$html$Html$Attributes$style = $elm$virtual_dom$VirtualDom$style;
 var $author$project$View$square = function (a) {
 	var state = function () {
-		var _v1 = a.aH;
+		var _v1 = a.aM;
 		switch (_v1.$) {
 			case 0:
 				var part = _v1.a;
@@ -15104,7 +15844,7 @@ var $author$project$View$square = function (a) {
 							[
 								$elm$html$Html$Attributes$class('failed'),
 								$elm$html$Html$Events$onClick(
-								$author$project$Machine$RetryUpload(a.aO)),
+								$author$project$Machine$RetryUpload(a.aU)),
 								A2($elm$html$Html$Attributes$attribute, 'aria-label', why + ' Tap to retry.')
 							]),
 						_List_fromArray(
@@ -15122,7 +15862,7 @@ var $author$project$View$square = function (a) {
 		}
 	}();
 	var look = function () {
-		if ($author$project$View$isMedia(a.bh)) {
+		if ($author$project$View$isMedia(a.bq)) {
 			return A3(
 				$elm$html$Html$node,
 				'yl-media',
@@ -15131,14 +15871,14 @@ var $author$project$View$square = function (a) {
 						A2(
 						$elm$html$Html$Attributes$attribute,
 						'kind',
-						(a.bh === 1) ? 'video' : 'image'),
+						(a.bq === 1) ? 'video' : 'image'),
 						A2($elm$html$Html$Attributes$attribute, 'mode', 'square'),
-						A2($elm$html$Html$Attributes$attribute, 'name', a.aC),
-						A2($elm$html$Html$Attributes$property, 'file', a.J)
+						A2($elm$html$Html$Attributes$attribute, 'name', a.aH),
+						A2($elm$html$Html$Attributes$property, 'file', a.K)
 					]),
 				_List_Nil);
 		} else {
-			var _v0 = $author$project$View$badgeOf(a.aC);
+			var _v0 = $author$project$View$badgeOf(a.aH);
 			var label = _v0.a;
 			var colour = _v0.b;
 			return A2(
@@ -15164,7 +15904,7 @@ var $author$project$View$square = function (a) {
 						_List_Nil,
 						_List_fromArray(
 							[
-								$elm$html$Html$text(a.aC)
+								$elm$html$Html$text(a.aH)
 							]))
 					]));
 		}
@@ -15179,7 +15919,7 @@ var $author$project$View$square = function (a) {
 						_Utils_Tuple2('sq', true),
 						_Utils_Tuple2(
 						'uploading',
-						$author$project$View$isUploading(a.aH))
+						$author$project$View$isUploading(a.aM))
 					]))
 			]),
 		A2(
@@ -15195,8 +15935,8 @@ var $author$project$View$square = function (a) {
 							[
 								$elm$html$Html$Attributes$class('x'),
 								$elm$html$Html$Events$onClick(
-								$author$project$Machine$RemoveFile(a.aO)),
-								A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Remove ' + a.aC)
+								$author$project$Machine$RemoveFile(a.aU)),
+								A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Remove ' + a.aH)
 							]),
 						_List_fromArray(
 							[
@@ -15221,7 +15961,7 @@ var $author$project$View$tray = function (model) {
 				$elm$core$List$map,
 				function (a) {
 					return _Utils_Tuple2(
-						$elm$core$String$fromInt(a.aO),
+						$elm$core$String$fromInt(a.aU),
 						$author$project$View$square(a));
 				},
 				files));
@@ -15241,7 +15981,7 @@ var $author$project$View$bottom = function (model) {
 		var _v1 = model.e;
 		if (_v1.$ === 1) {
 			var d = _v1.a;
-			return 'Message ' + d.aC;
+			return 'Message ' + d.aH;
 		} else {
 			return 'Message';
 		}
@@ -15340,7 +16080,7 @@ var $author$project$View$bottom = function (model) {
 								$elm$html$Html$Attributes$classList(
 								_List_fromArray(
 									[
-										_Utils_Tuple2('on', f.X)
+										_Utils_Tuple2('on', f._)
 									])),
 								A2(
 								$elm$html$Html$Events$preventDefaultOn,
@@ -15349,7 +16089,7 @@ var $author$project$View$bottom = function (model) {
 								A2(
 								$elm$html$Html$Attributes$attribute,
 								'aria-label',
-								f.X ? 'Pause listening' : 'Keep talking')
+								f._ ? 'Pause listening' : 'Keep talking')
 							]),
 						_List_fromArray(
 							[
@@ -15369,7 +16109,7 @@ var $author$project$View$bottom = function (model) {
 						A2(
 						$elm$html$Html$Attributes$attribute,
 						'aria-label',
-						l.ef ? 'Send' : 'Talk'),
+						l.es ? 'Send' : 'Talk'),
 						A2(
 						$elm$html$Html$Events$preventDefaultOn,
 						'pointerdown',
@@ -15386,13 +16126,13 @@ var $author$project$View$bottom = function (model) {
 				_List_fromArray(
 					[
 						$author$project$View$icon(
-						l.ef ? 'arrow' : 'lasso')
+						l.es ? 'arrow' : 'lasso')
 					]))
 			]));
 };
 var $author$project$Machine$LeaveDemo = {$: 34};
 var $author$project$View$demoBar = function (model) {
-	return model.a2 ? A2(
+	return model.a8 ? A2(
 		$elm$html$Html$div,
 		_List_fromArray(
 			[
@@ -15492,7 +16232,7 @@ var $author$project$View$dropTarget = _List_fromArray(
 	]);
 var $author$project$Machine$DragOut = {$: 42};
 var $author$project$View$dropZone = function (model) {
-	return model.a3 ? A2(
+	return model.a9 ? A2(
 		$elm$html$Html$div,
 		_List_fromArray(
 			[
@@ -15543,9 +16283,9 @@ var $author$project$View$copyButton = F2(
 			A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.cX;
+					return $.c2;
 				},
-				model.aJ),
+				model.aO),
 			$elm$core$Maybe$Just(words)) ? A2(
 			$elm$html$Html$button,
 			_List_fromArray(
@@ -15599,7 +16339,7 @@ var $author$project$View$empty = F2(
 								var _v0 = model.e;
 								if (_v0.$ === 1) {
 									var d = _v0.a;
-									return 'Say hi to ' + (d.aC + '.');
+									return 'Say hi to ' + (d.aH + '.');
 								} else {
 									return 'No agents running. Start one in Rex or Herdr on your computer.';
 								}
@@ -15764,10 +16504,10 @@ var $author$project$Links$named = F5(
 					A2($elm$core$String$left, open, inside)) ? 1 : 0;
 				return ((label === '') || (A2($elm$core$String$contains, ']', label) || A2($elm$core$String$contains, '\n', label))) ? $elm$core$Maybe$Nothing : $elm$core$Maybe$Just(
 					{
-						aL: (host + size) + tail,
-						dK: label,
-						au: ((start - $elm$core$String$length(before)) + open) - image,
-						aW: A3($elm$core$String$slice, start, host + size, text)
+						aR: (host + size) + tail,
+						dW: label,
+						az: ((start - $elm$core$String$length(before)) + open) - image,
+						a0: A3($elm$core$String$slice, start, host + size, text)
 					});
 			} else {
 				return $elm$core$Maybe$Nothing;
@@ -15863,14 +16603,14 @@ var $author$project$Links$linkAt = F4(
 					$elm$core$String$startsWith,
 					'>',
 					A2($elm$core$String$dropLeft, run, rest))) ? $elm$core$Maybe$Just(
-					{aL: (host + run) + 1, dK: whole, au: start - 1, aW: whole}) : ((_Utils_cmp(
+					{aR: (host + run) + 1, dW: whole, az: start - 1, a0: whole}) : ((_Utils_cmp(
 					$elm$core$String$length(bare),
 					host - start) > 0) ? $elm$core$Maybe$Just(
 					{
-						aL: start + $elm$core$String$length(bare),
-						dK: bare,
-						au: start,
-						aW: bare
+						aR: start + $elm$core$String$length(bare),
+						dW: bare,
+						az: start,
+						a0: bare
 					}) : $elm$core$Maybe$Nothing);
 			}
 		}
@@ -15914,7 +16654,7 @@ var $author$project$Links$Web = function (a) {
 };
 var $author$project$Links$web = function (link) {
 	return $author$project$Links$Web(
-		{dK: link.dK, aW: link.aW});
+		{dW: link.dW, a0: link.a0});
 };
 var $author$project$Links$Words = function (a) {
 	return {$: 0, a: a};
@@ -15949,9 +16689,9 @@ var $author$project$Links$go = F4(
 								A2(
 									$elm$core$Basics$composeR,
 									function ($) {
-										return $.au;
+										return $.az;
 									},
-									$elm$core$Basics$lt(next.au)),
+									$elm$core$Basics$lt(next.az)),
 								at),
 							$elm$core$Maybe$Just(true)) ? $elm$core$Maybe$Just(next) : $elm$core$Maybe$Nothing;
 					},
@@ -15977,14 +16717,14 @@ var $author$project$Links$go = F4(
 						var _v4 = _v1.a;
 						var link = _v1.b.a;
 						var $temp$text = text,
-							$temp$from = link.aL,
+							$temp$from = link.aR,
 							$temp$marks = rest,
 							$temp$done = A2(
 							$elm$core$List$cons,
 							$author$project$Links$web(link),
 							A2(
 								$author$project$Links$words,
-								A3($elm$core$String$slice, from, link.au, text),
+								A3($elm$core$String$slice, from, link.az, text),
 								done));
 						text = $temp$text;
 						from = $temp$from;
@@ -15995,14 +16735,14 @@ var $author$project$Links$go = F4(
 				} else {
 					var link = _v1.a.a;
 					var $temp$text = text,
-						$temp$from = link.aL,
+						$temp$from = link.aR,
 						$temp$marks = rest,
 						$temp$done = A2(
 						$elm$core$List$cons,
 						$author$project$Links$web(link),
 						A2(
 							$author$project$Links$words,
-							A3($elm$core$String$slice, from, link.au, text),
+							A3($elm$core$String$slice, from, link.az, text),
 							done));
 					text = $temp$text;
 					from = $temp$from;
@@ -16035,7 +16775,7 @@ var $author$project$View$linked = function (words) {
 					$elm$html$Html$a,
 					_List_fromArray(
 						[
-							$elm$html$Html$Attributes$href(l.aW),
+							$elm$html$Html$Attributes$href(l.a0),
 							$elm$html$Html$Attributes$target('_blank'),
 							$elm$html$Html$Attributes$rel('noopener noreferrer'),
 							$elm$html$Html$Attributes$classList(
@@ -16043,12 +16783,12 @@ var $author$project$View$linked = function (words) {
 								[
 									_Utils_Tuple2(
 									'long',
-									_Utils_eq(l.dK, l.aW) && ($elm$core$String$length(l.aW) > 80))
+									_Utils_eq(l.dW, l.a0) && ($elm$core$String$length(l.a0) > 80))
 								]))
 						]),
 					_List_fromArray(
 						[
-							$elm$html$Html$text(l.dK)
+							$elm$html$Html$text(l.dW)
 						]));
 			}
 		},
@@ -16063,8 +16803,8 @@ var $author$project$Machine$answeredFor = function (model) {
 		var _v1 = _v0.b;
 		return A2(
 			$elm$core$Dict$get,
-			$author$project$Api$terminalToString(d.aV),
-			model.U);
+			$author$project$Api$terminalToString(d.a$),
+			model.W);
 	} else {
 		return $elm$core$Maybe$Nothing;
 	}
@@ -16072,12 +16812,12 @@ var $author$project$Machine$answeredFor = function (model) {
 var $elm$html$Html$code = _VirtualDom_node('code');
 var $author$project$View$withCode = function (p) {
 	var _v0 = _Utils_Tuple2(
-		p.b0,
-		A2($elm$core$String$indexes, p.b0, p.cV));
+		p.b8,
+		A2($elm$core$String$indexes, p.b8, p.c0));
 	if (_v0.a === '') {
 		return _List_fromArray(
 			[
-				$elm$html$Html$text(p.cV)
+				$elm$html$Html$text(p.c0)
 			]);
 	} else {
 		if (_v0.b.b) {
@@ -16087,7 +16827,7 @@ var $author$project$View$withCode = function (p) {
 			return _List_fromArray(
 				[
 					$elm$html$Html$text(
-					A2($elm$core$String$left, at, p.cV)),
+					A2($elm$core$String$left, at, p.c0)),
 					A2(
 					$elm$html$Html$code,
 					_List_Nil,
@@ -16099,12 +16839,12 @@ var $author$project$View$withCode = function (p) {
 					A2(
 						$elm$core$String$dropLeft,
 						at + $elm$core$String$length(c),
-						p.cV))
+						p.c0))
 				]);
 		} else {
 			return _List_fromArray(
 				[
-					$elm$html$Html$text(p.cV)
+					$elm$html$Html$text(p.c0)
 				]);
 		}
 	}
@@ -16120,14 +16860,14 @@ var $author$project$View$needsYou = function (model) {
 		return _List_fromArray(
 			[
 				_Utils_Tuple2(
-				'ask:' + p.aO,
+				'ask:' + p.aU,
 				A2(
 					$elm$html$Html$div,
 					_List_fromArray(
 						[
 							$elm$html$Html$Attributes$class('card'),
 							A2($elm$html$Html$Attributes$attribute, 'role', 'group'),
-							A2($elm$html$Html$Attributes$attribute, 'aria-label', d.aC + ' needs you')
+							A2($elm$html$Html$Attributes$attribute, 'aria-label', d.aH + ' needs you')
 						]),
 					_List_fromArray(
 						[
@@ -16199,7 +16939,7 @@ var $author$project$View$needsYou = function (model) {
 								_List_fromArray(
 									[
 										$elm$html$Html$text(
-										'Answered “' + (a.dK + ('”' + ((a.c3 === '') ? '' : (' · ' + a.c3)))))
+										'Answered “' + (a.dW + ('”' + ((a.df === '') ? '' : (' · ' + a.df)))))
 									]))
 							])))
 				]);
@@ -16231,114 +16971,6 @@ var $author$project$View$ropeOf = F3(
 var $author$project$Machine$Item = function (a) {
 	return {$: 0, a: a};
 };
-var $author$project$Machine$ownCopy = F2(
-	function (model, ref) {
-		return {
-			J: A2(
-				$elm$core$Maybe$map,
-				function ($) {
-					return $.J;
-				},
-				$elm$core$List$head(
-					A2(
-						$elm$core$List$filter,
-						function (a) {
-							return _Utils_eq(
-								A2(
-									$elm$core$Maybe$map,
-									function ($) {
-										return $.aO;
-									},
-									$author$project$Machine$upOf(a)),
-								$elm$core$Maybe$Just(ref.aO));
-						},
-						_Utils_ap(model.h, model.a7)))),
-			as: ref
-		};
-	});
-var $author$project$Machine$shown = function (model) {
-	var _v0 = model.e;
-	if (!_v0.$) {
-		return _List_Nil;
-	} else {
-		var d = _v0.a;
-		var c = _v0.b;
-		var files = $elm$core$List$map(
-			$author$project$Machine$ownCopy(model));
-		var fromLog = function () {
-			var _v3 = c.x;
-			if (_v3.$ === 1) {
-				var l = _v3.a;
-				return (_Utils_eq(l.dJ, _List_Nil) && (l.ee !== '')) ? _List_fromArray(
-					[
-						{bA: _List_Nil, u: false, F: false, ei: 1, cX: l.ee}
-					]) : A2(
-					$elm$core$List$map,
-					function (i) {
-						return {
-							bA: files(i.bA),
-							u: false,
-							F: false,
-							ei: i.ei,
-							cX: i.cX
-						};
-					},
-					l.dJ);
-			} else {
-				return _List_Nil;
-			}
-		}();
-		var fromMine = A2(
-			$elm$core$List$map,
-			function (m) {
-				switch (m.$) {
-					case 0:
-						var w = m.a;
-						return {
-							bA: files(w.bA),
-							u: true,
-							F: false,
-							ei: 0,
-							cX: w.cX
-						};
-					case 1:
-						var a = m.a;
-						return {bA: _List_Nil, u: true, F: false, ei: 1, cX: a.cX};
-					default:
-						var t = m.a;
-						return {bA: _List_Nil, u: true, F: true, ei: 1, cX: t};
-				}
-			},
-			c.u);
-		var onTheWay = function () {
-			var _v1 = model.a;
-			if (_v1.$ === 4) {
-				var s = _v1.a;
-				return (_Utils_eq(s.af.aV, d.aV) && (_Utils_cmp(
-					A3(
-						$author$project$Machine$countYou,
-						s.ew,
-						$elm$core$List$length(s.bA),
-						$author$project$Machine$logItems(model.e)),
-					s.P) < 1)) ? _List_fromArray(
-					[
-						{
-						bA: files(s.bA),
-						u: true,
-						F: false,
-						ei: 0,
-						cX: s.ew
-					}
-					]) : _List_Nil;
-			} else {
-				return _List_Nil;
-			}
-		}();
-		return _Utils_ap(
-			fromLog,
-			_Utils_ap(fromMine, onTheWay));
-	}
-};
 var $author$project$Machine$takeWhile = F2(
 	function (ok, list) {
 		if (list.b) {
@@ -16364,17 +16996,17 @@ var $author$project$Machine$rows = function (model) {
 		$author$project$Machine$takeWhile,
 		function (_v1) {
 			var i = _v1.b;
-			return i.u && ((i.ei === 1) && (!i.F));
+			return i.u && ((i.ev === 1) && (!i.F));
 		},
 		reversed);
 	var yours = A2(
 		$elm$core$List$take,
-		model.a0,
+		model.a6,
 		A2(
 			$author$project$Machine$takeWhile,
 			function (_v0) {
 				var i = _v0.b;
-				return (!i.ei) && (!i.F);
+				return (!i.ev) && (!i.F);
 			},
 			A2(
 				$elm$core$List$drop,
@@ -16411,7 +17043,7 @@ var $author$project$View$sizeText = function (bytes) {
 	return (bytes < 1000) ? ($elm$core$String$fromInt(bytes) + ' bytes') : ((_Utils_cmp(bytes, 1000 * 1000) < 0) ? (A2(one, 1, bytes / 1000) + ' KB') : ((_Utils_cmp(bytes, (1000 * 1000) * 1000) < 0) ? (A2(one, 10, bytes / 1000000) + ' MB') : (A2(one, 10, bytes / 1000000000) + ' GB')));
 };
 var $author$project$View$fileCard = function (f) {
-	var _v0 = $author$project$View$badgeOf(f.as.aC);
+	var _v0 = $author$project$View$badgeOf(f.ax.aH);
 	var label = _v0.a;
 	var colour = _v0.b;
 	return A2(
@@ -16421,7 +17053,7 @@ var $author$project$View$fileCard = function (f) {
 				$elm$html$Html$Attributes$class('card'),
 				$elm$html$Html$Events$onClick(
 				$author$project$Machine$OpenFile(f)),
-				A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Open ' + f.as.aC)
+				A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Open ' + f.ax.aH)
 			]),
 		_List_fromArray(
 			[
@@ -16448,7 +17080,7 @@ var $author$project$View$fileCard = function (f) {
 						_List_Nil,
 						_List_fromArray(
 							[
-								$elm$html$Html$text(f.as.aC)
+								$elm$html$Html$text(f.ax.aH)
 							])),
 						A2(
 						$elm$html$Html$small,
@@ -16456,13 +17088,13 @@ var $author$project$View$fileCard = function (f) {
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								$author$project$View$sizeText(f.as.cO))
+								$author$project$View$sizeText(f.ax.cW))
 							]))
 					]))
 			]));
 };
 var $author$project$View$mediaLabel = function (ref) {
-	return (ref.bh === 1) ? 'Play video' : 'Open photo';
+	return (ref.bq === 1) ? 'Play video' : 'Open photo';
 };
 var $author$project$View$mediaOf = F3(
 	function (model, mode, f) {
@@ -16475,29 +17107,29 @@ var $author$project$View$mediaOf = F3(
 						A2(
 						$elm$html$Html$Attributes$attribute,
 						'kind',
-						(f.as.bh === 1) ? 'video' : 'image'),
+						(f.ax.bq === 1) ? 'video' : 'image'),
 						A2($elm$html$Html$Attributes$attribute, 'mode', mode),
 						A2(
 						$elm$html$Html$Attributes$attribute,
 						'thumb',
 						A3(
 							$author$project$Api$fileUrl,
-							model.ad,
-							{eo: true},
-							f.as.aO)),
+							model.ag,
+							{eA: true},
+							f.ax.aU)),
 						A2(
 						$elm$html$Html$Attributes$attribute,
 						'src',
 						A3(
 							$author$project$Api$fileUrl,
-							model.ad,
-							{eo: false},
-							f.as.aO)),
-						A2($elm$html$Html$Attributes$attribute, 'name', f.as.aC)
+							model.ag,
+							{eA: false},
+							f.ax.aU)),
+						A2($elm$html$Html$Attributes$attribute, 'name', f.ax.aH)
 					]),
 				_Utils_ap(
 					function () {
-						var _v0 = f.as.cK;
+						var _v0 = f.ax.cS;
 						if (!_v0.$) {
 							var secs = _v0.a;
 							return _List_fromArray(
@@ -16512,7 +17144,7 @@ var $author$project$View$mediaOf = F3(
 						}
 					}(),
 					function () {
-						var _v1 = f.J;
+						var _v1 = f.K;
 						if (!_v1.$) {
 							var file = _v1.a;
 							return _List_fromArray(
@@ -16530,9 +17162,9 @@ var $author$project$View$sentFiles = F4(
 		var _v0 = A2(
 			$elm$core$List$partition,
 			function (f) {
-				return $author$project$View$isMedia(f.as.bh);
+				return $author$project$View$isMedia(f.ax.bq);
 			},
-			item.bA);
+			item.bK);
 		var media = _v0.a;
 		var others = _v0.b;
 		return A2(
@@ -16566,11 +17198,11 @@ var $author$project$View$sentFiles = F4(
 												$elm$html$Html$Attributes$class('tile'),
 												$elm$html$Html$Events$onClick(
 												$author$project$Machine$OpenViewer(
-													{db: i, bA: media, ew: item.cX})),
+													{dn: i, bK: media, eI: item.c2})),
 												A2(
 												$elm$html$Html$Attributes$attribute,
 												'aria-label',
-												$author$project$View$mediaLabel(f.as) + (' ' + $elm$core$String$fromInt(i + 1)))
+												$author$project$View$mediaLabel(f.ax) + (' ' + $elm$core$String$fromInt(i + 1)))
 											]),
 										_List_fromArray(
 											[
@@ -16581,15 +17213,200 @@ var $author$project$View$sentFiles = F4(
 					]),
 				_Utils_ap(
 					A2($elm$core$List$map, $author$project$View$fileCard, others),
-					($elm$core$String$trim(item.cX) === '') ? _List_Nil : _List_fromArray(
+					($elm$core$String$trim(item.c2) === '') ? _List_Nil : _List_fromArray(
 						[
 							A3(
 							$author$project$View$ropeOf,
 							'you',
 							on,
-							$author$project$View$linked(item.cX))
+							$author$project$View$linked(item.c2))
 						]))));
 	});
+var $author$project$Machine$OpenSession = {$: 12};
+var $author$project$View$firstNonEmpty = function (xs) {
+	return A2(
+		$elm$core$Maybe$withDefault,
+		'',
+		$elm$core$List$head(
+			A2(
+				$elm$core$List$filter,
+				$elm$core$Basics$neq(''),
+				xs)));
+};
+var $author$project$View$isDone = function (work) {
+	if (work.$ === 2) {
+		return true;
+	} else {
+		return false;
+	}
+};
+var $author$project$View$isFolding = function (work) {
+	if (work.$ === 4) {
+		return true;
+	} else {
+		return false;
+	}
+};
+var $author$project$Machine$workLine = function (model) {
+	var _v0 = _Utils_Tuple2(
+		$author$project$Machine$destOf(model),
+		model.T);
+	if ((!_v0.a.$) && (!_v0.b.$)) {
+		var d = _v0.a.a;
+		var l = _v0.b.a;
+		return _Utils_eq(l.a$, d.a$) ? l.d_ : '';
+	} else {
+		return '';
+	}
+};
+var $author$project$View$workCard = function (model) {
+	var _v0 = _Utils_Tuple2(model.I, model.e);
+	_v0$0:
+	while (true) {
+		if (!_v0.b.$) {
+			if (!_v0.a.$) {
+				break _v0$0;
+			} else {
+				var _v2 = _v0.b;
+				return _List_Nil;
+			}
+		} else {
+			switch (_v0.a.$) {
+				case 0:
+					break _v0$0;
+				case 1:
+					var _v3 = _v0.a;
+					var _v4 = _v0.b;
+					var d = _v4.a;
+					return _List_fromArray(
+						[
+							_Utils_Tuple2(
+							'work',
+							A2(
+								$elm$html$Html$div,
+								_List_fromArray(
+									[
+										$elm$html$Html$Attributes$class('card work'),
+										A2($elm$html$Html$Attributes$attribute, 'role', 'group'),
+										A2($elm$html$Html$Attributes$attribute, 'aria-label', d.aH + ' is working. Tap to peek'),
+										$elm$html$Html$Events$onClick($author$project$Machine$OpenSession)
+									]),
+								_List_fromArray(
+									[
+										A2(
+										$elm$html$Html$div,
+										_List_Nil,
+										_List_fromArray(
+											[
+												A2(
+												$elm$html$Html$div,
+												_List_fromArray(
+													[
+														$elm$html$Html$Attributes$class('cap')
+													]),
+												_List_fromArray(
+													[
+														A2(
+														$elm$html$Html$i,
+														_List_fromArray(
+															[
+																$elm$html$Html$Attributes$class('dot')
+															]),
+														_List_Nil),
+														$elm$html$Html$text('Working')
+													])),
+												A2(
+												$elm$html$Html$div,
+												_List_fromArray(
+													[
+														$elm$html$Html$Attributes$class('q')
+													]),
+												_List_fromArray(
+													[
+														$elm$html$Html$text(
+														$author$project$View$firstNonEmpty(
+															_List_fromArray(
+																[
+																	$author$project$Machine$workLine(model),
+																	'Working…'
+																])))
+													]))
+											])),
+										A2(
+										$elm$html$Html$button,
+										_List_fromArray(
+											[
+												$elm$html$Html$Attributes$class('ans')
+											]),
+										_List_fromArray(
+											[
+												$elm$html$Html$text('Peek')
+											]))
+									])))
+						]);
+				default:
+					var stage = _v0.a;
+					var _v5 = _v0.b;
+					var d = _v5.a;
+					return _List_fromArray(
+						[
+							_Utils_Tuple2(
+							'work',
+							A2(
+								$elm$html$Html$div,
+								_List_fromArray(
+									[
+										$elm$html$Html$Attributes$classList(
+										_List_fromArray(
+											[
+												_Utils_Tuple2('card work fin', true),
+												_Utils_Tuple2(
+												'fading',
+												(!_Utils_eq(stage, $author$project$Machine$Busy)) && (!$author$project$View$isDone(stage))),
+												_Utils_Tuple2(
+												'folding',
+												$author$project$View$isFolding(stage))
+											])),
+										A2($elm$html$Html$Attributes$attribute, 'role', 'status'),
+										A2($elm$html$Html$Attributes$attribute, 'aria-label', d.aH + ' is done')
+									]),
+								_List_fromArray(
+									[
+										A2(
+										$elm$html$Html$div,
+										_List_Nil,
+										_List_fromArray(
+											[
+												A2(
+												$elm$html$Html$div,
+												_List_fromArray(
+													[
+														$elm$html$Html$Attributes$class('cap')
+													]),
+												_List_fromArray(
+													[
+														$author$project$View$icon('check'),
+														$elm$html$Html$text('Done')
+													])),
+												A2(
+												$elm$html$Html$div,
+												_List_fromArray(
+													[
+														$elm$html$Html$Attributes$class('q')
+													]),
+												_List_fromArray(
+													[
+														$elm$html$Html$text('Finished in the background')
+													]))
+											]))
+									])))
+						]);
+			}
+		}
+	}
+	var _v1 = _v0.a;
+	return _List_Nil;
+};
 var $author$project$View$rope = F2(
 	function (cls, children) {
 		return A3(
@@ -16725,7 +17542,7 @@ var $author$project$View$yourTurn = function (model) {
 					'turn',
 					A2(
 						$author$project$View$rope,
-						'you mine edit' + (f.X ? ' hearing' : ''),
+						'you mine edit' + (f._ ? ' hearing' : ''),
 						_List_fromArray(
 							[
 								A3(
@@ -16733,7 +17550,7 @@ var $author$project$View$yourTurn = function (model) {
 								'yl-editable',
 								_List_fromArray(
 									[
-										A2($elm$html$Html$Attributes$attribute, 'offer', f.V),
+										A2($elm$html$Html$Attributes$attribute, 'offer', f.Y),
 										A2(
 										$elm$html$Html$Events$on,
 										'draft',
@@ -16756,7 +17573,7 @@ var $author$project$View$yourTurn = function (model) {
 		case 5:
 			var f = _v0.a;
 			return _Utils_ap(
-				($elm$core$String$trim(f.ew) === '') ? _List_Nil : _List_fromArray(
+				($elm$core$String$trim(f.eI) === '') ? _List_Nil : _List_fromArray(
 					[
 						_Utils_Tuple2(
 						'turn',
@@ -16765,7 +17582,7 @@ var $author$project$View$yourTurn = function (model) {
 							'you',
 							_List_fromArray(
 								[
-									$elm$html$Html$text(f.ew)
+									$elm$html$Html$text(f.eI)
 								])))
 					]),
 				_List_fromArray(
@@ -16781,7 +17598,7 @@ var $author$project$View$yourTurn = function (model) {
 							_List_fromArray(
 								[
 									$elm$html$Html$text(
-									$author$project$Machine$problemText(f.ar)),
+									$author$project$Machine$problemText(f.aw)),
 									A2(
 									$elm$html$Html$button,
 									_List_fromArray(
@@ -16826,15 +17643,15 @@ var $author$project$View$yourTurn = function (model) {
 var $author$project$View$feed = function (model) {
 	var talkingBack = !model.z;
 	var speaking = function (item) {
-		var _v11 = model.c_;
+		var _v11 = model.c5;
 		if (_v11.$ === 1) {
 			var r = _v11.a;
-			var _v12 = r.bo;
+			var _v12 = r.by;
 			if (_v12.$ === 1) {
-				return (($elm$core$String$trim(r.aD.cX) !== '') && A2(
+				return (($elm$core$String$trim(r.aI.c2) !== '') && A2(
 					$elm$core$String$contains,
-					$elm$core$String$trim(r.aD.cX),
-					item.cX)) ? _List_fromArray(
+					$elm$core$String$trim(r.aI.c2),
+					item.c2)) ? _List_fromArray(
 					[
 						A2($elm$html$Html$Attributes$attribute, 'speaking', '')
 					]) : _List_Nil;
@@ -16861,7 +17678,7 @@ var $author$project$View$feed = function (model) {
 				function (item, _v9) {
 					var seen = _v9.a;
 					var out = _v9.b;
-					var what = ((!item.ei) ? 'you:' : 'it:') + (item.cX + (':' + A2(
+					var what = ((!item.ev) ? 'you:' : 'it:') + (item.c2 + (':' + A2(
 						$elm$core$String$join,
 						',',
 						A2(
@@ -16869,12 +17686,12 @@ var $author$project$View$feed = function (model) {
 							A2(
 								$elm$core$Basics$composeR,
 								function ($) {
-									return $.as;
+									return $.ax;
 								},
 								function ($) {
-									return $.aO;
+									return $.aU;
 								}),
-							item.bA))));
+							item.bK))));
 					var n = $elm$core$List$length(
 						A2(
 							$elm$core$List$filter,
@@ -16900,11 +17717,11 @@ var $author$project$View$feed = function (model) {
 					$elm$core$List$filter,
 					function (_v8) {
 						var it = _v8.b;
-						return (!it.ei) && (!it.F);
+						return (!it.ev) && (!it.F);
 					},
 					A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, items)))));
 	var following = function () {
-		var _v7 = model.i;
+		var _v7 = model.h;
 		if (_v7.$ === 1) {
 			return true;
 		} else {
@@ -16919,16 +17736,16 @@ var $author$project$View$feed = function (model) {
 		return (_Utils_cmp(i, count - 2) < 0) ? ' old' : '';
 	};
 	var typed = function (i) {
-		return (_Utils_eq(i, count - 1) && ((_Utils_cmp(i, lastYou) > 0) && (!model.aT))) ? ' typed' : '';
+		return (_Utils_eq(i, count - 1) && ((_Utils_cmp(i, lastYou) > 0) && (!model.aZ))) ? ' typed' : '';
 	};
 	var _v0 = function () {
-		var _v1 = model.c_;
+		var _v1 = model.c5;
 		if (_v1.$ === 1) {
 			var r = _v1.a;
 			return _Utils_Tuple2(
 				true,
 				function () {
-					var _v2 = r.bo;
+					var _v2 = r.by;
 					if (_v2.$ === 1) {
 						return true;
 					} else {
@@ -16943,7 +17760,7 @@ var $author$project$View$feed = function (model) {
 	var playing = _v0.b;
 	var active = F2(
 		function (i, item) {
-			return (!item.ei) ? (_Utils_eq(i, lastYou) && (sending && model.aT)) : (_Utils_eq(i, count - 1) && ((_Utils_cmp(i, lastYou) > 0) && (talkingBack && ((!playing) && (following || reading)))));
+			return (!item.ev) ? (_Utils_eq(i, lastYou) && (sending && model.aZ)) : (_Utils_eq(i, count - 1) && ((_Utils_cmp(i, lastYou) > 0) && (talkingBack && ((!playing) && (following || reading)))));
 		});
 	var bubble = F2(
 		function (i, item) {
@@ -16959,22 +17776,22 @@ var $author$project$View$feed = function (model) {
 						[
 							$elm$html$Html$Attributes$class('err')
 						]),
-					$author$project$View$linked(item.cX)) : (((!item.ei) && (!$elm$core$List$isEmpty(item.bA))) ? A4(
+					$author$project$View$linked(item.c2)) : (((!item.ev) && (!$elm$core$List$isEmpty(item.bK))) ? A4(
 					$author$project$View$sentFiles,
 					model,
 					old(i),
 					A2(active, i, item),
-					item) : ((!item.ei) ? A3(
+					item) : ((!item.ev) ? A3(
 					$author$project$View$ropeOf,
 					'you' + old(i),
 					A2(active, i, item),
-					$author$project$View$linked(item.cX)) : A4(
+					$author$project$View$linked(item.c2)) : A4(
 					$author$project$View$ropeWith,
 					'reply' + (old(i) + (newly(i) + typed(i))),
 					A2(active, i, item),
 					speaking(item),
 					_Utils_ap(
-						$author$project$View$linked(item.cX),
+						$author$project$View$linked(item.c2),
 						_List_fromArray(
 							[
 								A2(
@@ -16983,14 +17800,14 @@ var $author$project$View$feed = function (model) {
 									[
 										$elm$html$Html$Attributes$class('again'),
 										$elm$html$Html$Events$onClick(
-										$author$project$Machine$HearAgain(item.cX)),
+										$author$project$Machine$HearAgain(item.c2)),
 										A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Say this again')
 									]),
 								_List_fromArray(
 									[
 										$author$project$View$icon('speaker')
 									])),
-								A2($author$project$View$copyButton, model, item.cX)
+								A2($author$project$View$copyButton, model, item.c2)
 							]))))));
 		});
 	var draw = $elm$core$List$filterMap(
@@ -17042,8 +17859,10 @@ var $author$project$View$feed = function (model) {
 				_Utils_ap(
 					draw(dots),
 					_Utils_ap(
-						$author$project$View$yourTurn(model),
-						A2($author$project$View$empty, model, items))))));
+						$author$project$View$workCard(model),
+						_Utils_ap(
+							$author$project$View$yourTurn(model),
+							A2($author$project$View$empty, model, items)))))));
 };
 var $author$project$Machine$StopReading = {$: 31};
 var $elm$html$Html$Attributes$disabled = $elm$html$Html$Attributes$boolProperty('disabled');
@@ -17052,7 +17871,7 @@ var $author$project$Machine$hint = function (model) {
 	switch (_v0.$) {
 		case 1:
 			var l = _v0.a;
-			return l.bd ? 'I can\'t hear anything yet. Keep talking' : (_Utils_eq(l.aq, $author$project$Machine$Holding) ? 'Let go to send' : 'Tap again to send, or tap your words to fix them');
+			return l.bj ? 'I can\'t hear anything yet. Keep talking' : (_Utils_eq(l.av, $author$project$Machine$Holding) ? 'Let go to send' : 'Tap again to send, or tap your words to fix them');
 		case 2:
 			return 'Sending…';
 		case 4:
@@ -17061,11 +17880,11 @@ var $author$project$Machine$hint = function (model) {
 			var f = _v0.a;
 			return A2(
 				$elm$core$Maybe$withDefault,
-				f.X ? 'Still listening. Words go where your cursor is · ↑ sends' : 'Paused. Tap the mic to keep talking · ↑ sends',
+				f._ ? 'Still listening. Words go where your cursor is · ↑ sends' : 'Paused. Tap the mic to keep talking · ↑ sends',
 				A2(
 					$elm$core$Maybe$map,
 					function ($) {
-						return $.cX;
+						return $.c2;
 					},
 					model.n));
 		case 5:
@@ -17074,7 +17893,7 @@ var $author$project$Machine$hint = function (model) {
 			var _v1 = _Utils_Tuple2(model.n, model.w);
 			if (!_v1.a.$) {
 				var n = _v1.a.a;
-				return n.cX;
+				return n.c2;
 			} else {
 				switch (_v1.b.$) {
 					case 2:
@@ -17087,7 +17906,7 @@ var $author$project$Machine$hint = function (model) {
 					default:
 						var _v5 = _v1.a;
 						var _v6 = _v1.b;
-						var _v7 = model.c_;
+						var _v7 = model.c5;
 						if (_v7.$ === 1) {
 							return 'Reading out loud. Tap to stop';
 						} else {
@@ -17099,9 +17918,9 @@ var $author$project$Machine$hint = function (model) {
 								A2(
 									$elm$core$Maybe$map,
 									function ($) {
-										return $.aC;
+										return $.aH;
 									},
-									$author$project$Machine$destOf(model))) + ' is waiting on you') : (model.ac ? 'Sending when the files are up…' : (((!$elm$core$List$isEmpty(model.h)) && ($elm$core$String$trim(model.l) === '')) ? 'Tap to send, or hold to talk about it' : 'Tap to talk, or hold')));
+									$author$project$Machine$destOf(model))) + ' is waiting on you') : (model.af ? 'Sending when the files are up…' : (((!$elm$core$List$isEmpty(model.i)) && ($elm$core$String$trim(model.l) === '')) ? 'Tap to send, or hold to talk about it' : 'Tap to talk, or hold')));
 						}
 				}
 			}
@@ -17109,7 +17928,7 @@ var $author$project$Machine$hint = function (model) {
 };
 var $author$project$View$line = function (model) {
 	var reading = function () {
-		var _v0 = _Utils_Tuple2(model.c_, model.a);
+		var _v0 = _Utils_Tuple2(model.c5, model.a);
 		if ((_v0.a.$ === 1) && (!_v0.b.$)) {
 			var _v1 = _v0.b;
 			return true;
@@ -17162,7 +17981,7 @@ var $author$project$View$moods = function (model) {
 						return $elm$core$Maybe$Nothing;
 				}
 			}(),
-				$author$project$Machine$lasso(model).ef ? $elm$core$Maybe$Just('arrow') : $elm$core$Maybe$Nothing,
+				$author$project$Machine$lasso(model).es ? $elm$core$Maybe$Just('arrow') : $elm$core$Maybe$Nothing,
 				function () {
 				var _v1 = model.w;
 				if (_v1.$ === 2) {
@@ -17175,7 +17994,7 @@ var $author$project$View$moods = function (model) {
 };
 var $author$project$Machine$CloseSession = {$: 13};
 var $author$project$View$session = function (model) {
-	var _v0 = model.aj;
+	var _v0 = model.an;
 	if (_v0.$ === 1) {
 		var w = _v0.a;
 		return A2(
@@ -17206,7 +18025,7 @@ var $author$project$View$session = function (model) {
 								]),
 							_List_fromArray(
 								[
-									$elm$html$Html$text(w.aC)
+									$elm$html$Html$text(w.aH)
 								])),
 							A2(
 							$elm$html$Html$small,
@@ -17216,7 +18035,7 @@ var $author$project$View$session = function (model) {
 									$elm$html$Html$text(w.F)
 								])),
 							function () {
-							var _v1 = w.cJ;
+							var _v1 = w.cR;
 							if (!_v1.$) {
 								var s = _v1.a;
 								return A2(
@@ -17225,7 +18044,7 @@ var $author$project$View$session = function (model) {
 										[
 											$elm$html$Html$Attributes$class('side'),
 											$elm$html$Html$Events$onClick(
-											$author$project$Machine$CopyText(s.cX))
+											$author$project$Machine$CopyText(s.c2))
 										]),
 									_List_fromArray(
 										[
@@ -17264,9 +18083,9 @@ var $author$project$View$session = function (model) {
 								A2(
 									$elm$core$Maybe$map,
 									function ($) {
-										return $.cX;
+										return $.c2;
 									},
-									w.cJ))),
+									w.cR))),
 							A2(
 							$elm$html$Html$Attributes$attribute,
 							'cols',
@@ -17278,11 +18097,11 @@ var $author$project$View$session = function (model) {
 									A2(
 										$elm$core$Basics$composeR,
 										function ($) {
-											return $.dj;
+											return $.dv;
 										},
 										$elm$core$String$fromInt),
-									w.cJ))),
-							A2($elm$html$Html$Attributes$attribute, 'aria-label', 'What ' + (w.aC + ' is doing'))
+									w.cR))),
+							A2($elm$html$Html$Attributes$attribute, 'aria-label', 'What ' + (w.aH + ' is doing'))
 						]),
 					_List_Nil)
 				]));
@@ -17291,7 +18110,6 @@ var $author$project$View$session = function (model) {
 	}
 };
 var $author$project$Machine$CloseSheet = {$: 26};
-var $author$project$Machine$OpenSession = {$: 12};
 var $author$project$Machine$OpenSheet = function (a) {
 	return {$: 25, a: a};
 };
@@ -17307,16 +18125,6 @@ var $author$project$Machine$PickAgent = function (a) {
 	return {$: 27, a: a};
 };
 var $elm$html$Html$em = _VirtualDom_node('em');
-var $author$project$View$firstNonEmpty = function (xs) {
-	return A2(
-		$elm$core$Maybe$withDefault,
-		'',
-		$elm$core$List$head(
-			A2(
-				$elm$core$List$filter,
-				$elm$core$Basics$neq(''),
-				xs)));
-};
 var $author$project$View$statusWords = function (status) {
 	switch (status) {
 		case 0:
@@ -17339,12 +18147,12 @@ var $author$project$View$agentRow = F2(
 			var _v1 = model.e;
 			if (_v1.$ === 1) {
 				var c = _v1.a;
-				return _Utils_eq(c.aV, a.b4.aV);
+				return _Utils_eq(c.a$, a.cc.a$);
 			} else {
 				return false;
 			}
 		}();
-		var _v0 = $author$project$View$statusWords(a.cR);
+		var _v0 = $author$project$View$statusWords(a.bX);
 		var dot = _v0.a;
 		var word = _v0.b;
 		return A2(
@@ -17355,7 +18163,7 @@ var $author$project$View$agentRow = F2(
 						$elm$html$Html$Attributes$class(
 						'row' + (here ? ' sel' : '')),
 						$elm$html$Html$Events$onClick(
-						$author$project$Machine$PickAgent(a.b4))
+						$author$project$Machine$PickAgent(a.cc))
 					]),
 				here ? _List_fromArray(
 					[
@@ -17380,7 +18188,7 @@ var $author$project$View$agentRow = F2(
 							_List_Nil,
 							_List_fromArray(
 								[
-									$elm$html$Html$text(a.b4.aC)
+									$elm$html$Html$text(a.cc.aH)
 								])),
 							A2(
 							$elm$html$Html$small,
@@ -17390,7 +18198,7 @@ var $author$project$View$agentRow = F2(
 									$elm$html$Html$text(
 									$author$project$View$firstNonEmpty(
 										_List_fromArray(
-											[a.ch, a.c9])))
+											[a.cp, a.dl])))
 								]))
 						])),
 					A2(
@@ -17405,7 +18213,7 @@ var $author$project$View$agentRow = F2(
 var $author$project$Machine$agentsByMachine = function (agents) {
 	var newest = $elm$core$List$sortBy(
 		function (a) {
-			return -a.c4;
+			return -a.dg;
 		});
 	var machines = A3(
 		$elm$core$List$foldl,
@@ -17422,10 +18230,10 @@ var $author$project$Machine$agentsByMachine = function (agents) {
 			A2(
 				$elm$core$Basics$composeR,
 				function ($) {
-					return $.b4;
+					return $.cc;
 				},
 				function ($) {
-					return $.bG;
+					return $.bP;
 				}),
 			newest(agents)));
 	return A2(
@@ -17437,7 +18245,7 @@ var $author$project$Machine$agentsByMachine = function (agents) {
 					A2(
 						$elm$core$List$filter,
 						function (a) {
-							return _Utils_eq(a.b4.bG, m);
+							return _Utils_eq(a.cc.bP, m);
 						},
 						agents)));
 		},
@@ -17462,9 +18270,9 @@ var $author$project$View$prevLine = F2(
 	function (a, pr) {
 		var _v0 = _Utils_Tuple2(
 			$elm$core$List$head(
-				A2($elm$core$List$drop, a.db - 1, a.ah)),
+				A2($elm$core$List$drop, a.dn - 1, a.ak)),
 			$elm$core$List$head(
-				A2($elm$core$List$drop, a.db - 1, pr.cC)));
+				A2($elm$core$List$drop, a.dn - 1, pr.cK)));
 		if ((!_v0.a.$) && (!_v0.b.$)) {
 			var label = _v0.a.a;
 			var q = _v0.b.a;
@@ -17474,14 +18282,14 @@ var $author$project$View$prevLine = F2(
 					[
 						$elm$html$Html$Attributes$class('back'),
 						$elm$html$Html$Events$onClick(
-						$author$project$Machine$AnswerStep(a.db - 1))
+						$author$project$Machine$AnswerStep(a.dn - 1))
 					]),
 				_List_fromArray(
 					[
 						$elm$html$Html$text(
 						$author$project$View$firstNonEmpty(
 							_List_fromArray(
-								[q.dB, 'Before'])) + ': '),
+								[q.dN, 'Before'])) + ': '),
 						A2(
 						$elm$html$Html$b,
 						_List_Nil,
@@ -17502,7 +18310,7 @@ var $author$project$View$questionBody = F2(
 			return _List_Nil;
 		} else {
 			var q = _v0.a;
-			var send = q.dP ? _List_fromArray(
+			var send = q.d0 ? _List_fromArray(
 				[
 					A2(
 					$elm$html$Html$div,
@@ -17518,30 +18326,30 @@ var $author$project$View$questionBody = F2(
 								[
 									$elm$html$Html$Attributes$class('side first'),
 									$elm$html$Html$Attributes$disabled(
-									_Utils_eq(a.M, _List_Nil)),
+									_Utils_eq(a.N, _List_Nil)),
 									$elm$html$Html$Events$onClick($author$project$Machine$AnswerSendTicks)
 								]),
 							_List_fromArray(
 								[
 									$elm$html$Html$text(
-									_Utils_eq(a.M, _List_Nil) ? 'Tick one or more' : ('Send ' + ($elm$core$String$fromInt(
-										$elm$core$List$length(a.M)) + ' picked')))
+									_Utils_eq(a.N, _List_Nil) ? 'Tick one or more' : ('Send ' + ($elm$core$String$fromInt(
+										$elm$core$List$length(a.N)) + ' picked')))
 								]))
 						]))
 				]) : _List_Nil;
 			var picked = function (n) {
-				return A2($elm$core$List$member, n, a.M) || _Utils_eq(
+				return A2($elm$core$List$member, n, a.N) || _Utils_eq(
 					A2(
 						$elm$core$Maybe$map,
 						function ($) {
-							return $.d$;
+							return $.ec;
 						},
-						a.S),
+						a.U),
 					$elm$core$Maybe$Just(n));
 			};
 			var optionRow = F2(
 				function (i, o) {
-					var sub = o.d4 ? 'Say it or type it below' : ((o.dT && ((o.dp === '') && (!pr.bh))) ? 'Say or type what to do instead' : o.dp);
+					var sub = o.eh ? 'Say it or type it below' : ((o.d4 && ((o.dB === '') && (!pr.bq))) ? 'Say or type what to do instead' : o.dB);
 					var n = i + 1;
 					var sel = picked(n);
 					return A2(
@@ -17553,8 +18361,8 @@ var $author$project$View$questionBody = F2(
 									[
 										_Utils_Tuple2('row', true),
 										_Utils_Tuple2('sel', sel),
-										_Utils_Tuple2('other', o.d4),
-										_Utils_Tuple2('no', o.dT)
+										_Utils_Tuple2('other', o.eh),
+										_Utils_Tuple2('no', o.d4)
 									])),
 								$elm$html$Html$Events$onClick(
 								$author$project$Machine$AnswerPick(n)),
@@ -17587,7 +18395,7 @@ var $author$project$View$questionBody = F2(
 										_List_fromArray(
 											[
 												$elm$html$Html$text(
-												o.d4 ? 'Other' : o.dK)
+												o.eh ? 'Other' : o.dW)
 											])),
 									(sub === '') ? _List_Nil : _List_fromArray(
 										[
@@ -17614,11 +18422,11 @@ var $author$project$View$questionBody = F2(
 								_List_Nil) : $elm$html$Html$text('')
 							]));
 				});
-			var count = $elm$core$List$length(pr.cC);
+			var count = $elm$core$List$length(pr.cK);
 			var multi = count > 1;
-			var kind = multi ? ('Question ' + ($elm$core$String$fromInt(a.db + 1) + (' of ' + $elm$core$String$fromInt(count)))) : $author$project$View$firstNonEmpty(
+			var kind = multi ? ('Question ' + ($elm$core$String$fromInt(a.dn + 1) + (' of ' + $elm$core$String$fromInt(count)))) : $author$project$View$firstNonEmpty(
 				_List_fromArray(
-					[pr.cY, q.dB]));
+					[pr.c3, q.dN]));
 			var steps = multi ? _List_fromArray(
 				[
 					A2(
@@ -17636,12 +18444,12 @@ var $author$project$View$questionBody = F2(
 									_List_fromArray(
 										[
 											$elm$html$Html$Attributes$class(
-											'step' + (_Utils_eq(i, a.db) ? ' on' : ((_Utils_cmp(i, a.db) < 0) ? ' ok' : ''))),
+											'step' + (_Utils_eq(i, a.dn) ? ' on' : ((_Utils_cmp(i, a.dn) < 0) ? ' ok' : ''))),
 											$elm$html$Html$Events$onClick(
 											$author$project$Machine$AnswerStep(i))
 										]),
 									_Utils_ap(
-										(_Utils_cmp(i, a.db) < 0) ? _List_fromArray(
+										(_Utils_cmp(i, a.dn) < 0) ? _List_fromArray(
 											[
 												$author$project$View$icon('check')
 											]) : _List_Nil,
@@ -17651,12 +18459,12 @@ var $author$project$View$questionBody = F2(
 												$author$project$View$firstNonEmpty(
 													_List_fromArray(
 														[
-															qq.dB,
+															qq.dN,
 															'Question ' + $elm$core$String$fromInt(i + 1)
 														])))
 											])));
 							}),
-						pr.cC))
+						pr.cK))
 				]) : _List_Nil;
 			var nav = multi ? _List_fromArray(
 				[
@@ -17671,12 +18479,12 @@ var $author$project$View$questionBody = F2(
 							function () {
 							var _v1 = _Utils_Tuple2(
 								$elm$core$List$head(
-									A2($elm$core$List$drop, a.db - 1, a.ah)),
+									A2($elm$core$List$drop, a.dn - 1, a.ak)),
 								$elm$core$List$head(
-									A2($elm$core$List$drop, a.db + 1, pr.cC)));
+									A2($elm$core$List$drop, a.dn + 1, pr.cK)));
 							if (!_v1.b.$) {
 								var next = _v1.b.a;
-								return (!a.db) ? A2(
+								return (!a.dn) ? A2(
 									$elm$html$Html$span,
 									_List_Nil,
 									_List_fromArray(
@@ -17684,7 +18492,7 @@ var $author$project$View$questionBody = F2(
 											$elm$html$Html$text(
 											'Then: ' + $author$project$View$firstNonEmpty(
 												_List_fromArray(
-													[next.dB, 'the next question'])))
+													[next.dN, 'the next question'])))
 										])) : A2($author$project$View$prevLine, a, pr);
 							} else {
 								return A2($author$project$View$prevLine, a, pr);
@@ -17696,11 +18504,11 @@ var $author$project$View$questionBody = F2(
 							_List_fromArray(
 								[
 									$elm$html$Html$text(
-									$elm$core$String$fromInt(a.db + 1) + (' / ' + $elm$core$String$fromInt(count)))
+									$elm$core$String$fromInt(a.dn + 1) + (' / ' + $elm$core$String$fromInt(count)))
 								]))
 						]))
 				]) : _List_Nil;
-			var cmd = (pr.b0 === '') ? _List_Nil : _List_fromArray(
+			var cmd = (pr.b8 === '') ? _List_Nil : _List_fromArray(
 				[
 					A2(
 					$elm$html$Html$div,
@@ -17710,15 +18518,15 @@ var $author$project$View$questionBody = F2(
 						]),
 					A2(
 						$elm$core$List$cons,
-						$elm$html$Html$text(pr.b0),
-						(pr.b5 === '') ? _List_Nil : _List_fromArray(
+						$elm$html$Html$text(pr.b8),
+						(pr.cd === '') ? _List_Nil : _List_fromArray(
 							[
 								A2(
 								$elm$html$Html$small,
 								_List_Nil,
 								_List_fromArray(
 									[
-										$elm$html$Html$text(pr.b5)
+										$elm$html$Html$text(pr.cd)
 									]))
 							])))
 				]);
@@ -17749,7 +18557,7 @@ var $author$project$View$questionBody = F2(
 									]),
 								_List_fromArray(
 									[
-										$elm$html$Html$text(q.d7)
+										$elm$html$Html$text(q.ek)
 									]))
 							]),
 						_Utils_ap(
@@ -17763,7 +18571,7 @@ var $author$project$View$questionBody = F2(
 											[
 												$elm$html$Html$Attributes$class('rows')
 											]),
-										A2($elm$core$List$indexedMap, optionRow, q.cs))
+										A2($elm$core$List$indexedMap, optionRow, q.cA))
 									]),
 								_Utils_ap(send, nav))))));
 		}
@@ -17781,17 +18589,17 @@ var $author$project$Machine$waitingOn = F2(
 	function (model, d) {
 		return A2(
 			$elm$core$Dict$member,
-			$author$project$Api$terminalToString(d.aV),
+			$author$project$Api$terminalToString(d.a$),
 			model.o);
 	});
 var $author$project$View$answerSheet = F2(
 	function (model, a) {
-		var prompt = A2($author$project$Machine$promptOf, model, a.b4);
+		var prompt = A2($author$project$Machine$promptOf, model, a.cc);
 		var noDefault = function (msg) {
 			return $elm$json$Json$Decode$succeed(
 				_Utils_Tuple2(msg, true));
 		};
-		var machine = (a.b4.bG === '') ? $author$project$Machine$computerName(model) : a.b4.bG;
+		var machine = (a.cc.bP === '') ? $author$project$Machine$computerName(model) : a.cc.bP;
 		var look = function (why) {
 			return _List_fromArray(
 				[
@@ -17847,12 +18655,12 @@ var $author$project$View$answerSheet = F2(
 			A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.aV;
+					return $.a$;
 				},
 				$author$project$Machine$destOf(model)),
-			$elm$core$Maybe$Just(a.b4.aV));
+			$elm$core$Maybe$Just(a.cc.a$));
 		var hint = function () {
-			var _v5 = _Utils_Tuple3(a.S, a.G, prompt);
+			var _v5 = _Utils_Tuple3(a.U, a.G, prompt);
 			_v5$0:
 			while (true) {
 				if (!_v5.c.$) {
@@ -17871,7 +18679,7 @@ var $author$project$View$answerSheet = F2(
 								_List_fromArray(
 									[
 										$elm$html$Html$text(
-										($elm$core$List$length(pr.cC) > 1) ? 'Sending your answers…' : 'Sending…')
+										($elm$core$List$length(pr.cK) > 1) ? 'Sending your answers…' : 'Sending…')
 									]));
 						} else {
 							var pr = _v5.c.a;
@@ -17891,7 +18699,7 @@ var $author$project$View$answerSheet = F2(
 												_List_Nil,
 												_List_fromArray(
 													[
-														$elm$html$Html$text(a.b4.aC)
+														$elm$html$Html$text(a.cc.aH)
 													])),
 												$elm$html$Html$text(
 												' · you stay in ' + A2(
@@ -17900,17 +18708,17 @@ var $author$project$View$answerSheet = F2(
 													A2(
 														$elm$core$Maybe$map,
 														function ($) {
-															return $.aC;
+															return $.aH;
 														},
 														$author$project$Machine$destOf(model))))
 											]);
 									} else {
 										var _v7 = _Utils_Tuple2(
-											pr.bh,
+											pr.bq,
 											A2(
 												$elm$core$Maybe$map,
 												function ($) {
-													return $.dP;
+													return $.d0;
 												},
 												A2($author$project$Machine$currentQuestion, a, pr)));
 										_v7$1:
@@ -18014,7 +18822,7 @@ var $author$project$View$answerSheet = F2(
 						$elm$html$Html$Attributes$class('sayhint undo'),
 						$elm$html$Html$Events$onClick($author$project$Machine$AnswerUndo)
 					]),
-				(pick.d$ > 0) ? _List_fromArray(
+				(pick.ec > 0) ? _List_fromArray(
 					[
 						$elm$html$Html$text('Picked '),
 						A2(
@@ -18023,7 +18831,7 @@ var $author$project$View$answerSheet = F2(
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								$elm$core$String$fromInt(pick.d$))
+								$elm$core$String$fromInt(pick.ec))
 							])),
 						$elm$html$Html$text(' · sending in a moment · tap to undo')
 					]) : _List_fromArray(
@@ -18032,7 +18840,7 @@ var $author$project$View$answerSheet = F2(
 					]));
 		}();
 		var heard = function () {
-			var _v3 = _Utils_Tuple2(listening, a.S);
+			var _v3 = _Utils_Tuple2(listening, a.U);
 			if (!_v3.a.$) {
 				var w = _v3.a.a;
 				return (w === '') ? $elm$html$Html$text('') : A2(
@@ -18075,14 +18883,14 @@ var $author$project$View$answerSheet = F2(
 				A2(
 					$elm$core$Maybe$map,
 					function ($) {
-						return $.bh;
+						return $.bq;
 					},
 					prompt)));
 		var body = function () {
 			var _v0 = _Utils_Tuple2(prompt, a.G);
 			if (_v0.a.$ === 1) {
 				var _v1 = _v0.a;
-				var waiting = A2($author$project$Machine$waitingOn, model, a.b4);
+				var waiting = A2($author$project$Machine$waitingOn, model, a.cc);
 				return waiting ? _List_fromArray(
 					[
 						A2(
@@ -18142,7 +18950,7 @@ var $author$project$View$answerSheet = F2(
 							return _List_Nil;
 						}
 					}(),
-					(pr.bh === 4) ? _Utils_ap(
+					(pr.bq === 4) ? _Utils_ap(
 						_List_fromArray(
 							[
 								A2(
@@ -18199,7 +19007,7 @@ var $author$project$View$answerSheet = F2(
 							$elm$html$Html$Attributes$class('ask'),
 							A2($elm$html$Html$Attributes$attribute, 'role', 'dialog'),
 							A2($elm$html$Html$Attributes$attribute, 'aria-modal', 'true'),
-							A2($elm$html$Html$Attributes$attribute, 'aria-label', a.b4.aC + ' needs you')
+							A2($elm$html$Html$Attributes$attribute, 'aria-label', a.cc.aH + ' needs you')
 						]),
 					_List_fromArray(
 						[
@@ -18228,7 +19036,7 @@ var $author$project$View$answerSheet = F2(
 											_List_Nil,
 											_List_fromArray(
 												[
-													$elm$html$Html$text(a.b4.aC)
+													$elm$html$Html$text(a.cc.aH)
 												])),
 											$elm$html$Html$text(' needs you · ' + machine)
 										])),
@@ -18332,7 +19140,7 @@ var $author$project$Machine$GoTo = function (a) {
 };
 var $author$project$View$goingNote = F2(
 	function (model, c) {
-		var _v0 = model.W;
+		var _v0 = model.Z;
 		switch (_v0.$) {
 			case 1:
 				var other = _v0.a;
@@ -18383,7 +19191,7 @@ var $author$project$View$computerRow = F2(
 		return A5(
 			$author$project$View$row,
 			$author$project$Machine$GoTo(c),
-			c.aC,
+			c.aH,
 			(note === '') ? _List_Nil : _List_fromArray(
 				[
 					A2(
@@ -18442,7 +19250,7 @@ var $author$project$View$computersList = function (model) {
 	}();
 	var removable = F3(
 		function (what, name, shownRow) {
-			return (model.ag && (!model.a2)) ? (_Utils_eq(model.ab, what) ? A2(
+			return (model.aj && (!model.a8)) ? (_Utils_eq(model.ae, what) ? A2(
 				$elm$html$Html$div,
 				_List_fromArray(
 					[
@@ -18555,11 +19363,11 @@ var $author$project$View$computersList = function (model) {
 							return A3(
 								removable,
 								$author$project$Machine$RemovingOther(c),
-								c.aC,
+								c.aH,
 								A2($author$project$View$computerRow, model, c));
 						},
-						model.dk),
-					model.ag ? _List_fromArray(
+						model.dw),
+					model.aj ? _List_fromArray(
 						[
 							A5(
 							$author$project$View$row,
@@ -18615,20 +19423,20 @@ var $author$project$Machine$capital = function (s) {
 var $author$project$Machine$stuck = function (model) {
 	var scan = A2(
 		$author$project$Machine$when,
-		model.ag,
+		model.aj,
 		_List_fromArray(
 			[$author$project$Machine$WayScan]));
-	var others = A2($elm$core$List$map, $author$project$Machine$WayTo, model.dk);
+	var others = A2($elm$core$List$map, $author$project$Machine$WayTo, model.dw);
 	var name = $author$project$Machine$computerName(model);
 	var _v0 = model.w;
 	if (_v0.$ === 2) {
 		if (!_v0.a) {
 			var _v1 = _v0.a;
-			return model.bp ? $elm$core$Maybe$Just(
+			return model.bz ? $elm$core$Maybe$Just(
 				{
-					c3: 'It\'s how this iPhone reaches ' + (name + '. Turn it on, then come back.'),
-					cY: 'Tailscale is off on this iPhone.',
-					bT: A2(
+					df: 'It\'s how this iPhone reaches ' + (name + '. Turn it on, then come back.'),
+					c3: 'Tailscale is off on this iPhone.',
+					b$: A2(
 						$elm$core$List$cons,
 						$author$project$Machine$WayTailscale,
 						A2(
@@ -18637,9 +19445,9 @@ var $author$project$Machine$stuck = function (model) {
 							_Utils_ap(scan, others)))
 				}) : $elm$core$Maybe$Just(
 				{
-					c3: 'Is it awake, with Yo Lasso running and Tailscale on? Anything on its way shows up when it\'s back.',
-					cY: 'Can\'t reach ' + (name + '.'),
-					bT: A2(
+					df: 'Is it awake, with Yo Lasso running and Tailscale on? Anything on its way shows up when it\'s back.',
+					c3: 'Can\'t reach ' + (name + '.'),
+					b$: A2(
 						$elm$core$List$cons,
 						$author$project$Machine$WayTryAgain,
 						_Utils_ap(scan, others))
@@ -18648,10 +19456,10 @@ var $author$project$Machine$stuck = function (model) {
 			var _v2 = _v0.a;
 			return $elm$core$Maybe$Just(
 				{
-					c3: 'Scan the code Yo Lasso shows there to connect again.',
-					cY: $author$project$Machine$capital(name) + ' has a new code.',
-					bT: _Utils_ap(
-						model.ag ? _List_fromArray(
+					df: 'Scan the code Yo Lasso shows there to connect again.',
+					c3: $author$project$Machine$capital(name) + ' has a new code.',
+					b$: _Utils_ap(
+						model.aj ? _List_fromArray(
 							[$author$project$Machine$WayScan]) : _List_fromArray(
 							[$author$project$Machine$WayTryAgain]),
 						others)
@@ -18663,7 +19471,7 @@ var $author$project$Machine$stuck = function (model) {
 };
 var $author$project$View$couldnt = F2(
 	function (model, way) {
-		var _v0 = _Utils_Tuple2(way, model.W);
+		var _v0 = _Utils_Tuple2(way, model.Z);
 		if ((_v0.a.$ === 3) && (_v0.b.$ === 2)) {
 			var c = _v0.a.a;
 			var other = _v0.b.a;
@@ -18673,7 +19481,7 @@ var $author$project$View$couldnt = F2(
 					_List_Nil,
 					_List_fromArray(
 						[
-							$elm$html$Html$text('Can’t reach ' + (c.aC + ' either.'))
+							$elm$html$Html$text('Can’t reach ' + (c.aH + ' either.'))
 						]))) : $elm$core$Maybe$Nothing;
 		} else {
 			return $elm$core$Maybe$Nothing;
@@ -18687,7 +19495,7 @@ var $author$project$View$wayButton = F3(
 				case 0:
 					return _Utils_Tuple2(
 						$author$project$Machine$TryAgain,
-						model.br ? 'Trying…' : 'Try again');
+						model.bD ? 'Trying…' : 'Try again');
 				case 1:
 					return _Utils_Tuple2($author$project$Machine$ScanCode, 'Scan a code');
 				case 2:
@@ -18697,12 +19505,12 @@ var $author$project$View$wayButton = F3(
 					return _Utils_Tuple2(
 						$author$project$Machine$GoTo(c),
 						function () {
-							var _v2 = model.W;
+							var _v2 = model.Z;
 							if (_v2.$ === 1) {
 								var other = _v2.a;
-								return _Utils_eq(other, c) ? 'Opening…' : ('Use ' + c.aC);
+								return _Utils_eq(other, c) ? 'Opening…' : ('Use ' + c.aH);
 							} else {
-								return 'Use ' + c.aC;
+								return 'Use ' + c.aH;
 							}
 						}());
 			}
@@ -18744,14 +19552,14 @@ var $author$project$View$stuckPanel = function (model) {
 					_List_Nil,
 					_List_fromArray(
 						[
-							$elm$html$Html$text(s.cY)
+							$elm$html$Html$text(s.c3)
 						])),
 					A2(
 					$elm$html$Html$p,
 					_List_Nil,
 					_List_fromArray(
 						[
-							$elm$html$Html$text(s.c3)
+							$elm$html$Html$text(s.df)
 						])),
 					A2(
 					$elm$html$Html$div,
@@ -18762,14 +19570,14 @@ var $author$project$View$stuckPanel = function (model) {
 					A2(
 						$elm$core$List$indexedMap,
 						$author$project$View$wayButton(model),
-						s.bT)),
+						s.b$)),
 					A2(
 					$elm$html$Html$div,
 					_List_Nil,
 					A2(
 						$elm$core$List$filterMap,
 						$author$project$View$couldnt(model),
-						s.bT))
+						s.b$))
 				]));
 	} else {
 		return $elm$html$Html$text('');
@@ -18864,7 +19672,7 @@ var $author$project$View$toggle = F4(
 				]));
 	});
 var $author$project$View$voiceOf = function (model) {
-	var _v0 = _Utils_Tuple2(model.s, model.e);
+	var _v0 = _Utils_Tuple2(model.r, model.e);
 	if (!_v0.a.$) {
 		if (_v0.b.$ === 1) {
 			var h = _v0.a.a;
@@ -18872,7 +19680,7 @@ var $author$project$View$voiceOf = function (model) {
 			var d = _v1.a;
 			return A2(
 				$elm$core$Maybe$withDefault,
-				h.$7,
+				h.dA,
 				A2(
 					$elm$core$Maybe$andThen,
 					function (v) {
@@ -18881,19 +19689,19 @@ var $author$project$View$voiceOf = function (model) {
 					A2(
 						$elm$core$Maybe$map,
 						function ($) {
-							return $.c_;
+							return $.c5;
 						},
 						$elm$core$List$head(
 							A2(
 								$elm$core$List$filter,
 								function (a) {
-									return _Utils_eq(a.b4.aV, d.aV);
+									return _Utils_eq(a.cc.a$, d.a$);
 								},
-								h.c6)))));
+								h.di)))));
 		} else {
 			var h = _v0.a.a;
 			var _v2 = _v0.b;
-			return h.$7;
+			return h.dA;
 		}
 	} else {
 		return '';
@@ -18954,10 +19762,10 @@ var $author$project$View$sheet = function (model) {
 						$elm$core$List$cons,
 						$author$project$View$served(model),
 						function () {
-							var _v1 = model.s;
+							var _v1 = model.r;
 							if (!_v1.$) {
 								var h = _v1.a;
-								return _Utils_eq(h.c6, _List_Nil) ? _List_fromArray(
+								return _Utils_eq(h.di, _List_Nil) ? _List_fromArray(
 									[
 										A2(
 										$elm$html$Html$p,
@@ -18998,7 +19806,7 @@ var $author$project$View$sheet = function (model) {
 													agents))
 											]);
 									},
-									$author$project$Machine$agentsByMachine(h.c6));
+									$author$project$Machine$agentsByMachine(h.di));
 							} else {
 								return _Utils_eq(
 									$author$project$Machine$stuck(model),
@@ -19051,7 +19859,7 @@ var $author$project$View$sheet = function (model) {
 										_List_Nil,
 										_List_fromArray(
 											[
-												$elm$html$Html$text(d.aC)
+												$elm$html$Html$text(d.aH)
 											])),
 										A2(
 										$elm$html$Html$div,
@@ -19097,7 +19905,7 @@ var $author$project$View$sheet = function (model) {
 						_Utils_ap(
 							$author$project$View$computersList(model),
 							_Utils_ap(
-								model.a2 ? _List_fromArray(
+								model.a8 ? _List_fromArray(
 									[
 										A2(
 										$elm$html$Html$div,
@@ -19129,7 +19937,7 @@ var $author$project$View$sheet = function (model) {
 												'')
 											]))
 									]) : _List_Nil,
-								(model.c3 === '') ? _List_Nil : _List_fromArray(
+								(model.df === '') ? _List_Nil : _List_fromArray(
 									[
 										A2(
 										$elm$html$Html$p,
@@ -19139,7 +19947,7 @@ var $author$project$View$sheet = function (model) {
 											]),
 										_List_fromArray(
 											[
-												$elm$html$Html$text(model.c3)
+												$elm$html$Html$text(model.df)
 											]))
 									]))))));
 		default:
@@ -19150,9 +19958,9 @@ var $author$project$View$sheet = function (model) {
 				A2(
 					$elm$core$Maybe$map,
 					function ($) {
-						return $.et;
+						return $.eF;
 					},
-					model.s));
+					model.r));
 			return A2(
 				panel,
 				'Voice',
@@ -19184,8 +19992,8 @@ var $author$project$View$sheet = function (model) {
 								function (v) {
 									return A5(
 										$author$project$View$row,
-										$author$project$Machine$TryVoice(v.aC),
-										v.aC,
+										$author$project$Machine$TryVoice(v.aH),
+										v.aH,
 										_List_fromArray(
 											[
 												A2(
@@ -19193,18 +20001,18 @@ var $author$project$View$sheet = function (model) {
 												_List_Nil,
 												_List_fromArray(
 													[
-														$elm$html$Html$text(v.c3)
+														$elm$html$Html$text(v.df)
 													]))
 											]),
 										_Utils_eq(
-											$elm$core$Maybe$Just(v.aC),
+											$elm$core$Maybe$Just(v.aH),
 											trying) ? '' : (_Utils_eq(
-											v.aC,
+											v.aH,
 											$author$project$View$voiceOf(model)) ? 'Now' : ''),
 										(_Utils_eq(
-											$elm$core$Maybe$Just(v.aC),
+											$elm$core$Maybe$Just(v.aH),
 											trying) || (_Utils_eq(trying, $elm$core$Maybe$Nothing) && _Utils_eq(
-											v.aC,
+											v.aH,
 											$author$project$View$voiceOf(model)))) ? 'sel' : '');
 								},
 								voices))
@@ -19229,7 +20037,7 @@ var $author$project$View$sheet = function (model) {
 													$elm$html$Html$Attributes$class('side'),
 													$elm$html$Html$Events$onClick(
 													$author$project$Machine$UseVoice(
-														{dz: false}))
+														{dL: false}))
 												]),
 											_List_fromArray(
 												[
@@ -19242,7 +20050,7 @@ var $author$project$View$sheet = function (model) {
 													$elm$html$Html$Attributes$class('side'),
 													$elm$html$Html$Events$onClick(
 													$author$project$Machine$UseVoice(
-														{dz: true}))
+														{dL: true}))
 												]),
 											_List_fromArray(
 												[
@@ -19265,23 +20073,32 @@ var $author$project$View$connectionWord = function (model) {
 		case 1:
 			return '';
 		default:
-			return (model.dD === '') ? 'Offline' : ('Offline · ' + model.dD);
+			return (model.dP === '') ? 'Offline' : ('Offline · ' + model.dP);
 	}
 };
 var $elm$html$Html$header = _VirtualDom_node('header');
 var $author$project$View$placeOf = function (d) {
-	return (d.cQ !== '') ? _Utils_ap(
-		d.cQ,
-		(d.bG !== '') ? (' on ' + d.bG) : '') : ((d.bG !== '') ? ('on ' + d.bG) : '');
+	return (d.cY !== '') ? _Utils_ap(
+		d.cY,
+		(d.bP !== '') ? (' on ' + d.bP) : '') : ((d.bP !== '') ? ('on ' + d.bP) : '');
 };
 var $author$project$View$statusOf = F2(
 	function (model, d) {
-		return (!_Utils_eq(model.w, $author$project$Machine$Online)) ? $elm$core$Maybe$Nothing : A2(
+		var stopped = A2(
+			$elm$core$Maybe$withDefault,
+			false,
+			A2(
+				$elm$core$Maybe$map,
+				function (l) {
+					return _Utils_eq(l.a$, d.a$) && (!l.eJ);
+				},
+				model.T));
+		var fromHerd = A2(
 			$elm$core$Maybe$map,
 			A2(
 				$elm$core$Basics$composeR,
 				function ($) {
-					return $.cR;
+					return $.bX;
 				},
 				$author$project$View$statusWords),
 			A2(
@@ -19291,11 +20108,29 @@ var $author$project$View$statusOf = F2(
 						A2(
 							$elm$core$List$filter,
 							function (a) {
-								return _Utils_eq(a.b4.aV, d.aV);
+								return _Utils_eq(a.cc.a$, d.a$);
 							},
-							h.c6));
+							h.di));
 				},
-				model.s));
+				model.r));
+		if (!_Utils_eq(model.w, $author$project$Machine$Online)) {
+			return $elm$core$Maybe$Nothing;
+		} else {
+			var _v0 = model.I;
+			switch (_v0.$) {
+				case 1:
+					return $elm$core$Maybe$Just(
+						$author$project$View$statusWords(0));
+				case 0:
+					return (stopped && _Utils_eq(
+						A2($elm$core$Maybe$map, $elm$core$Tuple$first, fromHerd),
+						$elm$core$Maybe$Just('working'))) ? $elm$core$Maybe$Just(
+						$author$project$View$statusWords(2)) : fromHerd;
+				default:
+					return $elm$core$Maybe$Just(
+						$author$project$View$statusWords(2));
+			}
+		}
 	});
 var $author$project$View$top = function (model) {
 	var on = !model.z;
@@ -19304,7 +20139,7 @@ var $author$project$View$top = function (model) {
 		if (_v1.$ === 1) {
 			var d = _v1.a;
 			return _Utils_Tuple3(
-				d.aC,
+				d.aH,
 				A2(
 					$elm$core$Maybe$withDefault,
 					'',
@@ -19437,12 +20272,12 @@ var $author$project$Machine$ViewerAt = function (a) {
 	return {$: 47, a: a};
 };
 var $author$project$View$viewer = function (model) {
-	var _v0 = model.aw;
+	var _v0 = model.aB;
 	if (_v0.$ === 1) {
 		var v = _v0.a;
 		var now = $elm$core$List$head(
-			A2($elm$core$List$drop, v.db, v.bA));
-		var count = $elm$core$List$length(v.bA);
+			A2($elm$core$List$drop, v.dn, v.bK));
+		var count = $elm$core$List$length(v.bK);
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -19487,7 +20322,7 @@ var $author$project$View$viewer = function (model) {
 									_List_Nil,
 									_List_fromArray(
 										[
-											$elm$html$Html$text('You, to ' + v.af)
+											$elm$html$Html$text('You, to ' + v.ai)
 										])),
 									(count > 1) ? A2(
 									$elm$html$Html$small,
@@ -19495,7 +20330,7 @@ var $author$project$View$viewer = function (model) {
 									_List_fromArray(
 										[
 											$elm$html$Html$text(
-											$elm$core$String$fromInt(v.db + 1) + (' of ' + $elm$core$String$fromInt(count)))
+											$elm$core$String$fromInt(v.dn + 1) + (' of ' + $elm$core$String$fromInt(count)))
 										])) : $elm$html$Html$text('')
 								])),
 							function () {
@@ -19552,7 +20387,7 @@ var $author$project$View$viewer = function (model) {
 						F2(
 							function (i, f) {
 								return _Utils_Tuple2(
-									f.as.aO,
+									f.ax.aU,
 									A2(
 										$elm$html$Html$div,
 										_List_fromArray(
@@ -19564,11 +20399,11 @@ var $author$project$View$viewer = function (model) {
 												A3(
 												$author$project$View$mediaOf,
 												model,
-												_Utils_eq(i, v.db) ? 'full' : 'full away',
+												_Utils_eq(i, v.dn) ? 'full' : 'full away',
 												f)
 											])));
 							}),
-						v.bA)),
+						v.bK)),
 					(count > 1) ? A2(
 					$elm$html$Html$div,
 					_List_fromArray(
@@ -19588,7 +20423,7 @@ var $author$project$View$viewer = function (model) {
 												[
 													_Utils_Tuple2(
 													'on',
-													_Utils_eq(i, v.db))
+													_Utils_eq(i, v.dn))
 												])),
 											$elm$html$Html$Events$onClick(
 											$author$project$Machine$ShowSlide(i)),
@@ -19599,8 +20434,8 @@ var $author$project$View$viewer = function (model) {
 										]),
 									_List_Nil);
 							}),
-						v.bA)) : $elm$html$Html$text(''),
-					($elm$core$String$trim(v.ew) === '') ? $elm$html$Html$text('') : A2(
+						v.bK)) : $elm$html$Html$text(''),
+					($elm$core$String$trim(v.eI) === '') ? $elm$html$Html$text('') : A2(
 					$elm$html$Html$p,
 					_List_fromArray(
 						[
@@ -19608,7 +20443,7 @@ var $author$project$View$viewer = function (model) {
 						]),
 					_List_fromArray(
 						[
-							$elm$html$Html$text(v.ew)
+							$elm$html$Html$text(v.eI)
 						]))
 				]));
 	} else {
@@ -19657,5 +20492,5 @@ var $author$project$Main$view = function (model) {
 	}
 };
 var $author$project$Main$main = $elm$browser$Browser$element(
-	{dH: $author$project$Main$init, el: $author$project$Main$subscriptions, eq: $author$project$Main$update, er: $author$project$Main$view});
+	{dT: $author$project$Main$init, ex: $author$project$Main$subscriptions, eC: $author$project$Main$update, eD: $author$project$Main$view});
 _Platform_export({'Main':{'init':$author$project$Main$main($elm$json$Json$Decode$value)(0)}});}(this));
