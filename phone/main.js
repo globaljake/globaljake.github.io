@@ -26333,64 +26333,64 @@ var $author$project$View$sheet = function (model) {
 								]))
 						]),
 					_Utils_ap(
-						$author$project$View$permissionsList(model),
+						function () {
+							var _v3 = model.e;
+							if (_v3.$ === 1) {
+								var d = _v3.a;
+								return _Utils_ap(
+									_List_fromArray(
+										[
+											A2(
+											$elm$html$Html$h2,
+											_List_Nil,
+											_List_fromArray(
+												[
+													$elm$html$Html$text(d.aO)
+												])),
+											A2(
+											$elm$html$Html$div,
+											_List_fromArray(
+												[
+													$elm$html$Html$Attributes$class('rows')
+												]),
+											_List_fromArray(
+												[
+													A5(
+													$author$project$View$row,
+													$author$project$Machine$OpenSheet(
+														$author$project$Machine$VoiceSheet($elm$core$Maybe$Nothing)),
+													'Voice',
+													_List_Nil,
+													$author$project$View$voiceOf(model) + ' ›',
+													''),
+													A5(
+													$author$project$View$row,
+													$author$project$Machine$OpenSession,
+													'Open the session',
+													_List_fromArray(
+														[
+															A2(
+															$elm$html$Html$small,
+															_List_fromArray(
+																[
+																	$elm$html$Html$Attributes$class('w')
+																]),
+															_List_fromArray(
+																[
+																	$elm$html$Html$text('Everything it’s doing, live.')
+																]))
+														]),
+													'›',
+													'')
+												]))
+										]),
+									A2($author$project$View$thisSession, model, d));
+							} else {
+								return _List_Nil;
+							}
+						}(),
 						_Utils_ap(
-							function () {
-								var _v3 = model.e;
-								if (_v3.$ === 1) {
-									var d = _v3.a;
-									return _Utils_ap(
-										_List_fromArray(
-											[
-												A2(
-												$elm$html$Html$h2,
-												_List_Nil,
-												_List_fromArray(
-													[
-														$elm$html$Html$text(d.aO)
-													])),
-												A2(
-												$elm$html$Html$div,
-												_List_fromArray(
-													[
-														$elm$html$Html$Attributes$class('rows')
-													]),
-												_List_fromArray(
-													[
-														A5(
-														$author$project$View$row,
-														$author$project$Machine$OpenSheet(
-															$author$project$Machine$VoiceSheet($elm$core$Maybe$Nothing)),
-														'Voice',
-														_List_Nil,
-														$author$project$View$voiceOf(model) + ' ›',
-														''),
-														A5(
-														$author$project$View$row,
-														$author$project$Machine$OpenSession,
-														'Open the session',
-														_List_fromArray(
-															[
-																A2(
-																$elm$html$Html$small,
-																_List_fromArray(
-																	[
-																		$elm$html$Html$Attributes$class('w')
-																	]),
-																_List_fromArray(
-																	[
-																		$elm$html$Html$text('Everything it’s doing, live.')
-																	]))
-															]),
-														'›',
-														'')
-													]))
-											]),
-										A2($author$project$View$thisSession, model, d));
-								} else {
-									return _List_Nil;
-								}
-							}(),
+							$author$project$View$permissionsList(model),
 							_Utils_ap(
 								$author$project$View$computersList(model),
 								_Utils_ap(
