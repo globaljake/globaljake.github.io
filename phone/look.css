@@ -417,3 +417,23 @@
   .miccard { flex: none; margin: 0 calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left)); padding: 12px 14px; border-radius: 18px; background: var(--card); border: 1px solid rgba(255,139,148,.4); font-size: 14.5px; } .miccard b { color: #ff8b94; }
   .miccard .acts { display: flex; gap: 8px; margin-top: 10px; } .mpill { min-height: 36px; padding: 0 14px; border-radius: 18px; background: var(--yel); color: var(--ink); font-weight: 650; font-size: 14px; } .mpill.g { background: transparent; color: var(--dim); font-weight: 500; }
   @media (prefers-reduced-motion: reduce) { .notif { animation: none; } }
+
+  /* Another agent replied, finished or needs you (View.elm `dropView`): a banner that slides down from the top, as iOS shows
+     another app's message. Glass like the header, over everything but the sheets' own dim; pulled up it follows the finger. */
+  .drop { position: fixed; z-index: 8; top: calc(8px + env(safe-area-inset-top)); left: calc(8px + env(safe-area-inset-left)); right: calc(8px + env(safe-area-inset-right));
+    display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 12px 10px 12px; border-radius: 22px; cursor: pointer;
+    background: rgba(38,42,54,.78); border: .5px solid rgba(255,255,255,.14); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); animation: drop-in .42s cubic-bezier(.2,1.1,.3,1) both; transition: transform .25s ease-out, opacity .25s; touch-action: none; }
+  .drop.held { transition: none; }
+  .drop.out { animation: drop-out .28s ease-in both; }
+  @keyframes drop-in { from { translate: 0 calc(-100% - 20px - env(safe-area-inset-top)); opacity: .4; } }
+  @keyframes drop-out { to { translate: 0 calc(-100% - 20px - env(safe-area-inset-top)); opacity: 0; } }
+  .drop .av { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; position: relative; background: #3a4050; color: #eef0f5; font: 650 17px/1 ui-rounded, system-ui; }
+  .drop .av::after { content: ''; position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #262a36; background: var(--gray); }
+  .drop .av.done::after { background: var(--ok); } .drop .av.blocked::after { background: var(--yel); }
+  .drop .dw { flex: 1; min-width: 0; }
+  .drop .dh { display: flex; align-items: baseline; gap: 6px; min-width: 0; } .drop .dh b { font-size: 15px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .drop .dh small { flex: none; color: var(--dim); font-size: 13px; }
+  .drop p { margin: 1px 0 0; font-size: 14.5px; line-height: 1.3; color: #d6dae4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .drop .go { flex: none; min-height: 36px; padding: 0 14px; border-radius: 18px; background: var(--yel); color: var(--ink); font-weight: 600; font-size: 14px; }
+  @media (prefers-reduced-transparency: reduce), (prefers-reduced-motion: reduce) { .drop { background: #262a36; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+  @media (prefers-reduced-motion: reduce) { .drop, .drop.out { animation: none !important; } .drop.out { opacity: 0; } }

@@ -39,7 +39,7 @@ export const wire = {
 };
 
 // What's kept on this phone, under these names: Elm gets it back as flags when the page opens.
-const KEEP = ['talkBack', 'draft', 'dest', 'computers', 'reactions'];
+const KEEP = ['talkBack', 'draft', 'dest', 'computers', 'reactions', 'replies'];
 export function saved() {
   const out = {};
   for (const k of KEEP) { try { const v = localStorage.getItem('yl.' + k); if (v !== null) out[k] = JSON.parse(v); } catch {} }
