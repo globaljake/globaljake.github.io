@@ -1,12 +1,11 @@
 // The two pieces of the look that Elm can't draw itself (src/View.elm uses them):
 //
-// <yl-rope class="you|reply …" [active]>: a talk bubble. A message said with the talk button, or its answer, that arrives while you look is thrown in a rope, like the
-// logo: one rope that goes round the words and trails off below (helpers/sync.js's `rope`); the rope runs round and settles.
-// The moment the rope is drawn, or once it's no longer active if that's later (Elm's `active`: the newest while it's on its
-// way or being answered, or read out), the rope fades into a plain filled bubble. Everything else is that filled bubble from the start, with no
-// rope and nothing moving: words you typed (Elm doesn't make them active) and their answer (`typed`), what's there when the conversation is shown, its history, coming back to the app, and Elm
-// drawing a bubble again. Only the "working" dots are always a rope. The rope and the fill are in the element's shadow, measured and drawn again whenever its size
-// changes, so Elm only ever sees the words.
+// <yl-rope class="you|reply …" [active]>: a talk bubble. A rope, like the logo (one rope that goes round the words and trails
+// off below, helpers/sync.js's `rope`), only for your words while you say or fix them (`mine`, `active`) and the "working"
+// dots (`wait`); the dots take the rope your words had. Everything else is a plain filled bubble from the start, with
+// nothing moving: your words once sent, and every answer (`filled`: it takes the dots' place as it is, never thrown or
+// grown). The rope and the fill are in the element's shadow, measured and drawn again whenever its size changes, so Elm
+// only ever sees the words.
 //
 // <yl-icon name="…">: the page's small icons (helpers/phone.html and sync.js), as SVG.
 //
@@ -112,8 +111,8 @@ if (typeof customElements !== 'undefined' && !customElements.get('yl-rope')) {
       // moved (Elm put it elsewhere in the list): it keeps what it has, rope or fill
       if (this.seen) { if (gone?.el === this) gone = null; if (left?.el === this) left = null; if (this.w.classList.contains('on') && !this.fading) this.later(); return; }
       this.seen = true;
-      // `typed`: the answer to words you typed. It comes in filled, in the dots' place, never thrown or grown.
-      const now = Date.now(), typed = this.classList.contains('typed'), live = !typed && (this.hasAttribute('active') || this.classList.contains('wait') || this.classList.contains('new'));
+      // `filled`: an answer. It comes in filled, in the dots' place, never thrown or grown.
+      const now = Date.now(), typed = this.classList.contains('filled'), live = !typed && (this.hasAttribute('active') || this.classList.contains('wait') || this.classList.contains('new'));
       if (gone && now - gone.at < 300 && (live || this.classList.contains('mine'))) { this.rope(gone.born, false); gone = null; batch.push(null); return; }
       const fresh = now >= calmUntil && !document.hidden, thrown = live && fresh;
       const from = fresh && !typed && left && now - left.at < 300 && this.classList.contains('reply') && !this.classList.contains('wait') ? left : null;
