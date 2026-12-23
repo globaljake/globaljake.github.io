@@ -17,7 +17,9 @@
      and settles, then fades into a filled bubble (web/look.js `yl-rope`). Typed, and its answer: filled at once. What's
      already there is the filled bubble. Yours: graphite, with a yellow rope. */
   #feed { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: 10px calc(20px + env(safe-area-inset-right)) 26px calc(20px + env(safe-area-inset-left)); -webkit-overflow-scrolling: touch; }
-  #feed::-webkit-scrollbar, #panel::-webkit-scrollbar { width: 0; } #feed > :first-child { margin-top: auto !important; }
+  /* Short feeds sit at the bottom: the first item takes the free space above it. Never the bar (`.work`, order -1, pinned
+     to the top): with no messages yet (Connecting, Offline) it's the first child, and the item after it takes the space. */
+  #feed::-webkit-scrollbar, #panel::-webkit-scrollbar { width: 0; } #feed > :first-child:not(.work), #feed > .work:first-child + * { margin-top: auto !important; }
   #feed :is(.you, .reply) { position: relative; flex: none; max-width: 82%; margin-top: 22px; padding: 10px 17px; line-height: 1.38; white-space: pre-wrap; overflow-wrap: anywhere; transition: opacity .3s; }
   #feed .you { align-self: flex-end; --rope: var(--gray); --fill: #2a2d36; } #feed .you.mine { --rope: var(--yel); } #feed .reply { align-self: flex-start; --rope: var(--gray); --fill: var(--card); }
   .rope { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: var(--rope); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -363,9 +365,17 @@
   .picker .grid .tb { width: 40px; height: 40px; font-size: 23px; }
   .picker .any { grid-column: 1 / -1; width: 100%; height: 40px; margin-top: 4px; padding: 0 14px; border: 0; border-radius: 20px; background: rgba(255,255,255,.08); color: #fff; font: 16px -apple-system, system-ui; outline: 0; -webkit-user-select: text; user-select: text; }
   .picker .any::placeholder { color: var(--dim); }
-  #feed .tapback { position: absolute; top: -14px; z-index: 1; min-width: 30px; height: 30px; padding: 0 5px; border-radius: 15px; display: grid; place-items: center; font-size: 16px; line-height: 1; white-space: nowrap;
-    background: #2f333e; border: 2px solid var(--bg); pointer-events: none; animation: pop .22s cubic-bezier(.3, 1.4, .6, 1); }
-  #feed .reply .tapback { right: -12px; } #feed .you .tapback { left: -12px; }
+  /* The badge, as iMessage's tapback: a small bubble cut out of the message by a ring of the page's colour (its own
+     background; the face, tinted blue as your own, is ::after inside it), with two "thought" dots trailing toward the
+     message (::before, under the face, so the bigger one merges into it). It pops in when you add it. */
+  #feed .tapback { --tb: #2c3c62; position: absolute; top: -23px; z-index: 1; min-width: 33px; height: 33px; padding: 0 8.5px; border-radius: 17px; display: grid; place-items: center; font-size: 17px; line-height: 1; white-space: nowrap;
+    background: var(--bg); pointer-events: none; animation: tapback .34s cubic-bezier(.34, 1.56, .64, 1) both; }
+  #feed .tapback::after { content: ""; position: absolute; inset: 2.5px; z-index: -1; border-radius: 14px; background: var(--tb); box-shadow: inset 0 .5px 0 rgba(255,255,255,.1); }
+  #feed .tapback::before { content: ""; position: absolute; z-index: -1; bottom: -11px; width: 20px; height: 20px;
+    background: radial-gradient(circle at 12px 7px, var(--tb) 4px, var(--bg) 4.5px 6.5px, transparent 7px), radial-gradient(circle at 5.5px 14.5px, var(--tb) 2.1px, var(--bg) 2.6px 4.4px, transparent 4.9px); }
+  #feed .reply .tapback { right: -21px; transform-origin: 15% 100%; } #feed .reply .tapback::before { left: -3px; }
+  #feed .you .tapback { left: -21px; transform-origin: 85% 100%; } #feed .you .tapback::before { right: -3px; scale: -1 1; }
+  @keyframes tapback { from { scale: .2; opacity: 0; } 60% { opacity: 1; } }
   .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   @media (prefers-reduced-motion: reduce) { #feed yl-rope.lifted { scale: none; } .picker, #feed .tapback, #feed .scrim { animation: none; } }
   @media (prefers-reduced-transparency: reduce) {

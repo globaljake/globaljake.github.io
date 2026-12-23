@@ -31,13 +31,15 @@ export async function boot() {
   await loadPlugin();
   const [flags, bundle] = await Promise.all([plugin.boot(), bundleInfo()]);
   demo = !!flags.demo;
-  const reactions = demo ? null : pageKept('reactions');
-  return { ...flags, saved: { ...flags.saved, ...(reactions !== null && { reactions }) }, bundle, utcOffset: -new Date().getTimezoneOffset() };
+  const fromApp = flags.saved ?? {};
+  const page = demo ? {} : Object.fromEntries(PAGE_KEPT.filter((k) => !(k in fromApp)).map((k) => [k, pageKept(k)]).filter(([, v]) => v !== null));
+  return { ...flags, saved: { ...page, ...fromApp }, bundle, utcOffset: -new Date().getTimezoneOffset() };
 }
 
-// What the page keeps itself, not the app: the app's `store` takes only the names it knows (YoLassoPlugin.swift `kept`),
-// and reactions came after it. They go in this page's own storage, by the same name as in a browser. The demo keeps
-// nothing, as in the app.
+// Kept twice: the app's `store` takes only the names it knows (YoLassoPlugin.swift `kept`), and reactions came after
+// builds 20 and 21 (build 22 keeps them). So they go to the app, which keeps them if it can, and to this page's own
+// storage too, by the same name as in a browser. At boot the app's saved value wins; the page's is the fallback (an older
+// build, or the first boot on a newer one). The demo keeps nothing, as in the app.
 const PAGE_KEPT = ['reactions'];
 let demo = false;
 function pageKept(key) {
@@ -71,7 +73,7 @@ export function connectNative(app) {
     if (m.t === 'edit.focus') return editFocus();
     if (m.t === 'edit.phrase') return editPhrase(m);
     if (m.t === 'feed.follow') return follow(m.on);
-    if (m.t === 'store' && PAGE_KEPT.includes(m.key)) return pageKeep(m.key, m.value);
+    if (m.t === 'store' && PAGE_KEPT.includes(m.key)) pageKeep(m.key, m.value);   // and on to the app, below
     if (m.t === 'upload.start') return files.start(m.id, m.url, m.file);
     if (m.t === 'upload.stop') return files.stop(m.id);
     // the File can't cross to the app: the page shares its own copy, else the app fetches the file and shares that
