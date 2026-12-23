@@ -1,0 +1,61 @@
+{
+ "version": 20261223094543,
+ "shell": 1,
+ "files": [
+  {
+   "path": "bundle.json",
+   "sha256": "d7b3d85fd54e069f805e9a6d5222720e8512ca4857abc3bfa251d7f00cc8a458",
+   "size": 49
+  },
+  {
+   "path": "capacitor.js",
+   "sha256": "0fc1549de24b971e0f140f5202154fa808fecdad61f6296beea18b8879e57c78",
+   "size": 8806
+  },
+  {
+   "path": "editable.js",
+   "sha256": "80f68ceb3bd2d692ec322893777941cd3ed42c2232aec9c9054d4b2dfc4d8c1f",
+   "size": 8471
+  },
+  {
+   "path": "files.js",
+   "sha256": "1aecf2a1c57120d6eb042ffabfc3b56854468871d69cfdd11290eb91a97a03f8",
+   "size": 4250
+  },
+  {
+   "path": "index.html",
+   "sha256": "026bfc9be3b3d6f4a5d26ea234a2cd275ee281c23d53afa0e195da7ee7175047",
+   "size": 1562
+  },
+  {
+   "path": "look.css",
+   "sha256": "680f667e090d31f3423af9db00f21766f79aea4e534e11908ad5bfbd5ea3e191",
+   "size": 34865
+  },
+  {
+   "path": "look.js",
+   "sha256": "4ee6e7f4ceccfd12f8ed94f3b3228631c96e76879cbc238f6a5c679718d65fdf",
+   "size": 24848
+  },
+  {
+   "path": "main.js",
+   "sha256": "7c7401fa62db27cd1281a06201850a95a1a690fb98d0c017fb4b34382f41b3fe",
+   "size": 479003
+  },
+  {
+   "path": "native.js",
+   "sha256": "d9d3d6937617521ba9715dd2b0daf70b276b6d05fc4b797487df21b61b66b7e1",
+   "size": 4907
+  },
+  {
+   "path": "pin.js",
+   "sha256": "7d4108c8e76404370a15e7786e260d1ed76df0914b8a7865dae12e04b963f124",
+   "size": 6237
+  },
+  {
+   "path": "ports.js",
+   "sha256": "9b19e367319949c14a87879d73f04665c5809eea32eec13853f59bbf820f768b",
+   "size": 12712
+  }
+ ]
+}
