@@ -9,6 +9,10 @@
 //
 // <yl-icon name="…">: the page's small icons (helpers/phone.html and sync.js), as SVG.
 //
+// <yl-stamp at="ms" day="today|yesterday|weekday|older|year">: when things were said, over a message, as Messages has it
+// ("Today 3:07 PM", "Tuesday 2:10 PM", "Mon, Dec 15 at 2:10 PM"), in the phone's language and 12/24-hour setting. Elm says
+// which day (src/Stamp.elm, by the phone's calendar) and draws it again when that changes.
+//
 // <yl-media kind="image|video" mode="square|tile|full" thumb="…" src="…" [seconds="…"]>: a photo or video you sent. Its
 // `file` property, when Elm gives it, is the phone's own File: shown from an object URL, at once, before (and after) it's
 // on the computer. Without it, `thumb` (the computer's picture to show) and `src` (the file itself, to play).
@@ -352,4 +356,88 @@ if (typeof document !== 'undefined') {
   };
   document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
   document.addEventListener('click', (e) => { const ar = e.target.closest?.('.arow'); if (ar?.justSwiped && !e.target.closest('.more')) e.stopPropagation(); }, true);
+}
+
+// When things were said (<yl-stamp>, and the swipe below), in the phone's language and 12/24-hour setting: Intl.
+const when = (() => {
+  const f = (o) => { try { return new Intl.DateTimeFormat(undefined, o); } catch { return new Intl.DateTimeFormat('en-US', o); } };
+  const time = f({ hour: 'numeric', minute: '2-digit' }), weekday = f({ weekday: 'long' }), date = f({ weekday: 'short', month: 'short', day: 'numeric' }), year = f({ month: 'short', day: 'numeric', year: 'numeric' });
+  let rel; try { rel = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' }); } catch { rel = null; }
+  const cap = (s) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
+  const days = { today: (d) => (rel ? cap(rel.format(0, 'day')) : 'Today'), yesterday: (d) => (rel ? cap(rel.format(-1, 'day')) : 'Yesterday'), weekday: (d) => weekday.format(d), older: (d) => date.format(d), year: (d) => year.format(d) };
+  return {
+    time: (ms) => time.format(new Date(ms)),
+    // [the day part, what goes between, the time]: "Today" " " "3:07 PM", "Mon, Dec 15" " at " "2:10 PM"
+    parts(ms, day) { const d = new Date(ms); return [(days[day] ?? days.older)(d), day === 'older' || day === 'year' ? ' at ' : ' ', time.format(d)]; },
+  };
+})();
+
+if (typeof customElements !== 'undefined' && !customElements.get('yl-stamp')) {
+  customElements.define('yl-stamp', class extends HTMLElement {
+    static observedAttributes = ['at', 'day'];
+    constructor() {
+      super();
+      const s = this.attachShadow({ mode: 'open' });
+      s.innerHTML = '<style>b { font-weight: 600; }</style><b></b><span></span>';
+      [this.b, this.t] = s.querySelectorAll('b, span');
+    }
+    connectedCallback() { this.draw(); }
+    attributeChangedCallback() { this.draw(); }
+    draw() {
+      const at = Number(this.getAttribute('at')); if (!at || !this.b) return;
+      const [day, between, time] = when.parts(at, this.getAttribute('day'));
+      this.b.textContent = day; this.t.textContent = between + time;
+    }
+  });
+}
+
+// Each message's exact time, as Messages has it: swipe the conversation to the left and every bubble slides over, with its
+// time at the right edge; let go and it springs back. Only sideways: an up-and-down move is the scroll's (the feed is
+// `touch-action: pan-y`, so the phone keeps those), and holding a message to react, a field, a card or a picture swipes
+// nothing. Elm gives the times (`data-at` on each message, src/View.elm); the times are drawn over the page here.
+if (typeof document !== 'undefined') {
+  const MAX = 72;
+  let sw = null;
+  const skip = '[contenteditable], .card, yl-screen, .media, input, textarea, pre, .tapbar';
+  document.addEventListener('pointerdown', (e) => {
+    const feed = e.target.closest?.('#feed');
+    if (!feed || !e.isPrimary || e.target.closest(skip) || feed.querySelector('.lifted') || e.pointerType === 'mouse' && e.button !== 0) return;
+    sw = { feed, x: e.clientX, y: e.clientY, on: false, layer: null };
+  });
+  const labels = (feed) => {
+    const layer = document.createElement('div'); layer.className = 'yl-times'; layer.setAttribute('aria-hidden', 'true');
+    const box = feed.getBoundingClientRect();      // over the feed only: not over the bar at the top or the box below
+    Object.assign(layer.style, { top: `${box.top}px`, left: `${box.left}px`, width: `${box.width}px`, height: `${box.height}px` });
+    for (const m of feed.querySelectorAll('[data-at]')) {
+      const r = m.getBoundingClientRect(); if (r.bottom < box.top || r.top > box.bottom) continue;
+      const l = document.createElement('span'); l.textContent = when.time(Number(m.dataset.at));
+      l.style.top = `${r.top - box.top + Math.min(r.height, 44) / 2}px`; layer.append(l);
+    }
+    document.body.append(layer); return layer;
+  };
+  const move = (dx) => {
+    // past MAX it gives a little, as a rubber band
+    const d = dx > -MAX ? Math.min(0, dx) : -MAX - (Math.sqrt(-dx - MAX + 1) - 1) * 4;
+    sw.feed.style.setProperty('--swipe', `${d}px`); sw.layer.style.setProperty('--swipe', `${d}px`); sw.layer.style.setProperty('--o', Math.min(1, -d / MAX));
+  };
+  document.addEventListener('pointermove', (e) => {
+    if (!sw || !e.isPrimary) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+    if (!sw.on) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (dx > -8 || Math.abs(dy) >= Math.abs(dx)) { sw = null; return; }      // up, down or to the right: not this
+      sw.on = true; sw.layer = labels(sw.feed); sw.feed.classList.remove('spring'); sw.feed.classList.add('swiping');
+      try { sw.feed.setPointerCapture(e.pointerId); } catch {}
+    }
+    move(dx);
+  });
+  const end = () => {
+    if (!sw) return; const { feed, layer, on } = sw; sw = null; if (!on) return;
+    feed.classList.add('spring'); layer.classList.add('spring');
+    feed.style.setProperty('--swipe', '0px'); layer.style.setProperty('--swipe', '0px'); layer.style.setProperty('--o', 0);
+    feed.justSwiped = true; setTimeout(() => { feed.justSwiped = false; }, 50);
+    setTimeout(() => { if (feed.style.getPropertyValue('--swipe') === '0px') feed.classList.remove('swiping', 'spring'); layer.remove(); }, 320);
+  };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+  // the tap that ends a swipe isn't a tap on what's under it
+  document.addEventListener('click', (e) => { if (e.target.closest?.('#feed')?.justSwiped) { e.stopPropagation(); e.preventDefault(); } }, true);
 }

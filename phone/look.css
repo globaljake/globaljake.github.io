@@ -206,6 +206,15 @@
   /* "You sent /compact", "You stopped notes": a line, not a bubble, as Messages has "… left the conversation" (src/SystemLine.elm) */
   #feed .sysline { flex: none; align-self: center; max-width: 100%; margin: 14px 8px 0; color: #98a1b3; font-size: 12px; line-height: 16px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #feed .sysline b { font-weight: 600; } #feed .sysline .args { opacity: .65; }
   #type { position: relative; } #boxhint { position: absolute; inset: 0; padding: 10px 16px; font: 16px/22px -apple-system, system-ui; color: #98a1b3; white-space: pre; overflow: hidden; text-overflow: ellipsis; pointer-events: none; } #boxhint .as-typed { color: transparent; }      /* a skill's argument-hint after "/review " in the box */
+  /* When things were said: a centred line over a message, as Messages (<yl-stamp>, web/look.js). */
+  #feed .stamp { flex: none; display: block; align-self: center; max-width: 100%; margin: 22px 8px -8px; color: #98a1b3; font-size: 12px; line-height: 16px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* A swipe to the left: every message slides over, its time at the right edge; it springs back when you let go. */
+  #feed { touch-action: pan-y; }
+  #feed.swiping > :not(.stamp):not(.card) { translate: var(--swipe, 0px) 0; }
+  #feed.spring > :not(.stamp):not(.card) { transition: translate .3s cubic-bezier(.2, .9, .3, 1), opacity .3s; }
+  .yl-times { position: fixed; overflow: hidden; pointer-events: none; z-index: 1; }
+  .yl-times span { position: absolute; right: calc(14px + env(safe-area-inset-right)); translate: calc(72px + var(--swipe, 0px)) -50%; opacity: var(--o, 0); color: #98a1b3; font-size: 12px; line-height: 16px; white-space: nowrap; }
+  .yl-times.spring span { transition: translate .3s cubic-bezier(.2, .9, .3, 1), opacity .25s; }
   #feed .doneB { flex: none; align-self: center; margin-top: 20px; max-width: 100%; display: flex; align-items: center; gap: 7px; color: var(--dim); font-size: 13px; padding: 6px 12px; border-radius: 14px; background: rgba(255,255,255,.035); }
   .doneB span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .doneB yl-icon { flex: none; color: var(--ok); } .doneB svg { display: block; width: 14px; height: 14px; } .doneB path { stroke-width: 2.4; }
 
@@ -379,6 +388,8 @@
   #feed .reply .tapback { right: -21px; transform-origin: 15% 100%; } #feed .reply .tapback::before { left: -3px; }
   #feed .you .tapback { left: -21px; transform-origin: 85% 100%; } #feed .you .tapback::before { right: -3px; scale: -1 1; }
   @keyframes tapback { from { scale: .2; opacity: 0; } 60% { opacity: 1; } }
+  /* A message with a badge has room above it for the badge (23px of it is above the message), as in Messages. */
+  #feed :is(.you, .reply).reacted { margin-top: 38px; } #feed .sent:has(> .reacted) { margin-top: 38px; }
   .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   @media (prefers-reduced-motion: reduce) { #feed yl-rope.lifted { scale: none; } .picker, #feed .tapback, #feed .scrim { animation: none; } }
   @media (prefers-reduced-transparency: reduce) {

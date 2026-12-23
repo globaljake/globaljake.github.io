@@ -20,18 +20,22 @@ const NEAR = 40;   // px: "at the bottom"
 const feed = () => document.getElementById('feed');
 const atBottom = (f) => f.scrollHeight - f.scrollTop - f.clientHeight <= NEAR;
 
+const bottomNow = () => {
+  const f = feed(); if (!f || !pinned) return;
+  f.scrollTop = f.scrollHeight; low = true;
+  // editing: the caret's line in view, even when your words are taller than the feed
+  const ed = document.activeElement?.closest?.('yl-editable'), s = getSelection();
+  if (ed && s.rangeCount) {
+    const r = s.getRangeAt(0).getClientRects()[0] ?? s.getRangeAt(0).getBoundingClientRect(), box = f.getBoundingClientRect();
+    if (r && r.height && r.top < box.top + 8) f.scrollTop -= box.top + 8 - r.top;
+  }
+};
+// At the bottom now, before this frame is painted (a change Elm just drew, or a size just measured, is never seen at the
+// old place: another agent's conversation shows at its newest message at once), and again next frame for what's drawn later.
 const snap = () => {
+  bottomNow();
   if (queued) return; queued = true;
-  requestAnimationFrame(() => {
-    queued = false; const f = feed(); if (!f || !pinned) return;
-    f.scrollTop = f.scrollHeight; low = true;
-    // editing: the caret's line in view, even when your words are taller than the feed
-    const ed = document.activeElement?.closest?.('yl-editable'), s = getSelection();
-    if (ed && s.rangeCount) {
-      const r = s.getRangeAt(0).getClientRects()[0] ?? s.getRangeAt(0).getBoundingClientRect(), box = f.getBoundingClientRect();
-      if (r && r.height && r.top < box.top + 8) f.scrollTop -= box.top + 8 - r.top;
-    }
-  });
+  requestAnimationFrame(() => { queued = false; bottomNow(); });
 };
 
 /** Elm's `feed.follow`: on (to the bottom now, and stay), or off. */
