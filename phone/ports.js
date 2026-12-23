@@ -10,6 +10,7 @@
 
 import { isNative, connectNative } from './native.js';
 import { editFocus, editPhrase } from './editable.js';
+import './emoji.js';   // <yl-emoji-picker>
 import { startPin, follow } from './pin.js';
 import { fileWire, makeFiles, openInTab } from './files.js';
 

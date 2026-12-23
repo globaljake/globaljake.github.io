@@ -15,6 +15,9 @@ export const isNative = () => !!globalThis.Capacitor?.isNativePlatform?.();
 // Capacitor's plugin object is a proxy that answers every name, `then` too: never return it from an async function or
 // await it, or `await` calls `then()` on it and the call is "not implemented".
 let plugin = null;
+/** The YoLasso plugin, once `boot` has loaded it (null in a browser). For custom elements that talk to the app themselves
+ * (web/emoji.js). */
+export const nativePlugin = () => plugin;
 async function loadPlugin() {
   if (plugin) return;
   if (!globalThis.capacitorExports) {

@@ -303,6 +303,7 @@
   /* Offline: a red dot that holds still, and Try again (the whole line tries). Connecting: a grey dot, pulsing slowly. */
   #feed .card.work.off { border-color: rgba(255,139,148,.32); background: #221b20; } .work.off .dot { background: #ff8b94; animation: none; } .work.off .peek { color: #ff8b94; }
   #feed .card.work.conn { border-color: var(--line); cursor: default; padding-right: 14px; } .work.conn .dot { background: var(--gray); animation: pulse 1.8s ease-in-out infinite; }
+  #feed .card.work.needs { border-color: rgba(255,201,60,.3); cursor: default; padding-right: 14px; } .work.needs .dot { background: var(--yel); animation: none; }
   @media (prefers-reduced-motion: reduce) { #feed .card.work, #feed .card.work > *, #feed .card.work .dot { animation: none; } #feed .card.work.fading, #feed .card.work.leaving { transform: none; } }
 
   /* Glass, as in iOS Messages: the header floats over the conversation, which scrolls under it, behind a blur that fades
@@ -361,6 +362,8 @@
   .picker .tb { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 25px; line-height: 1; transition: transform .12s ease, background .12s ease; }
   .picker .tb:active { transform: scale(1.25); } .picker .tb.on { background: rgba(122,162,255,.38); }
   .picker .plus { color: var(--dim); font-size: 28px; font-weight: 300; background: rgba(255,255,255,.08); }
+  .picker .plus[aria-expanded=true] { color: #fff; background: rgba(122,162,255,.38); }   /* lit while Apple's emoji keyboard (or the grid) is up */
+  .picker yl-emoji-picker { display: none; }   /* the keyboard is the app's: nothing on the page */
   .picker .grid { position: absolute; top: calc(100% + 8px); left: 0; right: 0; display: grid; grid-template-columns: repeat(6, 1fr); justify-items: center; gap: 2px; padding: 8px 6px; border-radius: 20px; }
   .picker .grid .tb { width: 40px; height: 40px; font-size: 23px; }
   .picker .any { grid-column: 1 / -1; width: 100%; height: 40px; margin-top: 4px; padding: 0 14px; border: 0; border-radius: 20px; background: rgba(255,255,255,.08); color: #fff; font: 16px -apple-system, system-ui; outline: 0; -webkit-user-select: text; user-select: text; }
