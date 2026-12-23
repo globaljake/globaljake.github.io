@@ -30,7 +30,22 @@ export async function boot() {
   document.documentElement.classList.add('native');
   await loadPlugin();
   const [flags, bundle] = await Promise.all([plugin.boot(), bundleInfo()]);
-  return { ...flags, bundle, utcOffset: -new Date().getTimezoneOffset() };
+  demo = !!flags.demo;
+  const reactions = demo ? null : pageKept('reactions');
+  return { ...flags, saved: { ...flags.saved, ...(reactions !== null && { reactions }) }, bundle, utcOffset: -new Date().getTimezoneOffset() };
+}
+
+// What the page keeps itself, not the app: the app's `store` takes only the names it knows (YoLassoPlugin.swift `kept`),
+// and reactions came after it. They go in this page's own storage, by the same name as in a browser. The demo keeps
+// nothing, as in the app.
+const PAGE_KEPT = ['reactions'];
+let demo = false;
+function pageKept(key) {
+  try { const v = localStorage.getItem('yl.' + key); return v === null ? null : JSON.parse(v); } catch { return null; }
+}
+function pageKeep(key, value) {
+  if (demo) return;
+  try { localStorage.setItem('yl.' + key, JSON.stringify(value)); } catch {}
 }
 
 // The loaded web bundle's bundle.json, or null (bundles published before it was there have none).
@@ -56,6 +71,7 @@ export function connectNative(app) {
     if (m.t === 'edit.focus') return editFocus();
     if (m.t === 'edit.phrase') return editPhrase(m);
     if (m.t === 'feed.follow') return follow(m.on);
+    if (m.t === 'store' && PAGE_KEPT.includes(m.key)) return pageKeep(m.key, m.value);
     if (m.t === 'upload.start') return files.start(m.id, m.url, m.file);
     if (m.t === 'upload.stop') return files.stop(m.id);
     // the File can't cross to the app: the page shares its own copy, else the app fetches the file and shares that
