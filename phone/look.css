@@ -129,6 +129,7 @@
   .stuck b { display: block; font: 650 18px/1.25 ui-rounded, system-ui; overflow-wrap: anywhere; } .stuck p { margin: 4px 0 0; color: var(--dim); font-size: 14.5px; line-height: 1.4; }
   .ways { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; } .ways .side { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #232733; } .ways .first { background: var(--yel); border-color: var(--yel); color: #15171e; font-weight: 600; }
   #panel .stuck { margin: 0; } #hint:empty { visibility: hidden; }
+  #line { transition: min-height .2s ease; } #line.empty { min-height: 0; } #line.empty #hint { display: none; }      /* idle: no hint, and its room folds away */
   .comp { display: flex; align-items: center; } .comp .row { flex: 1; min-width: 0; } .rm { flex: none; min-height: 44px; padding: 0 16px 0 8px; color: var(--dim); font-size: 14px; }
   .comp + *, .rows > * + .comp, .row.sure + * { border-top: 1px solid var(--line); } .danger { border-color: #ff8b94; color: #ff8b94; } .sure .side { flex: none; padding: 0 12px; }
 
@@ -204,18 +205,23 @@
   #feed .doneB { flex: none; align-self: center; margin-top: 20px; max-width: 100%; display: flex; align-items: center; gap: 7px; color: var(--dim); font-size: 13px; padding: 6px 12px; border-radius: 14px; background: rgba(255,255,255,.035); }
   .doneB span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .doneB yl-icon { flex: none; color: var(--ok); } .doneB svg { display: block; width: 14px; height: 14px; } .doneB path { stroke-width: 2.4; }
 
-  /* The working card (View.elm `workCard`): the agent goes on working after it answered you. The needs-you card's spot and
-     shape, compact, in blue, with a pulsing dot and Peek. Done: a green check for a moment, then it fades (.fading, .3s)
-     and folds away (.folding, .25s): it never just vanishes. */
-  #feed .card.work { border-color: rgba(122,162,255,.38); cursor: pointer; padding-top: 9px; padding-bottom: 9px; max-height: 140px; overflow: hidden;
-    transition: opacity .3s ease, max-height .25s ease, margin .25s ease, padding .25s ease, border-width .25s ease, border-color .2s; }
-  .work .cap { color: #7aa2ff; } .work .cap .dot { background: currentColor; animation: pulse 1.2s ease-in-out infinite; }
-  .work .q { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--dim); font-size: 14.5px; }
-  .work .ans { background: #232733; border: 1px solid var(--line); color: #eef0f5; }
-  #feed .card.work.fin { border-color: rgba(62,207,142,.4); cursor: default; } .work.fin .cap { color: var(--ok); } .work.fin .cap yl-icon { display: flex; } .work.fin .cap svg { display: block; width: 14px; height: 14px; } .work.fin .cap path { stroke-width: 2.4; }
-  .work.fin > div { min-height: 44px; display: flex; flex-direction: column; justify-content: center; }      /* as tall as with Peek */
+  /* How your newest words are doing, under them on the right, as in Messages (View.elm `status`): Sending…, Delivered, Read;
+     Not delivered with a red Try again. The dots come below it. */
+  #feed .status { flex: none; align-self: flex-end; margin: 4px 6px 0 0; color: var(--dim); font-size: 12px; line-height: 16px; } #feed .status.bad { color: var(--dim); }
+  #feed .status .again-send { position: relative; padding: 0; color: #ff8b94; font-size: 12px; font-weight: 600; } #feed .status .again-send::after { content: ''; position: absolute; inset: -14px -10px; }
+  /* The working card (View.elm `workCard`): the agent goes on working after it answered you. One compact line (~38px) in
+     the needs-you card's spot: a pulsing blue dot, what it's doing (cut with …), and Peek as small text; a thin border.
+     The whole line is the tap target, and Peek's own reaches 44px. Done: the same line with a green check for a moment,
+     then it fades (.fading, .3s) and folds away (.folding, .25s): it never just vanishes. */
+  #feed .card.work { gap: 9px; min-height: 38px; margin-top: 16px; padding: 0 4px 0 14px; border-radius: 14px; border: 1px solid rgba(122,162,255,.22); font-size: 14px; cursor: pointer; max-height: 60px; overflow: hidden;
+    transition: opacity .3s ease, max-height .25s ease, min-height .25s ease, margin .25s ease, border-width .25s ease, border-color .2s; }
+  .work .dot { background: #7aa2ff; animation: pulse 1.2s ease-in-out infinite; }
+  #feed .work .q { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--dim); font-size: 14px; line-height: 1.3; }
+  .work .peek { position: relative; flex: none; padding: 0 10px; min-height: 36px; color: #9db9ff; font-size: 14px; font-weight: 600; } .work .peek::after { content: ''; position: absolute; inset: -4px 0; }
+  #feed .card.work.fin { border-color: rgba(62,207,142,.3); cursor: default; padding-right: 14px; } .work.fin yl-icon { display: flex; flex: none; color: var(--ok); } .work.fin svg { display: block; width: 14px; height: 14px; } .work.fin path { stroke-width: 2.4; }
+  .work.fin b { flex: none; color: var(--ok); font-weight: 600; }
   #feed .card.work.fading { opacity: 0; }
-  #feed .card.work.folding { max-height: 0; margin-top: 0; padding-top: 0; padding-bottom: 0; border-width: 0; }
+  #feed .card.work.folding { max-height: 0; min-height: 0; margin-top: 0; border-width: 0; }
   @keyframes pulse { 50% { opacity: .3; transform: scale(.75); } }
 
   .banner { flex: none; margin: 0 calc(16px + env(safe-area-inset-right)) 4px calc(16px + env(safe-area-inset-left)); display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 6px 0 14px; border-radius: 22px; background: #1d1b17; border: 1px solid rgba(255,201,60,.4); font-size: 14.5px; }
@@ -248,3 +254,30 @@
   .sheetbar .lasso { width: 44px; height: 44px; flex: none; touch-action: none; } .sheetbar .lasso svg { width: 25px; height: 25px; }
   .sayhint { flex: none; display: block; width: 100%; text-align: center; font-size: 13px; color: var(--dim); padding-top: 8px; } .sayhint b { color: var(--yel); font-weight: 500; }
   .heard { flex: none; align-self: center; max-width: 100%; margin: 8px 0 0; padding: 6px 14px; border-radius: 16px; background: #2a2d36; color: #eef0f5; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ---- Session commands (src/View.elm): an agent row's actions (⋯ or a swipe to the left, web/look.js), settings'
+     "This session", the skills sheet, the "/" picker above the box, New chat / End's confirm, and the toast at the top ---- */
+  .arow { position: relative; overflow: hidden; } .arow + .arow, .rows > .arow + *, .rows > * + .arow { border-top: 1px solid var(--line); }
+  .arow > .row { position: relative; z-index: 1; padding-right: 4px; background: var(--card); cursor: pointer; transition: transform .22s cubic-bezier(.2,.9,.3,1); touch-action: pan-y; }
+  .arow.n1.open > .row { transform: translateX(-66px); } .arow.n4.open > .row { transform: translateX(-264px); } .arow.drag > .row { transition: none; }
+  .more { flex: none; width: 44px; height: 44px; border-radius: 50%; color: var(--dim); font-size: 20px; letter-spacing: 1px; }
+  .acts { position: absolute; top: 0; right: 0; bottom: 0; display: flex; }
+  .acts button { width: 66px; font-size: 12.5px; font-weight: 600; line-height: 1.15; color: #fff; padding: 0 4px; }
+  .acts .a1 { background: #4a5060; } .acts .a2 { background: #3d6fe0; } .acts .a3 { background: #2f8a5b; } .acts .a4 { background: #c9353f; }
+  .row.red b { color: #ff8b94; }
+  #panel.tall { height: 82%; }
+  #q { display: block; width: 100%; height: 44px; margin: 0 0 12px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--line); background: var(--card); color: #fff; font: 16px -apple-system, system-ui; outline: 0; -webkit-user-select: text; user-select: text; }
+  #q::placeholder { color: var(--dim); } #q:focus { border-color: rgba(255,255,255,.26); }
+  .cmdname { font: 600 15px ui-monospace, Menlo, monospace; } .row b.cmdname { font-size: 15px; }
+  footer { position: relative; }
+  #slash { position: absolute; left: calc(16px + env(safe-area-inset-left)); right: calc(16px + env(safe-area-inset-right)); bottom: calc(100% + 6px); z-index: 1; max-height: 300px; overflow-y: auto; border-radius: 18px; background: #1d2029; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  #slash .row { min-height: 48px; padding: 7px 14px; gap: 10px; } #slash .row.hi { background: rgba(255,255,255,.06); }
+  #slash small { font-size: 12.5px; } #slash .kind { flex: none; margin-left: auto; color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  #slash .more-skills { margin: 0; padding: 10px 14px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12.5px; }
+  #confirm { position: fixed; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; padding: 30px; background: rgba(0,0,0,.55); }
+  #confirm > div { width: 100%; max-width: 360px; padding: 20px; border-radius: 22px; background: #1d2029; border: 1px solid var(--line); text-align: center; }
+  #confirm b { display: block; font: 650 19px/1.25 ui-rounded, system-ui; overflow-wrap: anywhere; } #confirm p { margin: 6px 0 16px; color: var(--dim); font-size: 14.5px; }
+  #confirm .btnrow { display: flex; gap: 10px; } #confirm .side { flex: 1; } #confirm .danger { background: #c9353f; border-color: #c9353f; color: #fff; font-weight: 600; }
+  #toast { position: fixed; left: 50%; top: calc(64px + env(safe-area-inset-top)); z-index: 7; max-width: calc(100% - 40px); padding: 10px 16px; border-radius: 20px; background: #2a2e3a; border: 1px solid var(--line); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transform: translate(-50%, -8px); opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
+  #toast.on { opacity: 1; transform: translate(-50%, 0); } #toast:empty { visibility: hidden; }

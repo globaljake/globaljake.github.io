@@ -328,3 +328,29 @@ if (typeof customElements !== 'undefined' && !customElements.get('yl-media')) {
 if (typeof document !== 'undefined') {
   document.addEventListener('change', (e) => { if (e.target.id === 'pick') setTimeout(() => { e.target.value = ''; }, 0); });
 }
+
+// An agent row's actions (src/View.elm `agentRow`): a swipe to the left slides the row over them, to the right back. Elm
+// keeps which row is open; a swipe far enough taps its ⋯, which tells Elm. The row follows the finger meanwhile, and the
+// tap that ends a swipe isn't a tap on the row.
+if (typeof document !== 'undefined') {
+  let sw = null;
+  const width = (ar) => ar.querySelector('.acts')?.offsetWidth ?? 0;
+  document.addEventListener('pointerdown', (e) => {
+    const r = e.target.closest?.('.arow > .row'); if (!r || e.target.closest('button')) return;
+    sw = { r, ar: r.parentNode, x: e.clientX, y: e.clientY, dx: 0, on: false, open: r.parentNode.classList.contains('open') };
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!sw) return; const dx = e.clientX - sw.x, w = width(sw.ar);
+    if (!sw.on && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - sw.y)) { sw.on = true; sw.ar.classList.add('drag'); }
+    if (sw.on) { sw.dx = dx; sw.r.style.transform = `translateX(${Math.max(-w, Math.min(0, (sw.open ? -w : 0) + dx))}px)`; }
+  });
+  const end = () => {
+    if (!sw) return; const { ar, r, dx, open, on } = sw; sw = null; if (!on) return;
+    ar.classList.remove('drag'); r.style.transform = '';
+    const want = open ? dx > -60 && dx < 60 : dx < -60;
+    if (want !== open) ar.querySelector('.more')?.click();
+    ar.justSwiped = true; setTimeout(() => { ar.justSwiped = false; }, 50);
+  };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+  document.addEventListener('click', (e) => { const ar = e.target.closest?.('.arow'); if (ar?.justSwiped && !e.target.closest('.more')) e.stopPropagation(); }, true);
+}
