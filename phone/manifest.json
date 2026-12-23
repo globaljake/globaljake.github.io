@@ -1,10 +1,10 @@
 {
- "version": 20261223210313,
+ "version": 20261223213928,
  "shell": 1,
  "files": [
   {
    "path": "bundle.json",
-   "sha256": "b277e244a378eebdead0d2912ab396878476c22a9b42a8ec3990330b96d16ac2",
+   "sha256": "1d9954fd73962e72588fe75c4679afb4eb8843a73637f0357c4b6bd7dfa5ad45",
    "size": 49
   },
   {
@@ -34,8 +34,8 @@
   },
   {
    "path": "look.css",
-   "sha256": "f432dbb5a47b414f0b09664705dcba9b892f7177753c12b2bdfd575c7d651962",
-   "size": 57225
+   "sha256": "6b87fd7b9d4ddd905116f5c29c1e9adafe90749f9b1916d202b6ba8e74fb05a6",
+   "size": 57583
   },
   {
    "path": "look.js",
@@ -44,8 +44,8 @@
   },
   {
    "path": "main.js",
-   "sha256": "b74b6ec646516c04ca2317137d939f9c922f4828c980852885550d4055938ad9",
-   "size": 660853
+   "sha256": "73e97b16d68f91f39b6994f77da7dd00d1252acacd43accf33d3cbd9045f1e51",
+   "size": 673388
   },
   {
    "path": "native.js",
