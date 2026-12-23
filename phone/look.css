@@ -385,3 +385,22 @@
     #feed .scrim { background: rgba(5,6,9,.75); -webkit-backdrop-filter: none; backdrop-filter: none; }
     .picker .pill, .picker .grid { background: #262932; -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
+
+  /* Permissions (src/Perms.elm, the iPhone app only): settings' rows, Notifications' checks and its test, our ask before
+     iOS's (with a little lock screen), and the card in the chat when the microphone is off. */
+  .row.perm em { font-size: 14px; } .row.perm.on em { color: var(--ok); } .row.perm.bad em { color: #ff8b94; }
+  .row[aria-disabled=true] { opacity: .45; }
+  .chk { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+  .chk.ok { background: rgba(62,207,142,.16); color: var(--ok); } .chk.no { background: rgba(255,139,148,.16); color: #ff8b94; } .chk.wait { background: rgba(255,255,255,.08); color: var(--dim); }
+  .big { display: block; width: 100%; min-height: 50px; margin-top: 14px; border-radius: 25px; font-weight: 650; font-size: 16px; } .big:disabled { opacity: .45; }
+  .big.y { background: var(--yel); color: var(--ink); } .big.g { background: var(--card); border: 1px solid var(--line); } .big.t { margin-top: 4px; color: var(--dim); font-weight: 500; }
+  .pnote { margin: 8px 6px 0; color: var(--dim); font-size: 13px; line-height: 1.4; }
+  .offer { text-align: center; padding: 4px 6px 0; } .offer h1 { margin: 6px 0 8px; } .offer p { margin: 0 6px 6px; color: var(--dim); font-size: 15.5px; line-height: 1.45; }
+  .lock { position: relative; margin: 0 auto 22px; max-width: 300px; height: 170px; border-radius: 26px; overflow: hidden; background: linear-gradient(160deg, #2b3550, #18203a 55%, #241a33); }
+  .lock .time { position: absolute; top: 12px; left: 0; right: 0; font: 300 44px/1 -apple-system, system-ui; color: rgba(255,255,255,.9); }
+  .notif { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 16px; background: rgba(40,42,52,.82); animation: notif .6s cubic-bezier(.2,.9,.3,1) .3s both; }
+  .notif .ic { flex: none; width: 34px; height: 34px; border-radius: 8px; background: radial-gradient(circle, transparent 7px, var(--yel) 7.5px, var(--yel) 10px, transparent 10.5px), var(--ink); } .notif b { font-size: 14px; } .notif span { display: block; font-size: 13.5px; line-height: 1.3; color: #e4e6ee; }
+  @keyframes notif { from { transform: translateY(30px); opacity: 0; } }
+  .miccard { flex: none; margin: 0 calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left)); padding: 12px 14px; border-radius: 18px; background: var(--card); border: 1px solid rgba(255,139,148,.4); font-size: 14.5px; } .miccard b { color: #ff8b94; }
+  .miccard .acts { display: flex; gap: 8px; margin-top: 10px; } .mpill { min-height: 36px; padding: 0 14px; border-radius: 18px; background: var(--yel); color: var(--ink); font-weight: 650; font-size: 14px; } .mpill.g { background: transparent; color: var(--dim); font-weight: 500; }
+  @media (prefers-reduced-motion: reduce) { .notif { animation: none; } }
