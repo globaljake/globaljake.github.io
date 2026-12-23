@@ -3,14 +3,16 @@
 <title>Yo Lasso privacy policy</title>
 <meta name="description" content="What Yo Lasso does with your voice, your words and your data.">
 <style>
-body{margin:0;background:#0f1116;color:#c3c9d6;font:17px/1.6 -apple-system,system-ui,sans-serif}
-main{max-width:640px;margin:0 auto;padding:56px 22px 80px}
-h1{color:#fff;font-size:32px;line-height:1.2;margin:0 0 4px}h2{color:#fff;font-size:19px;margin:34px 0 6px}
-p{margin:0 0 12px}.d{color:#98a1b3;font-size:15px;margin-bottom:28px}a{color:#ffc93c}b{color:#eef0f5}
-</style></head><body><main>
+body{margin:0;background:#0f1116;color:#c9cfdb;font:17px/1.6 -apple-system,system-ui,sans-serif}
+nav{max-width:640px;margin:0 auto;padding:22px 22px 0}nav a{display:inline-flex;align-items:center;gap:10px;color:#eef0f5;font:700 18px/1 ui-rounded,"SF Pro Rounded",-apple-system,sans-serif;text-decoration:none}nav svg{width:30px;height:30px;color:#ffc93c}
+a:focus-visible{outline:3px solid #7aa2ff;outline-offset:3px;border-radius:6px}
+main{max-width:640px;margin:0 auto;padding:40px 22px 80px}
+h1{color:#fff;font:700 32px/1.2 ui-rounded,"SF Pro Rounded",-apple-system,sans-serif;margin:0 0 4px}h2{color:#fff;font-size:19px;margin:34px 0 6px}
+p{margin:0 0 12px}.d{color:#98a1b3;font-size:15px;margin-bottom:28px}a{color:#9db9ff;text-underline-offset:3px}b{color:#eef0f5}
+</style></head><body><nav><a href="/"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 42C12 38 8 32 8 25C8 14 18 6 32 6S56 14 56 25S46 44 32 44C22 44 24 58 10 58M22 22V28M32 17V33M42 22V28"/></svg>Yo Lasso</a></nav><main>
 <h1>Yo Lasso privacy policy</h1>
-<p class="d">For Yo Lasso on iPhone, in your phone's browser, on Mac and on Linux. Last updated December 21, 2026.</p>
-<p><b>We don't collect any data.</b> Yo Lasso has no accounts, no ads, no tracking and no analytics, and we run no server that your words or voice go through.</p>
+<p class="d">For Yo Lasso on iPhone, in your phone's browser, on Mac and on Linux. Last updated December 23, 2026.</p>
+<p><b>No accounts, no ads, no tracking, no analytics.</b> Your voice never goes through a server of ours. The only words that do are lock-screen notifications, and only if you turn them on in the iPhone app; the only thing of yours we keep is what it takes to deliver them. See <a href="#notifications">Notifications</a>.</p>
 <h2>Your voice and your words</h2>
 <p><b>In the iPhone app,</b> Apple's speech recognition turns what you say into words. When your iPhone can do that itself for your language, the app requires it to. If it can't, Apple may process the audio on its servers, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</p>
 <p><b>In your phone's browser,</b> the browser turns what you say into words, and may send the audio to Apple or Google for that.</p>
@@ -18,13 +20,19 @@ p{margin:0 0 12px}.d{color:#98a1b3;font-size:15px;margin-bottom:28px}a{color:#ff
 <p>Your words then go to the computer the agent is on, and to the coding agent you're talking to there. That agent is a separate product, such as Claude Code. Its maker's privacy policy covers what it does with them.</p>
 <h2>The connection to your computers</h2>
 <p>The iPhone app talks only to computers whose code you scan, and to other computers of yours that you've set up with Yo Lasso from that one. The connection runs over Tailscale, a private network you set up yourself, under <a href="https://tailscale.com/privacy-policy">Tailscale's privacy policy</a>.</p>
+<h2 id="notifications">Notifications</h2>
+<p>Notifications are off until you turn them on in the iPhone app. You choose what they tell you: when an agent asks you something or needs your OK, when an agent you talked to in the last hour replies, and when any other agent finishes. None are sent while you're looking at the app.</p>
+<p><b>What a notification holds.</b> The agent's name, the name of the computer it runs on, and, while &ldquo;The question itself&rdquo; is on, the start of what the agent said: up to about 300 characters of a question, or about 150 of a reply. Turn &ldquo;The question itself&rdquo; off and it says only &ldquo;&lt;agent&gt; needs you&rdquo; or &ldquo;&lt;agent&gt; replied&rdquo;, and none of the agent's words leave your computer. It also carries an ID for the agent's terminal, so a tap opens that agent.</p>
+<p><b>How it travels.</b> The computer the agent runs on sends it to a small relay we run on Cloudflare, at push.yolasso.app. The relay passes it to Apple's push service, which delivers it to your iPhone. The relay sees the notification's words as they pass through. It doesn't store them or write them to its logs.</p>
+<p><b>What the relay keeps.</b> One entry for your iPhone: its push token, which push environment and app build it's for (the App Store or a test build), when it was registered and last sent to, and a one-way hash of the secret key your iPhone uses with the relay. The key itself stays on your iPhone and your computers. The relay's logs hold which request it was, the result, and Apple's reason when a send fails. It uses your internet address only to limit how often one address can register, and doesn't save it. Turn notifications off in the app's Settings and the relay deletes your iPhone's entry; it also deletes it when Apple says the push token no longer works.</p>
+<p>Apple delivers notifications under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. Cloudflare runs the relay, and handles its traffic like any website's, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's</a>.</p>
 <h2>What stays on your iPhone</h2>
 <p>The names and addresses of your computers, your settings, the agent you last talked to, and a message you haven't sent yet. The key for each computer is kept in the iPhone's Keychain. You can remove a computer in the app's Settings.</p>
 <h2>What stays on your computers</h2>
-<p>Your settings, the key for your phone, and a list of the last 50 times you switched agents: which agent and when, never what you said. Your conversations stay in your agents' own sessions.</p>
+<p>Your settings, the key for your phone, where to send your iPhone's notifications if you turned them on, and a list of the last 50 times you switched agents: which agent and when, never what you said. Your conversations stay in your agents' own sessions. Photos, videos and files you send from your phone are kept there for 30 days, so your agent can open them.</p>
 <p>Yo Lasso downloads its speech model, its voices and, on Linux, the programs it needs from Hugging Face, GitHub and nodejs.org. Those sites see an ordinary download, not your voice or words.</p>
 <h2>Permissions on iPhone</h2>
-<p><b>Microphone and speech recognition:</b> to turn what you say into words when you talk.<br><b>Camera:</b> only to scan a computer's code.</p>
+<p><b>Microphone and speech recognition:</b> to turn what you say into words when you talk.<br><b>Camera:</b> to scan a computer's code, and to take a photo or video you choose to send.<br><b>Photos:</b> only to send the photos and videos you pick.<br><b>Notifications:</b> only if you turn them on.</p>
 <h2>The demo</h2>
 <p>The demo's agents are made up and run inside the app. Nothing you say to them goes to your computers. Your voice is turned into words the same way as above.</p>
 <h2>Changes and questions</h2>
