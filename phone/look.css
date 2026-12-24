@@ -437,3 +437,6 @@
   .drop .go { flex: none; min-height: 36px; padding: 0 14px; border-radius: 18px; background: var(--yel); color: var(--ink); font-weight: 600; font-size: 14px; }
   @media (prefers-reduced-transparency: reduce), (prefers-reduced-motion: reduce) { .drop { background: #262a36; -webkit-backdrop-filter: none; backdrop-filter: none; } }
   @media (prefers-reduced-motion: reduce) { .drop, .drop.out { animation: none !important; } .drop.out { opacity: 0; } }
+  /* the "@" agent list: the "/" list's look, a status dot first, the typed letters lit, the agent you're with marked */
+  #slash.at .row .dot { margin: 0 2px; } #slash.at mark { background: none; color: var(--yel); font-weight: 600; }
+  #slash.at .cmdname { font-family: inherit; font-size: 16px; } #slash.at .row.cur .kind { color: var(--blue); }
