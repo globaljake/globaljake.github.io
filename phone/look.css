@@ -226,7 +226,7 @@
   /* How your newest words are doing, under them on the right, as in Messages (View.elm `status`): Sending…, Up next (it's busy), Delivered, Read;
      Not delivered with a red Try again. The dots come below it. */
   /* right edge just left of your bubble's tail (web/look.js `fillPath`: the tail leaves the bottom edge ≤ 41px in), as in Messages */
-  #feed .status { flex: none; align-self: flex-end; margin: 14px 42px 0 0; color: var(--dim); font-size: 12px; line-height: 16px; } #feed .status.bad { color: var(--dim); }
+  #feed .status { flex: none; align-self: flex-end; margin: 4px 42px 0 0; color: var(--dim); font-size: 12px; line-height: 16px; } #feed .status.bad { color: var(--dim); }
   #feed .status .again-send { position: relative; padding: 0; color: #ff8b94; font-size: 12px; font-weight: 600; } #feed .status .again-send::after { content: ''; position: absolute; inset: -14px -10px; }
   /* The working card (View.elm `workCard`): the agent goes on working after it answered you. One compact line (~38px) in
      the needs-you card's spot: a pulsing blue dot, what it's doing (cut with …), and Peek as small text; a thin border.
