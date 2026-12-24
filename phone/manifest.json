@@ -1,10 +1,10 @@
 {
- "version": 20261224154331,
+ "version": 20261224184432,
  "shell": 1,
  "files": [
   {
    "path": "bundle.json",
-   "sha256": "1c5392014933fcba33571c2cf6e8c60136d0cbbb2aba0e46742a4df6929b1843",
+   "sha256": "1a16b10c27d96fa723ff0422c17ce9d2027e7309135f5ba26db7ae6af0520012",
    "size": 49
   },
   {
@@ -44,13 +44,13 @@
   },
   {
    "path": "main.js",
-   "sha256": "d24ef4b7665acf64b97f665fb6605bf3397d4f44462970c4a32f71332337768c",
-   "size": 715846
+   "sha256": "f3f9cc7cfc8909a381397869ff3c70122bae674811fa99ec1cee4450947f8c5b",
+   "size": 742793
   },
   {
    "path": "native.js",
-   "sha256": "491d23f0f32c249e41aabeacaf95a7e20f476730e87287bc04e12d5f5a2966e5",
-   "size": 6342
+   "sha256": "687f92f97da851f6c16cd888beaca0803799bd46d39eaad23791af4054f7d9f3",
+   "size": 6351
   },
   {
    "path": "pin.js",
