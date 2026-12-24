@@ -22032,27 +22032,14 @@ var $author$project$Machine$Dots = {$: 1};
 var $author$project$Machine$HearAgain = function (a) {
 	return {$: 33, a: a};
 };
-var $author$project$Machine$CanCatchUp = 1;
-var $author$project$Machine$CaughtUp = 0;
-var $author$project$Machine$PastIt = 2;
 var $author$project$Machine$catchUpAt = F2(
 	function (n, items) {
-		var _v0 = $elm$core$List$head(
-			A2(
-				$elm$core$List$filter,
-				function (m) {
-					return (!m.fy) && (!m.x);
-				},
-				A2($elm$core$List$drop, n + 1, items)));
-		if (!_v0.$) {
-			var m = _v0.a;
-			return _Utils_eq(
-				$elm$core$String$toLower(
-					$elm$core$String$trim(m.aQ)),
-				$elm$core$String$toLower($author$project$Machine$catchUpWords)) ? 0 : 2;
-		} else {
-			return 1;
-		}
+		return !A2(
+			$elm$core$List$any,
+			function (m) {
+				return (!m.fy) && (!m.x);
+			},
+			A2($elm$core$List$drop, n + 1, items));
 	});
 var $elm$core$List$concatMap = F2(
 	function (f, list) {
@@ -24480,11 +24467,11 @@ var $author$project$View$yourTurn = function (model) {
 var $author$project$View$feed = function (model) {
 	var talkingBack = !model.J;
 	var speaking = function (item) {
-		var _v18 = model.eb;
-		if (_v18.$ === 1) {
-			var r = _v18.a;
-			var _v19 = r.cg;
-			if (_v19.$ === 1) {
+		var _v17 = model.eb;
+		if (_v17.$ === 1) {
+			var r = _v17.a;
+			var _v18 = r.cg;
+			if (_v18.$ === 1) {
 				return (($elm$core$String$trim(r.G.aQ) !== '') && A2(
 					$elm$core$String$contains,
 					$elm$core$String$trim(r.G.aQ),
@@ -24500,8 +24487,8 @@ var $author$project$View$feed = function (model) {
 		}
 	};
 	var sending = function () {
-		var _v17 = model.a;
-		if (_v17.$ === 4) {
+		var _v16 = model.a;
+		if (_v16.$ === 4) {
 			return true;
 		} else {
 			return false;
@@ -24520,14 +24507,14 @@ var $author$project$View$feed = function (model) {
 				$elm$core$Tuple$first,
 				A2(
 					$elm$core$List$filter,
-					function (_v16) {
-						var it = _v16.b;
+					function (_v15) {
+						var it = _v15.b;
 						return (!it.fy) && (!it.x);
 					},
 					A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, items)))));
 	var following = function () {
-		var _v15 = model.k;
-		if (_v15.$ === 1) {
+		var _v14 = model.k;
+		if (_v14.$ === 1) {
 			return true;
 		} else {
 			return false;
@@ -24566,42 +24553,20 @@ var $author$project$View$feed = function (model) {
 								$author$project$SystemLine$outside,
 								at,
 								o,
-								function () {
-									var _v14 = A2($author$project$Machine$catchUpAt, i, items);
-									switch (_v14) {
-										case 0:
-											return _List_fromArray(
-												[
-													A2(
-													$elm$html$Html$span,
-													_List_fromArray(
-														[
-															$elm$html$Html$Attributes$class('caught')
-														]),
-													_List_fromArray(
-														[
-															$elm$html$Html$text('Caught up ✓')
-														]))
-												]);
-										case 1:
-											return _List_fromArray(
-												[
-													A2(
-													$elm$html$Html$button,
-													_List_fromArray(
-														[
-															$elm$html$Html$Attributes$class('catchup'),
-															$elm$html$Html$Events$onClick($author$project$Machine$CatchUp)
-														]),
-													_List_fromArray(
-														[
-															$elm$html$Html$text('Catch me up')
-														]))
-												]);
-										default:
-											return _List_Nil;
-									}
-								}());
+								A2($author$project$Machine$catchUpAt, i, items) ? _List_fromArray(
+									[
+										A2(
+										$elm$html$Html$button,
+										_List_fromArray(
+											[
+												$elm$html$Html$Attributes$class('catchup'),
+												$elm$html$Html$Events$onClick($author$project$Machine$CatchUp)
+											]),
+										_List_fromArray(
+											[
+												$elm$html$Html$text('Catch me up')
+											]))
+									]) : _List_Nil);
 						} else {
 							return A2($author$project$SystemLine$viewWith, at, item.aQ);
 						}
