@@ -11642,12 +11642,44 @@ var $author$project$Machine$settleMine = F2(
 							before,
 							A2(
 								$elm$core$List$filter,
-								function (_v3) {
-									var i = _v3.b;
+								function (_v4) {
+									var i = _v4.b;
 									return A3($author$project$Machine$isYours, said, count, i);
 								},
 								indexed))));
 			});
+		var inLog = function (w) {
+			return _Utils_cmp(
+				A3(
+					$author$project$Machine$countYou,
+					w.aT,
+					$elm$core$List$length(w.cF),
+					items),
+				w.U) > 0;
+		};
+		var newest = $elm$core$List$maximum(
+			A2(
+				$elm$core$List$filterMap,
+				function (m) {
+					if (!m.$) {
+						var w = m.a;
+						return inLog(w) ? $elm$core$Maybe$Just(w.cy) : $elm$core$Maybe$Nothing;
+					} else {
+						return $elm$core$Maybe$Nothing;
+					}
+				},
+				mine));
+		var passed = function (at) {
+			return A2(
+				$elm$core$Maybe$withDefault,
+				false,
+				A2(
+					$elm$core$Maybe$map,
+					function (n) {
+						return _Utils_cmp(n, at) > 0;
+					},
+					newest));
+		};
 		var answeredAfter = function (at) {
 			return A2(
 				$elm$core$List$any,
@@ -11664,22 +11696,18 @@ var $author$project$Machine$settleMine = F2(
 				switch (m.$) {
 					case 0:
 						var w = m.a;
-						return _Utils_cmp(
-							A3(
-								$author$project$Machine$countYou,
-								w.aT,
-								$elm$core$List$length(w.cF),
-								items),
-							w.U) < 1;
+						return (!inLog(w)) && (!passed(w.cy));
 					case 1:
 						var a = m.a;
-						var _v1 = A3(wordsAt, a.d3, a.ca, a.U);
-						if (!_v1.$) {
-							var at = _v1.a;
-							return !answeredAfter(at);
-						} else {
-							return true;
-						}
+						return (!passed(a.cy)) && function () {
+							var _v1 = A3(wordsAt, a.d3, a.ca, a.U);
+							if (!_v1.$) {
+								var at = _v1.a;
+								return !answeredAfter(at);
+							} else {
+								return true;
+							}
+						}();
 					case 2:
 						return true;
 					case 3:
