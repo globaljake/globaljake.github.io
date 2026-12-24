@@ -26265,6 +26265,30 @@ var $author$project$View$questionBody = F2(
 								_Utils_ap(send, nav))))));
 		}
 	});
+var $author$project$Machine$sheetScreen = function (s) {
+	switch (s.$) {
+		case 0:
+			return 'closed';
+		case 1:
+			return 'herd';
+		case 2:
+			return 'settings';
+		case 3:
+			return 'voice';
+		case 4:
+			return 'answer';
+		case 5:
+			return 'skills';
+		case 6:
+			return 'notify';
+		case 7:
+			return 'offer';
+		case 8:
+			return 'talk';
+		default:
+			return 'quick';
+	}
+};
 var $author$project$View$answerSheet = F2(
 	function (model, a) {
 		var prompt = A2($author$project$Machine$promptOf, model, a.di);
@@ -26650,8 +26674,9 @@ var $author$project$View$answerSheet = F2(
 						look('Look at its terminal to see the question and answer it there.')) : A2($author$project$View$questionBody, a, pr));
 			}
 		}();
-		return A2(
-			$elm$html$Html$div,
+		return A3(
+			$elm$html$Html$Keyed$node,
+			'div',
 			_List_fromArray(
 				[
 					$elm$html$Html$Attributes$id('sheet'),
@@ -26672,131 +26697,133 @@ var $author$project$View$answerSheet = F2(
 				]),
 			_List_fromArray(
 				[
+					_Utils_Tuple2(
+					$author$project$Machine$sheetScreen(model.f),
 					A2(
-					$elm$html$Html$div,
-					_List_fromArray(
-						[
-							$elm$html$Html$Attributes$id('panel'),
-							$elm$html$Html$Attributes$class('ask'),
-							A2($elm$html$Html$Attributes$attribute, 'role', 'dialog'),
-							A2($elm$html$Html$Attributes$attribute, 'aria-modal', 'true'),
-							A2($elm$html$Html$Attributes$attribute, 'aria-label', a.di.aO + ' needs you')
-						]),
-					_List_fromArray(
-						[
-							A2(
-							$elm$html$Html$div,
-							_List_fromArray(
-								[
-									$elm$html$Html$Attributes$class('ask-top')
-								]),
-							_List_fromArray(
-								[
-									A2(
-									$elm$html$Html$i,
-									_List_fromArray(
-										[
-											$elm$html$Html$Attributes$class('dot blocked')
-										]),
-									_List_Nil),
-									A2(
-									$elm$html$Html$span,
-									_List_Nil,
-									_List_fromArray(
-										[
-											A2(
-											$elm$html$Html$b,
-											_List_Nil,
-											_List_fromArray(
-												[
-													$elm$html$Html$text(a.di.aO)
-												])),
-											$elm$html$Html$text(' needs you · ' + machine)
-										])),
-									A2(
-									$elm$html$Html$button,
-									_List_fromArray(
-										[
-											$elm$html$Html$Attributes$class('side done'),
-											$elm$html$Html$Events$onClick($author$project$Machine$CloseSheet)
-										]),
-									_List_fromArray(
-										[
-											$elm$html$Html$text('Later')
-										]))
-								])),
-							A2(
-							$elm$html$Html$div,
-							_List_fromArray(
-								[
-									$elm$html$Html$Attributes$class('scroll')
-								]),
-							body),
-							heard,
-							hint,
-							canAnswer ? A2(
-							$elm$html$Html$div,
-							_List_fromArray(
-								[
-									$elm$html$Html$Attributes$class('sheetbar')
-								]),
-							_List_fromArray(
-								[
-									A2(
-									$elm$html$Html$form,
-									_List_fromArray(
-										[
-											$elm$html$Html$Attributes$class('box'),
-											$elm$html$Html$Events$onSubmit($author$project$Machine$AnswerSubmit)
-										]),
-									_List_fromArray(
-										[
-											A2(
-											$elm$html$Html$input,
-											_List_fromArray(
-												[
-													$elm$html$Html$Attributes$id('anst'),
-													$elm$html$Html$Attributes$value(a.h),
-													$elm$html$Html$Events$onInput($author$project$Machine$AnswerTyped),
-													A2($elm$html$Html$Attributes$attribute, 'enterkeyhint', 'send'),
-													A2($elm$html$Html$Attributes$attribute, 'autocomplete', 'off'),
-													$elm$html$Html$Attributes$placeholder(
-													(!_Utils_eq(listening, $elm$core$Maybe$Nothing)) ? 'Listening…' : 'Or type an answer')
-												]),
-											_List_Nil)
-										])),
-									A2(
-									$elm$html$Html$button,
-									_List_fromArray(
-										[
-											$elm$html$Html$Attributes$class(
-											'lasso ' + $author$project$View$stateClass(l.S)),
-											A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Say your answer'),
-											A2(
-											$elm$html$Html$Events$preventDefaultOn,
-											'pointerdown',
-											noDefault($author$project$Machine$PressDown)),
-											A2(
-											$elm$html$Html$Events$preventDefaultOn,
-											'pointerup',
-											noDefault($author$project$Machine$PressUp)),
-											A2(
-											$elm$html$Html$Events$preventDefaultOn,
-											'pointercancel',
-											noDefault($author$project$Machine$PressUp))
-										]),
-									_List_fromArray(
-										[
-											$author$project$View$icon('lasso')
-										]))
-								])) : A2(
-							$elm$html$Html$div,
-							_List_fromArray(
-								[
-									$elm$html$Html$Attributes$class('sheetbar empty')
-								]),
-							_List_Nil)
-						]))
+						$elm$html$Html$div,
+						_List_fromArray(
+							[
+								$elm$html$Html$Attributes$id('panel'),
+								$elm$html$Html$Attributes$class('ask'),
+								A2($elm$html$Html$Attributes$attribute, 'role', 'dialog'),
+								A2($elm$html$Html$Attributes$attribute, 'aria-modal', 'true'),
+								A2($elm$html$Html$Attributes$attribute, 'aria-label', a.di.aO + ' needs you')
+							]),
+						_List_fromArray(
+							[
+								A2(
+								$elm$html$Html$div,
+								_List_fromArray(
+									[
+										$elm$html$Html$Attributes$class('ask-top')
+									]),
+								_List_fromArray(
+									[
+										A2(
+										$elm$html$Html$i,
+										_List_fromArray(
+											[
+												$elm$html$Html$Attributes$class('dot blocked')
+											]),
+										_List_Nil),
+										A2(
+										$elm$html$Html$span,
+										_List_Nil,
+										_List_fromArray(
+											[
+												A2(
+												$elm$html$Html$b,
+												_List_Nil,
+												_List_fromArray(
+													[
+														$elm$html$Html$text(a.di.aO)
+													])),
+												$elm$html$Html$text(' needs you · ' + machine)
+											])),
+										A2(
+										$elm$html$Html$button,
+										_List_fromArray(
+											[
+												$elm$html$Html$Attributes$class('side done'),
+												$elm$html$Html$Events$onClick($author$project$Machine$CloseSheet)
+											]),
+										_List_fromArray(
+											[
+												$elm$html$Html$text('Later')
+											]))
+									])),
+								A2(
+								$elm$html$Html$div,
+								_List_fromArray(
+									[
+										$elm$html$Html$Attributes$class('scroll')
+									]),
+								body),
+								heard,
+								hint,
+								canAnswer ? A2(
+								$elm$html$Html$div,
+								_List_fromArray(
+									[
+										$elm$html$Html$Attributes$class('sheetbar')
+									]),
+								_List_fromArray(
+									[
+										A2(
+										$elm$html$Html$form,
+										_List_fromArray(
+											[
+												$elm$html$Html$Attributes$class('box'),
+												$elm$html$Html$Events$onSubmit($author$project$Machine$AnswerSubmit)
+											]),
+										_List_fromArray(
+											[
+												A2(
+												$elm$html$Html$input,
+												_List_fromArray(
+													[
+														$elm$html$Html$Attributes$id('anst'),
+														$elm$html$Html$Attributes$value(a.h),
+														$elm$html$Html$Events$onInput($author$project$Machine$AnswerTyped),
+														A2($elm$html$Html$Attributes$attribute, 'enterkeyhint', 'send'),
+														A2($elm$html$Html$Attributes$attribute, 'autocomplete', 'off'),
+														$elm$html$Html$Attributes$placeholder(
+														(!_Utils_eq(listening, $elm$core$Maybe$Nothing)) ? 'Listening…' : 'Or type an answer')
+													]),
+												_List_Nil)
+											])),
+										A2(
+										$elm$html$Html$button,
+										_List_fromArray(
+											[
+												$elm$html$Html$Attributes$class(
+												'lasso ' + $author$project$View$stateClass(l.S)),
+												A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Say your answer'),
+												A2(
+												$elm$html$Html$Events$preventDefaultOn,
+												'pointerdown',
+												noDefault($author$project$Machine$PressDown)),
+												A2(
+												$elm$html$Html$Events$preventDefaultOn,
+												'pointerup',
+												noDefault($author$project$Machine$PressUp)),
+												A2(
+												$elm$html$Html$Events$preventDefaultOn,
+												'pointercancel',
+												noDefault($author$project$Machine$PressUp))
+											]),
+										_List_fromArray(
+											[
+												$author$project$View$icon('lasso')
+											]))
+									])) : A2(
+								$elm$html$Html$div,
+								_List_fromArray(
+									[
+										$elm$html$Html$Attributes$class('sheetbar empty')
+									]),
+								_List_Nil)
+							])))
 				]));
 	});
 var $author$project$Machine$AskRemove = function (a) {
@@ -28824,8 +28851,9 @@ var $author$project$View$voiceOf = function (model) {
 var $author$project$View$sheet = function (model) {
 	var panel = F2(
 		function (title, body) {
-			return A2(
-				$elm$html$Html$div,
+			return A3(
+				$elm$html$Html$Keyed$node,
+				'div',
 				_List_fromArray(
 					[
 						$elm$html$Html$Attributes$id('sheet'),
@@ -28846,16 +28874,18 @@ var $author$project$View$sheet = function (model) {
 					]),
 				_List_fromArray(
 					[
+						_Utils_Tuple2(
+						$author$project$Machine$sheetScreen(model.f),
 						A2(
-						$elm$html$Html$div,
-						_List_fromArray(
-							[
-								$elm$html$Html$Attributes$id('panel'),
-								A2($elm$html$Html$Attributes$attribute, 'role', 'dialog'),
-								A2($elm$html$Html$Attributes$attribute, 'aria-modal', 'true'),
-								A2($elm$html$Html$Attributes$attribute, 'aria-label', title)
-							]),
-						body)
+							$elm$html$Html$div,
+							_List_fromArray(
+								[
+									$elm$html$Html$Attributes$id('panel'),
+									A2($elm$html$Html$Attributes$attribute, 'role', 'dialog'),
+									A2($elm$html$Html$Attributes$attribute, 'aria-modal', 'true'),
+									A2($elm$html$Html$Attributes$attribute, 'aria-label', title)
+								]),
+							body))
 					]));
 		});
 	var _v0 = model.f;
@@ -29083,8 +29113,9 @@ var $author$project$View$sheet = function (model) {
 		case 8:
 			return A2(panel, 'Talk to your agents', $author$project$View$talkSheet);
 		case 5:
-			return A2(
-				$elm$html$Html$div,
+			return A3(
+				$elm$html$Html$Keyed$node,
+				'div',
 				_List_fromArray(
 					[
 						$elm$html$Html$Attributes$id('sheet'),
@@ -29105,17 +29136,19 @@ var $author$project$View$sheet = function (model) {
 					]),
 				_List_fromArray(
 					[
+						_Utils_Tuple2(
+						$author$project$Machine$sheetScreen(model.f),
 						A2(
-						$elm$html$Html$div,
-						_List_fromArray(
-							[
-								$elm$html$Html$Attributes$id('panel'),
-								$elm$html$Html$Attributes$class('tall'),
-								A2($elm$html$Html$Attributes$attribute, 'role', 'dialog'),
-								A2($elm$html$Html$Attributes$attribute, 'aria-modal', 'true'),
-								A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Run a skill')
-							]),
-						$author$project$View$skillsSheet(model))
+							$elm$html$Html$div,
+							_List_fromArray(
+								[
+									$elm$html$Html$Attributes$id('panel'),
+									$elm$html$Html$Attributes$class('tall'),
+									A2($elm$html$Html$Attributes$attribute, 'role', 'dialog'),
+									A2($elm$html$Html$Attributes$attribute, 'aria-modal', 'true'),
+									A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Run a skill')
+								]),
+							$author$project$View$skillsSheet(model)))
 					]));
 		case 9:
 			return A2(
