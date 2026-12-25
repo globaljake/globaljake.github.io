@@ -26023,47 +26023,50 @@ var $author$project$View$agentRow = F2(
 							])))
 				]));
 	});
-var $author$project$Machine$agentsByMachine = function (agents) {
-	var newest = $elm$core$List$sortBy(
-		function (a) {
-			return -a.ey;
-		});
-	var machines = A3(
-		$elm$core$List$foldl,
-		F2(
-			function (m, seen) {
-				return A2($elm$core$List$member, m, seen) ? seen : _Utils_ap(
-					seen,
-					_List_fromArray(
-						[m]));
-			}),
-		_List_Nil,
-		A2(
-			$elm$core$List$map,
-			A2(
-				$elm$core$Basics$composeR,
-				function ($) {
-					return $.dj;
-				},
-				function ($) {
-					return $.cL;
+var $author$project$Machine$agentsByMachine = F2(
+	function (here, agents) {
+		var newest = $elm$core$List$sortBy(
+			function (a) {
+				return -a.ey;
+			});
+		var machines = A3(
+			$elm$core$List$foldl,
+			F2(
+				function (m, seen) {
+					return A2($elm$core$List$member, m, seen) ? seen : _Utils_ap(
+						seen,
+						_List_fromArray(
+							[m]));
 				}),
-			newest(agents)));
-	return A2(
-		$elm$core$List$map,
-		function (m) {
-			return _Utils_Tuple2(
-				(m === '') ? 'This Mac' : m,
-				newest(
-					A2(
-						$elm$core$List$filter,
-						function (a) {
-							return _Utils_eq(a.dj.cL, m);
-						},
-						agents)));
-		},
-		machines);
-};
+			_List_Nil,
+			A2(
+				$elm$core$List$map,
+				A2(
+					$elm$core$Basics$composeR,
+					function ($) {
+						return $.dj;
+					},
+					function ($) {
+						return $.cL;
+					}),
+				newest(agents)));
+		return A2(
+			$elm$core$List$map,
+			function (m) {
+				return _Utils_Tuple2(
+					(m === '') ? $author$project$Machine$firstOf(
+						_List_fromArray(
+							[here, 'This computer'])) : m,
+					newest(
+						A2(
+							$elm$core$List$filter,
+							function (a) {
+								return _Utils_eq(a.dj.cL, m);
+							},
+							agents)));
+			},
+			machines);
+	});
 var $author$project$Machine$AnswerLook = {$: 66};
 var $author$project$Machine$AnswerSubmit = {$: 62};
 var $author$project$Machine$AnswerTyped = function (a) {
@@ -29383,7 +29386,10 @@ var $author$project$View$sheet = function (model) {
 													agents))
 											]);
 									},
-									$author$project$Machine$agentsByMachine(h.eA));
+									A2(
+										$author$project$Machine$agentsByMachine,
+										$author$project$Machine$computerName(model),
+										h.eA));
 							} else {
 								return _Utils_eq(
 									$author$project$Machine$stuck(model),
